@@ -1,0 +1,821 @@
+<title>Every Way Home</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,200..600&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap");
+
+/* Layout: a plotter sheet. One wide drawing carries the plate; text sits around it like a title block. */
+:root{
+  --paper:#f6fafa; --paper-2:#edf2f2;
+  --ink:#172023; --ink-2:#4b5458; --ink-3:#798286;
+  --rule:#c8cfd2; --rule-2:#e2e7e9;
+  --count:#117555; --count-deep:#095b41;
+  --tone:#bf7b0f; --tone-deep:#8c5413;
+  --overprint:multiply;
+  --serif:"Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono:"Martian Mono", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --hair:0.6px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0c1417; --paper-2:#141d21;
+    --ink:#e2eae9; --ink-2:#aab3b4; --ink-3:#737c7f;
+    --rule:#373f42; --rule-2:#232a2d;
+    --count:#59ca9a; --count-deep:#76d4a9;
+    --tone:#eab358; --tone-deep:#f0c374;
+    --overprint:screen;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0c1417; --paper-2:#141d21;
+  --ink:#e2eae9; --ink-2:#aab3b4; --ink-3:#737c7f;
+  --rule:#373f42; --rule-2:#232a2d;
+  --count:#59ca9a; --count-deep:#76d4a9;
+  --tone:#eab358; --tone-deep:#f0c374;
+  --overprint:screen;
+  color-scheme:dark;
+}
+body{background:var(--paper);color:var(--ink);margin:0}
+.sheet{
+  max-width:1240px;margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:44px 72px;
+  font-family:var(--serif);font-size:18px;line-height:1.6;font-weight:400;
+  font-variant-numeric:oldstyle-nums proportional-nums;
+  -webkit-font-smoothing:antialiased;
+}
+.sheet *{box-sizing:border-box}
+p{margin:0}
+.prose{display:grid;gap:0.9em;max-width:36rem}
+.prose p{text-wrap:pretty}
+em,i{font-style:italic}
+.n{font-style:italic}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums;font-size:0.8em;font-variation-settings:"wdth" 87;letter-spacing:0}
+.c{color:var(--count-deep)} .t{color:var(--tone-deep)}
+.lbl{font-family:var(--mono);font-size:11px;line-height:1.45;letter-spacing:0.01em;color:var(--ink-2);font-variation-settings:"wdth" 87;font-weight:350;font-variant-numeric:tabular-nums lining-nums}
+.cap{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3);font-weight:400;font-variation-settings:"wdth" 100}
+h1,h2,h3{font-weight:300;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:clamp(46px,7.4vw,98px);line-height:0.98;font-weight:300;letter-spacing:-0.025em}
+h2{font-size:clamp(28px,3.3vw,40px);line-height:1.1}
+h3{font-size:21px;line-height:1.25;font-weight:400}
+sup{font-size:0.68em;line-height:0;vertical-align:0.5em}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+
+/* ——— title block ——— */
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;align-items:start}
+.head .lede{font-size:clamp(20px,2.1vw,25px);line-height:1.35;font-style:italic;font-weight:300;max-width:40ch;color:var(--ink-2);margin-top:18px}
+.reg{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:var(--hair) solid var(--rule);padding-bottom:10px;margin-bottom:34px}
+.walker{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;margin-top:44px}
+.solid{display:grid;gap:8px;justify-items:start}
+.solid svg{width:100%;max-width:340px;height:auto;overflow:visible}
+@media (min-width:900px){
+  .walker{grid-template-columns:minmax(0,36rem) minmax(0,1fr)}
+}
+
+/* ——— sections ——— */
+section{margin-top:84px}
+.sec-head{display:grid;gap:10px;margin-bottom:24px;border-top:var(--hair) solid var(--rule);padding-top:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 56px;align-items:start}
+@media (min-width:900px){ .two{grid-template-columns:minmax(0,36rem) minmax(0,1fr)} }
+
+/* ——— the plot ——— */
+.hero{margin-top:40px!important}
+.nrow{display:flex;flex-wrap:wrap;align-items:center;gap:2px 2px;border-bottom:var(--hair) solid var(--rule);padding-bottom:8px}
+.nrow .lbl{margin-right:10px;color:var(--ink-3)}
+.nrow button{font:inherit;font-family:var(--mono);font-size:13px;font-variation-settings:"wdth" 87;color:var(--ink-3);background:none;border:0;border-radius:2px;min-width:34px;height:32px;padding:0 6px;cursor:pointer}
+.nrow button:hover{color:var(--ink)}
+.nrow button[aria-pressed="true"]{color:var(--paper);background:var(--ink);font-weight:500}
+@media (max-width:520px){ .nrow .lbl{display:none} .nrow button{min-width:0;flex:1 1 0;padding:0} .nrow{flex-wrap:nowrap;gap:0} }
+.hero-cap{margin-top:16px;max-width:60rem;color:var(--ink-2)}
+.plot-wrap{margin-top:22px;position:relative}
+.plot{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+.plot:focus-visible{outline-offset:6px}
+.under{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 48px;margin-top:18px;align-items:start}
+@media (min-width:900px){ .under{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+.tally{font-size:clamp(22px,2.4vw,30px);line-height:1.25;font-weight:300}
+.tally .big{font-family:var(--mono);font-variation-settings:"wdth" 75;font-weight:300;letter-spacing:-0.02em;font-variant-numeric:tabular-nums lining-nums}
+.readout{border-left:var(--hair) solid var(--rule);padding-left:14px;display:grid;gap:4px}
+.readout .seq{font-family:var(--mono);font-size:14px;letter-spacing:0.02em;font-variation-settings:"wdth" 87;word-break:break-word}
+
+/* ——— the strip (also the control for n) ——— */
+.strip{margin-top:30px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;user-select:none;-webkit-user-select:none}
+.strip-keys{display:grid;grid-template-rows:subgrid;grid-row:span 6}
+.strip-keys .lbl{display:flex;align-items:center;justify-content:flex-end;text-align:right;color:var(--ink-3);padding-right:2px}
+.cols{grid-row:span 6;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:subgrid;touch-action:none;cursor:ew-resize}
+.col{display:grid;grid-template-rows:subgrid;grid-row:span 6;text-align:center;border-left:var(--hair) solid var(--rule-2);min-width:0}
+.col:first-child{border-left:0}
+.col > span{display:flex;align-items:center;justify-content:center;min-width:0}
+.col .k{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-variation-settings:"wdth" 87;height:28px}
+.col .rt{font-family:var(--mono);font-size:15px;color:var(--count-deep);font-variation-settings:"wdth" 75;height:30px;font-variant-numeric:tabular-nums lining-nums}
+.col .tw,.col .ps{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);font-variation-settings:"wdth" 75;height:24px}
+.col .lp{font-family:var(--mono);font-size:11.5px;color:var(--count-deep);font-variation-settings:"wdth" 75;height:24px}
+.col .ga{height:58px;position:relative}
+.ga .band{position:absolute;left:calc(50% - 0.6px);width:1.2px;top:6%;bottom:6%;background:var(--tone)}
+.ga .zero{position:absolute;left:calc(50% - 5px);width:10px;top:50%;height:0;border-top:var(--hair) solid var(--rule)}
+.ga .dot{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;left:50%;border-radius:50%;background:var(--count)}
+.col.on{background:var(--paper-2)}
+.col.on .k{color:var(--ink);font-weight:500}
+.col.on .rt{font-weight:500}
+.strip-keys .short{display:none}
+.strip.vert .strip-keys .long{display:none}
+.strip.vert .strip-keys .short{display:inline}
+/* phone: the strip turns on its side, one row per n */
+.strip.vert{grid-template-columns:repeat(6,minmax(0,auto));gap:0}
+.strip.vert .strip-keys{grid-column:1 / -1;grid-row:auto;grid-template-columns:subgrid;grid-template-rows:none}
+.strip.vert .strip-keys .lbl{justify-content:center;text-align:center;font-size:9px;line-height:1.25;padding:0 3px 6px;align-items:flex-end;border-bottom:var(--hair) solid var(--rule)}
+.strip.vert .cols{grid-column:1 / -1;grid-row:auto;grid-template-columns:subgrid;grid-template-rows:none;cursor:pointer;touch-action:auto}
+.strip.vert .col{grid-column:1 / -1;grid-row:auto;grid-template-columns:subgrid;grid-template-rows:none;border-left:0;border-top:var(--hair) solid var(--rule-2)}
+.strip.vert .col > span{height:30px}
+.strip.vert .col .rt{font-size:14px}
+.strip.vert .ga .band{top:calc(50% - 0.6px);height:1.2px;width:auto;left:8%;right:8%;bottom:auto}
+.strip.vert .ga .zero{left:50%;top:calc(50% - 5px);height:10px;width:0;border-top:0;border-left:var(--hair) solid var(--rule)}
+.strip.vert .ga .dot{top:50%}
+
+/* ——— hearing ——— */
+.sheet svg text{font-variation-settings:"wdth" 87}
+.tones-fig svg,.spiral svg,.key svg{width:100%;height:auto;overflow:visible;display:block}
+.tones-fig{display:grid;gap:10px}
+.claim{font-size:clamp(22px,2.3vw,28px);line-height:1.32;font-style:italic;font-weight:300;max-width:34ch;border-left:1.5px solid var(--tone);padding-left:18px;margin-block:6px}
+.toneslist{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-family:var(--mono);font-size:13.5px;font-variation-settings:"wdth" 87;font-variant-numeric:tabular-nums lining-nums;margin-block:4px}
+.toneslist dt{color:var(--tone-deep);text-align:right}
+.toneslist dd{margin:0;color:var(--ink-2)}
+.chain-wrap{margin-top:40px}
+.chain-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.sum{margin-top:16px;font-family:var(--mono);font-size:13.5px;line-height:1.7;font-variation-settings:"wdth" 87;font-variant-numeric:tabular-nums lining-nums;color:var(--ink-2);overflow-wrap:anywhere}
+
+/* ——— notice ——— */
+.notice{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 44px;counter-reset:nt}
+@media (min-width:760px){ .notice{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (min-width:1100px){ .notice{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.notice > div{border-top:var(--hair) solid var(--rule);padding-top:12px;display:grid;gap:8px;align-content:start;font-size:16.5px;line-height:1.55}
+.notice h3{font-size:19px}
+.notice .lbl{color:var(--ink-3)}
+
+/* ——— names ——— */
+.names{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+.names th{font-family:var(--mono);font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-3);font-weight:400;text-align:left;padding:0 18px 8px 0;border-bottom:var(--hair) solid var(--rule)}
+.names td{padding:10px 18px 10px 0;border-bottom:var(--hair) solid var(--rule-2);vertical-align:top}
+.names td:first-child{color:var(--ink-2);width:30%}
+.names .m{font-style:normal}
+.names .p{font-style:italic}
+.names-wrap{overflow-x:auto}
+@media (max-width:620px){
+  .names, .names tbody, .names tr, .names td{display:block;width:auto!important}
+  .names thead{display:none}
+  .names tr{border-bottom:var(--hair) solid var(--rule);padding:10px 0}
+  .names td{border:0;padding:2px 0}
+  .names td:first-child{font-size:14px}
+  .names td.m::before{content:"mathematics  ";font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .names td.p::before{content:"physics  ";font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-style:normal}
+}
+
+.check{margin-top:72px;padding-top:12px;border-top:var(--hair) solid var(--rule);display:flex;gap:10px 28px;flex-wrap:wrap;justify-content:space-between}
+.check.bad{border-top:1.5px solid var(--ink)}
+.check.bad .lbl{color:var(--ink);font-weight:500}
+</style>
+
+<div class="sheet">
+
+  <div class="reg">
+    <span class="cap">Plate 1 · the walker on the tetrahedron</span>
+    <span class="cap" id="regN">drawn for n = 9</span>
+  </div>
+
+  <header class="head">
+    <div>
+      <h1>Every way home</h1>
+      <p class="lede">A walker on a tetrahedron, and two ways to know how often it comes home: count the trips, or listen to twelve tones.</p>
+    </div>
+  </header>
+
+  <figure class="hero" style="margin:0">
+    <div class="nrow" id="nrow" role="group" aria-label="Number of steps">
+      <span class="lbl">steps</span>
+    </div>
+    <div class="plot-wrap">
+      <canvas id="plot" class="plot" tabindex="0" aria-label="Every walk of n steps from the place A to B. Use the up and down arrow keys to pick a single walk."></canvas>
+    </div>
+    <div class="under">
+      <p class="tally" id="tally" aria-live="polite"></p>
+      <div class="readout" aria-live="polite">
+        <span class="cap">The picked walk · point at a stroke, or ↑ ↓ on the drawing</span>
+        <span class="seq" id="seq"></span>
+        <span class="lbl" id="seqNote"></span>
+      </div>
+    </div>
+    <figcaption class="lbl hero-cap">Every walk the walker can take in <span data-v="n"></span> steps, starting on the edge between corners A and B and heading for B (written A→B), drawn by machine: one hairline per walk. The four rows are the four corners. Green walks end where they began; grey walks end anywhere else.</figcaption>
+  </figure>
+
+  <div class="walker">
+    <div class="prose">
+      <p>A tetrahedron has four corners, which we call A, B, C and D, and six edges, one between every two corners. A walker moves along the edges, one edge at a time.</p>
+      <p>Its one rule: when it arrives at a corner, it leaves by one of the two <em>other</em> edges there. It never turns straight back along the edge it came by.</p>
+      <p>Because of that rule, naming a corner is not enough to say where the walker is. We name the edge it is on and which way it is heading: “on the edge from A to B, heading for B”, written A→B. Six edges, two headings each: <b>twelve places</b>. From every place there are exactly <b>two</b> next moves. One move from a place to the next is a <b>step</b>.</p>
+    </div>
+    <figure class="solid" style="margin:0">
+      <svg id="solid" viewBox="0 0 340 286" role="img" aria-label="The tetrahedron with its twelve places drawn as arrowheads, and the walk currently picked in the drawing below."></svg>
+      <figcaption class="lbl" id="solidCap">The twelve places, one arrowhead each. The walk picked in the drawing above is redrawn on the solid, one arc per step.</figcaption>
+    </figure>
+  </div>
+
+  <section id="count">
+    <div class="sec-head">
+      <span class="cap">The first description</span>
+      <h2>What you can count</h2>
+    </div>
+    <div class="two">
+      <div class="prose">
+        <p>Choose a number of steps, <span class="n">n</span>. A <b>round trip</b> of length <span class="n">n</span> is a walk of <span class="n">n</span> steps that ends in the place where it began: the same edge, heading the same way.</p>
+        <p>The drawing at the top of the page was made by a machine. It started the walker on A→B, followed <em>every</em> walk of <span class="n">n</span> steps, and drew each one with a hairline pen. One stroke is one walk. Strokes in <span class="c">green</span> come home; strokes in grey end somewhere else. Where many walks pass the same way, the strokes crowd together and the ink gets darker: the darkness is the count.</p>
+        <p>Every place on the tetrahedron looks like every other. Turn the solid in your hand and any place can be carried onto any other. So each of the twelve places has the same number of round trips as A→B, and the total over all twelve starting places is twelve times what the drawing shows. That total is what we call <b>the number of round trips of length <span class="n">n</span></b>.</p>
+      </div>
+      <figure class="key" style="margin:0">
+        <div class="cap" style="margin-bottom:8px">How to read the drawing</div>
+        <svg id="key" viewBox="0 0 440 310" role="img" aria-label="Key: one real round trip of three steps, enlarged, with notes."></svg>
+      </figure>
+    </div>
+
+
+
+    <div class="strip" id="strip">
+      <div class="strip-keys">
+        <span class="lbl"><span class="long">steps, n</span><span class="short">n</span></span>
+        <span class="lbl"><span class="long">round trips</span><span class="short">round trips</span></span>
+        <span class="lbl"><span class="long">all walks from one place, 2<sup>n</sup></span><span class="short">2<sup>n</sup></span></span>
+        <span class="lbl"><span class="long">round trips minus 2<sup>n</sup>, inside its allowance</span><span class="short">minus 2<sup>n</sup></span></span>
+        <span class="lbl"><span class="long">per place</span><span class="short">per place</span></span>
+        <span class="lbl"><span class="long">building blocks</span><span class="short">blocks</span></span>
+      </div>
+      <div class="cols" id="cols" role="slider" tabindex="0" aria-label="Number of steps n" aria-valuemin="1" aria-valuemax="12" aria-valuenow="9"></div>
+    </div>
+    <p class="lbl" style="margin-top:10px;max-width:60rem">Press or drag along the columns, or use ← → once they are focused, to choose <i style="font-family:var(--serif)">n</i>. Every number in this table was computed when the page loaded.</p>
+
+    <div class="two" style="margin-top:44px">
+      <div class="prose">
+        <h3>Loops and building blocks</h3>
+        <p>Forget where a round trip starts and you have a <b>loop</b>: a closed route, with no first step. Some loops are a shorter loop walked several times over (a triangle walked twice is a loop of length 6). The rest are the <b>building blocks</b>; their counts are in the bottom row. They come close to 2<sup>n</sup> divided by <span class="n">n</span>: 4096 ÷ 12 is about 341, and there are 320 building blocks of length 12.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="hear">
+    <div class="sec-head">
+      <span class="cap">The second description</span>
+      <h2>What you can hear</h2>
+    </div>
+    <div class="two">
+      <div class="prose">
+        <p>Write the walker’s rule as a table of numbers with twelve rows and twelve columns, one row and one column for each place. In row <i>p</i>, column <i>q</i>, put a 1 if the walker can step from place <i>p</i> to place <i>q</i>, and a 0 otherwise. Every row holds exactly two 1s.</p>
+        <p>This table is a matrix, and like every square matrix it has eigenvalues: twelve of them, counted with repetition. We call them the <span class="t">tones</span>. The word is borrowed from vibrating things: for a string or a drum, the eigenvalues of the rule that moves it on by one tick are what you hear.</p>
+        <dl class="toneslist" id="toneslist"></dl>
+        <p class="claim">For every <span class="n">n</span>, the number of round trips of length <span class="n">n</span> is the sum of the <span class="n">n</span>-th powers of the twelve tones.</p>
+        <p>Why, in one breath: the <span class="n">n</span>-th power of the table counts the walks of <span class="n">n</span> steps from each place to each place; its diagonal counts those that come home; and the sum of the diagonal of any square matrix is the sum of its eigenvalues, which for the <span class="n">n</span>-th power are the <span class="n">n</span>-th powers of the tones.</p>
+      </div>
+      <figure class="tones-fig" style="margin:0">
+        <div class="cap">The twelve tones, in the plane of complex numbers</div>
+        <svg id="tones" viewBox="0 0 440 330" role="img" aria-label="The twelve tones plotted in the complex plane, with the circle of radius root two."></svg>
+        <div class="cap" style="margin-top:22px">How to read a power: one tone, raised to the powers 1 to 5</div>
+        <svg id="spiral" viewBox="0 0 440 250" role="img" aria-label="The tone (−1 + i√7)/2 raised to the powers 1 to 5, spiralling outwards."></svg>
+      </figure>
+    </div>
+
+    <div class="chain-wrap">
+      <div class="cap" id="chainCap">The twelve tones, each raised to the power n, laid tip to tail</div>
+      <svg id="chain" role="img" aria-label="The n-th powers of the twelve tones laid tip to tail, ending on the number of round trips."></svg>
+      <p class="sum" id="sum"></p>
+    </div>
+  </section>
+
+  <section id="notice">
+    <div class="sec-head">
+      <span class="cap">What to notice</span>
+      <h2>Why the count is so tidy</h2>
+    </div>
+    <div class="notice" id="noticeGrid">
+      <div><span class="lbl">1</span><h3>The tone 2 is forced</h3><p>Every step offers two choices, so from one place there are 2<sup>n</sup> walks of <span class="n">n</span> steps in all: <span class="num" data-v="two"></span> for <span class="n">n</span> = <span class="num" data-v="n"></span>. That is the grey and the green together, and it is the tone 2, raised to the <span class="n">n</span>-th power.</p></div>
+      <div><span class="lbl">2</span><h3>Pairs that multiply to 2</h3><p>Eight of the tones come in four pairs whose product is exactly 2: the tone 2 with one of the 1s, and each complex tone with its mirror image in the real axis, three times over. The other two 1s and the two −1s are bookkeeping from the shape alone: six edges minus four corners is two, hence two of each.</p></div>
+      <div><span class="lbl">3</span><h3>One circle</h3><p>The six complex tones all sit on one circle, of radius √2, the square root of the number of choices. A pair that multiplies to 2 is either on that circle or has one member inside it and one outside; the outside one would grow faster than (√2)<sup>n</sup>. On the circle is the quietest a pair can be.</p></div>
+      <div><span class="lbl">4</span><h3>So the returns are even</h3><p>The round trips number 2<sup>n</sup>, give or take at most 6 × (√2)<sup>n</sup> + 5. For <span class="n">n</span> = <span class="num" data-v="n"></span>: <span class="num" data-v="two"></span> give or take <span class="num" data-v="bound"></span>, and the count is <span class="num c" data-v="rt"></span>. No walker could come home more evenly.</p></div>
+    </div>
+  </section>
+
+  <section id="names">
+    <div class="sec-head">
+      <span class="cap">Names for these things</span>
+      <h2>What the specialists call them</h2>
+    </div>
+    <p style="max-width:36rem;margin-bottom:22px">You now own each of these objects. Here, and only here, are their professional names, so that you can find them in books.</p>
+    <div class="names-wrap">
+    <table class="names">
+      <thead><tr><th>on this page</th><th>a mathematician says</th><th>a physicist says</th></tr></thead>
+      <tbody>
+        <tr><td>the tetrahedron, as corners and edges</td><td class="m">the complete graph on four vertices, K<sub>4</sub></td><td class="p">—</td></tr>
+        <tr><td>the twelve places</td><td class="m">the directed edges</td><td class="p">the states</td></tr>
+        <tr><td>the walker that never turns straight back</td><td class="m">a non-backtracking walk</td><td class="p">—</td></tr>
+        <tr><td>the 12 × 12 table</td><td class="m">the non-backtracking matrix, or Hashimoto matrix</td><td class="p">the transfer matrix</td></tr>
+        <tr><td>round trips</td><td class="m">closed non-backtracking walks</td><td class="p">periodic orbits</td></tr>
+        <tr><td>building-block loops</td><td class="m">primitive cycles, or primes of the graph</td><td class="p">primitive periodic orbits</td></tr>
+        <tr><td>the tones</td><td class="m">the spectrum of the Hashimoto matrix</td><td class="p">resonances</td></tr>
+        <tr><td>count = sum of the <span class="n">n</span>-th powers of the tones</td><td class="m">the trace identity tr B<sup>n</sup> = Σ λ<sup>n</sup></td><td class="p">a trace formula</td></tr>
+        <tr><td>the loop counts, gathered into one function</td><td class="m">the Ihara zeta function, whose poles are the reciprocals of the tones</td><td class="p">the dynamical zeta function</td></tr>
+        <tr><td>the six tones on the circle of radius √2</td><td class="m">the Ramanujan property, which is the Riemann hypothesis for this object</td><td class="p">—</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <footer class="check" id="check">
+    <span class="lbl" id="checkText">Checking…</span>
+    <span class="lbl">Plate 1 · every stroke is a walk the walker really takes</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ================= the specimen: every number from the 12 × 12 table ================= */
+function buildSpecimen(){
+  const places=[];for(let u=0;u<4;u++)for(let v=0;v<4;v++)if(u!==v)places.push([u,v]);
+  const N=places.length, at=(u,v)=>places.findIndex(p=>p[0]===u&&p[1]===v);
+  const table=places.map(([u,v])=>places.map(([x,w])=>(x===v&&w!==u)?1:0));
+  const mul=(X,Y)=>X.map(r=>Y[0].map((_,j)=>r.reduce((s,a,k)=>s+a*Y[k][j],0)));
+  const roundTrips=[0],perStart=[0],diagEqual=[true];let P=table;
+  for(let n=1;n<=12;n++){if(n>1)P=mul(P,table);let t=0;for(let i=0;i<N;i++)t+=P[i][i];
+    roundTrips.push(t);perStart.push(P[0][0]);diagEqual.push(P.every((r,i)=>r[i]===P[0][0]));}
+  // characteristic polynomial from the diagonal sums of the powers (Newton's identities), exact
+  const B=BigInt,pk=roundTrips.map(B),e=[1n];
+  for(let k=1;k<=N;k++){let s=0n;for(let i=1;i<=k;i++)s+=((i%2)?1n:-1n)*e[k-i]*pk[i];if(s%B(k))throw Error("non-integer coefficient");e.push(s/B(k));}
+  function gi(a,b){while(b){[a,b]=[b,a%b];}return a;}
+  const fr=(a,b=1n)=>{if(b<0n){a=-a;b=-b;}const g=gi(a<0n?-a:a,b)||1n;return[a/g,b/g];};
+  const fadd=(x,y)=>fr(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),fmul=(x,y)=>fr(x[0]*y[0],x[1]*y[1]),fneg=x=>[-x[0],x[1]],fdiv=(x,y)=>fr(x[0]*y[1],x[1]*y[0]);
+  const trim=p=>{p=p.slice();while(p.length>1&&p[p.length-1][0]===0n)p.pop();return p;};
+  const charpoly=trim(Array.from({length:N+1},(_,j)=>{const k=N-j;return fr(((k%2)?-1n:1n)*e[k]);}));
+  const deriv=p=>trim(p.length<2?[fr(0n)]:p.slice(1).map((c,i)=>fmul(c,fr(B(i+1)))));
+  const sub=(p,q)=>{const r=[];for(let i=0;i<Math.max(p.length,q.length);i++)r.push(fadd(p[i]||fr(0n),fneg(q[i]||fr(0n))));return trim(r);};
+  const isZero=p=>p.length===1&&p[0][0]===0n;
+  function divmod(p,q){p=p.slice();const qd=q.length-1,lc=q[qd];const out=Array.from({length:Math.max(1,p.length-qd)},()=>fr(0n));
+    for(let i=p.length-1;i>=qd;i--){const c=fdiv(p[i],lc);out[i-qd]=c;for(let j=0;j<=qd;j++)p[i-qd+j]=fadd(p[i-qd+j],fneg(fmul(c,q[j])));}
+    return[trim(out),trim(p.slice(0,Math.max(1,qd)))];}
+  const monic=p=>p.map(c=>fdiv(c,p[p.length-1]));
+  function pgcd(a,b){while(!isZero(b)){[a,b]=[b,divmod(a,b)[1]];}return monic(a);}
+  // Yun's square-free factorisation: factor number i holds the tones repeated i times
+  const factors=[];{let f=charpoly,a=pgcd(f,deriv(f)),b=divmod(f,a)[0],c=divmod(deriv(f),a)[0],d=sub(c,deriv(b)),i=1;
+    while(b.length>1){a=pgcd(b,d);b=divmod(b,a)[0];c=divmod(d,a)[0];d=sub(c,deriv(b));if(a.length>1)factors.push({poly:a,mult:i});i++;}}
+  const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cd=(a,b)=>{const q=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/q,(a[1]*b[0]-a[0]*b[1])/q];};
+  const tones=[];
+  for(const {poly,mult} of factors){const c=monic(poly).map(x=>Number(x[0])/Number(x[1])),d=c.length-1;
+    const ev=z=>{let r=[0,0];for(let i=d;i>=0;i--)r=[r[0]*z[0]-r[1]*z[1]+c[i],r[0]*z[1]+r[1]*z[0]];return r;};
+    let z=Array.from({length:d},(_,k)=>{const a=0.4+0.9*k;return[Math.pow(0.9,k)*Math.cos(a),Math.pow(0.9,k)*Math.sin(a)];});
+    for(let it=0;it<500;it++)z=z.map((zi,i)=>{let den=[1,0];z.forEach((zj,j)=>{if(j!==i)den=cm(den,[zi[0]-zj[0],zi[1]-zj[1]]);});const q=cd(ev(zi),den);return[zi[0]-q[0],zi[1]-q[1]];});
+    for(const r of z)tones.push({re:Math.abs(r[0])<1e-13?0:r[0],im:Math.abs(r[1])<1e-13?0:r[1],mult});}
+  const all=[];tones.forEach(t=>{for(let k=0;k<t.mult;k++)all.push([t.re,t.im]);});
+  const pw=(z,n)=>{let r=[1,0];for(let k=0;k<n;k++)r=cm(r,z);return r;};
+  const start=at(0,1);
+  function walks(n){const out=[];const seq=[0,1];
+    (function rec(){if(seq.length===n+2){out.push(seq.slice());return;}
+      const u=seq[seq.length-2],v=seq[seq.length-1];for(let w=0;w<4;w++)if(w!==u&&w!==v){seq.push(w);rec();seq.pop();}})();
+    return out.map(s=>({seq:s,home:s[n]===0&&s[n+1]===1}));}
+  // building-block loops from round trips (sieving out repeats)
+  const mu=k=>{let m=1;for(let p=2;p*p<=k;p++)if(k%p===0){k/=p;if(k%p===0)return 0;m=-m;}return k>1?-m:m;};
+  const blocks=[0];for(let n=1;n<=12;n++){let s=0;for(let d=1;d<=n;d++)if(n%d===0)s+=mu(n/d)*roundTrips[d];blocks.push(s/n);}
+  const rowOnes=table.map(r=>r.reduce((a,b)=>a+b,0));
+  return {places,table,roundTrips,perStart,diagEqual,tones,all,pw,walks,start,blocks,rowOnes,cm};
+}
+
+/* ================= reference values (for checking only; nothing below displays them) ================= */
+const REF={
+  roundTrips:[0,0,0,24,24,0,96,168,168,528,1200,1848,3960],
+  blocks:[0,0,0,8,6,0,12,24,18,56,120,168,320],
+  tones:[[2,0,1],[1,0,3],[-1,0,2],[-0.5,Math.sqrt(7)/2,3],[-0.5,-Math.sqrt(7)/2,3]]
+};
+const S=buildSpecimen();
+const fails=[];let nChecks=0;
+const ok=(c,msg)=>{nChecks++;if(!c)fails.push(msg);};
+for(let n=1;n<=12;n++){
+  ok(S.roundTrips[n]===REF.roundTrips[n],`round trips n=${n}: ${S.roundTrips[n]} ≠ ${REF.roundTrips[n]}`);
+  ok(S.diagEqual[n]&&S.perStart[n]*12===S.roundTrips[n],`per-place count n=${n}`);
+  ok(Math.abs(S.blocks[n]-REF.blocks[n])<1e-9,`building blocks n=${n}`);
+  let s=[0,0];S.all.forEach(z=>{const p=S.pw(z,n);s[0]+=p[0];s[1]+=p[1];});
+  ok(Math.abs(s[0]-S.roundTrips[n])<1e-6&&Math.abs(s[1])<1e-6,`sum of tone powers n=${n}`);
+  const w=S.walks(n);ok(w.length===2**n,`walk count n=${n}`);ok(w.filter(x=>x.home).length===S.perStart[n],`drawn round trips n=${n}`);
+  ok(Math.abs(S.roundTrips[n]-2**n)<=6*Math.SQRT2**n+5,`bound n=${n}`);
+}
+ok(S.all.length===12,"twelve tones");ok(S.rowOnes.every(x=>x===2),"two ones per row");
+for(const [re,im,m] of REF.tones){const t=S.tones.find(t=>Math.hypot(t.re-re,t.im-im)<1e-9);ok(t&&t.mult===m,`tone ${re}+${im}i ×${m}`);}
+S.tones.filter(t=>t.im!==0).forEach(t=>ok(Math.abs(Math.hypot(t.re,t.im)-Math.SQRT2)<1e-12,"complex tone on circle √2"));
+
+/* ================= helpers ================= */
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+const L="ABCD";
+const MINUS="−";
+const fmtI=x=>(x<0?MINUS:"")+Math.abs(Math.round(x)).toLocaleString("en-US").replace(/,/g," ");
+const fmt1=x=>(x<0?MINUS:"")+Math.abs(x).toFixed(1);
+const fmtC=(re,im,d=1)=>{const r=Math.abs(re)<5e-12?0:re,i=Math.abs(im)<5e-12?0:im;
+  const a=(r<0?MINUS:"")+Math.abs(r).toFixed(d);if(i===0)return a;return a+(i<0?" "+MINUS+" ":" + ")+Math.abs(i).toFixed(d)+"i";};
+const sup=k=>String(k).split("").map(ch=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[+ch]).join("");
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const css=name=>getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)");
+
+let n=9;
+let picked=0;          // index into the current list of all walks
+const cache={};
+function layout(nn){
+  if(cache[nn])return cache[nn];
+  const w=S.walks(nn);
+  // order strands by the walk itself, read as a word: keeps walks that share a past side by side
+  const key=s=>s.seq.join("");
+  w.sort((a,b)=>key(a)<key(b)?-1:1);
+  // one spacing for every stroke, so that bundle widths compare honestly across the two inks;
+  // inside each bundle the walks that come home are gathered at the centre, as a cord
+  const out={walks:w,maxB:0,n:nn};let maxB=1;
+  for(let t=0;t<=nn+1;t++){const by=[[],[],[],[]];w.forEach(s=>by[s.seq[t]].push(s));
+    by.forEach(arr=>{const grey=arr.filter(s=>!s.home),green=arr.filter(s=>s.home),h=Math.floor(grey.length/2);
+      const ord=grey.slice(0,h).concat(green,grey.slice(h));const m=ord.length,pinch=t<=1;
+      if(!pinch&&m>maxB)maxB=m;ord.forEach((s,r)=>{(s.off||(s.off=[]))[t]=pinch?0:r-(m-1)/2;});});}
+  out.maxB=maxB;
+  // first home walk is the default pick
+  return cache[nn]=out;
+}
+
+/* ================= the solid ================= */
+// seen from above, looking down on corner D: no two edges cross
+const SP={0:[46,236],1:[300,236],2:[173,30],3:[173,160]};
+const T_=(svg,x,y,txt,o={})=>el("text",Object.assign({x,y,"text-anchor":o.anchor||"start",fill:o.fill||"var(--ink-2)","font-family":"var(--mono)","font-size":o.size||11},o.attrs||{}),svg,txt);
+function drawSolid(){
+  const svg=$("solid");svg.textContent="";
+  const edges=[[0,1],[0,2],[1,2],[0,3],[1,3],[2,3]];
+  for(const [u,v] of edges)el("line",{x1:SP[u][0],y1:SP[u][1],x2:SP[v][0],y2:SP[v][1],stroke:"var(--rule)","stroke-width":1},svg);
+  // the twelve places: a small arrowhead on the right-hand side of each edge, pointing the way of travel
+  for(let i=0;i<12;i++){const [u,v]=S.places[i];const [x1,y1]=SP[u],[x2,y2]=SP[v];const len=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/len,uy=(y2-y1)/len,nx=-uy,ny=ux;
+    const f=0.5,o=6.5,mx=x1+(x2-x1)*f+nx*o,my=y1+(y2-y1)*f+ny*o,s=i===S.start?5:3.8;
+    el("path",{d:`M${mx+ux*s},${my+uy*s}L${mx-ux*s+nx*s*0.75},${my-uy*s+ny*s*0.75}L${mx-ux*s-nx*s*0.75},${my-uy*s-ny*s*0.75}Z`,fill:i===S.start?"var(--ink)":"var(--ink-3)"},svg);}
+  // the picked walk: one arc per step, each bowing a little further than the last, so repeats stay visible
+  const lay=layout(n);const wk=lay.walks[picked];
+  if(wk){let d=`M${SP[wk.seq[0]][0]},${SP[wk.seq[0]][1]}`;
+    for(let t=0;t<=n;t++){const u=wk.seq[t],v=wk.seq[t+1];const [x1,y1]=SP[u],[x2,y2]=SP[v];const len=Math.hypot(x2-x1,y2-y1),nx=-(y2-y1)/len,ny=(x2-x1)/len;
+      const b=14+t*3.2;d+=`Q${((x1+x2)/2+nx*b).toFixed(1)},${((y1+y2)/2+ny*b).toFixed(1)} ${x2},${y2}`;}
+    el("path",{d,fill:"none",stroke:wk.home?"var(--count)":"var(--ink-2)","stroke-width":1,"stroke-linejoin":"round",style:"mix-blend-mode:var(--overprint)"},svg);}
+  for(let c=0;c<4;c++){const [x,y]=SP[c];el("circle",{cx:x,cy:y,r:3,fill:"var(--ink)"},svg);
+    const [dx,dy]=[[-16,5],[16,5],[0,-12],[13,-9]][c];T_(svg,x+dx,y+dy,L[c],{anchor:"middle",fill:"var(--ink)",size:15,attrs:{"font-weight":500}});}
+  T_(svg,173,278,"the start, A→B: the darker arrowhead",{anchor:"middle"});
+}
+
+/* ================= the key for the drawing (two real walks of three steps) ================= */
+function drawKey(){
+  const svg=$("key");svg.textContent="";
+  const w=layout(3).walks;const home=w.find(x=>x.home),away=w.find(x=>!x.home&&x.seq[2]===home.seq[2]);
+  const X0=46,DX=76,Y0=40,DY=40;const P=(t,c)=>[X0+t*DX,Y0+c*DY];
+  for(let c=0;c<4;c++){el("line",{x1:X0-8,y1:Y0+c*DY,x2:X0+4*DX+8,y2:Y0+c*DY,stroke:"var(--rule-2)","stroke-width":1},svg);
+    T_(svg,X0-22,Y0+c*DY+5,L[c],{anchor:"middle",fill:"var(--ink)",size:14,attrs:{"font-weight":500}});}
+  for(let t=1;t<=3;t++)T_(svg,X0+t*DX,Y0-20,String(t),{anchor:"middle",fill:"var(--ink-3)",size:10.5});
+  T_(svg,X0+4*DX+8,Y0-20,"steps",{anchor:"end",fill:"var(--ink-3)",size:10.5});
+  const path=s=>{let d="";s.seq.forEach((c,t)=>{const [x,y]=P(t,c);if(!t)d=`M${x},${y}`;else{const [px,py]=P(t-1,s.seq[t-1]);d+=`C${px+DX/2},${py} ${x-DX/2},${y} ${x},${y}`;}});return d;};
+  el("path",{d:path(away),fill:"none",stroke:"var(--ink-3)","stroke-width":1.3},svg);
+  el("path",{d:path(home),fill:"none",stroke:"var(--count)","stroke-width":2.2},svg);
+  const lead=(ax,ay,ty,tx,lines)=>{el("circle",{cx:ax,cy:ay,r:2,fill:"var(--ink)"},svg);
+    el("polyline",{points:`${ax},${ay} ${ax},${ty-4} ${tx-3},${ty-4}`,fill:"none",stroke:"var(--ink-3)","stroke-width":0.6},svg);
+    lines.forEach((ln,i)=>T_(svg,tx,ty+i*13,ln));};
+  const yb=Y0+3*DY;
+  lead(X0+DX*0.5,(P(0,0)[1]+P(1,1)[1])/2,yb+40,X0+DX*0.5+4,["starts on the","edge A→B"]);
+  lead(X0+DX,Y0+DY,yb+86,X0+DX+4,["at each corner it takes","one of two other edges"]);
+  lead(X0+DX*3.5,(P(3,0)[1]+P(4,1)[1])/2,yb+40,X0+DX*3.5+4,["ends on A→B again:","a round trip (green)"]);
+  const [gx,gy]=P(4,away.seq[4]);
+  el("circle",{cx:gx,cy:gy,r:2,fill:"var(--ink)"},svg);el("line",{x1:gx,y1:gy,x2:gx+14,y2:gy,stroke:"var(--ink-3)","stroke-width":0.6},svg);
+  [`grey: ends`,`elsewhere,`,`here on ${L[away.seq[3]]}→${L[away.seq[4]]}`].forEach((t,i)=>T_(svg,gx+18,gy-9+i*13,t));
+  T_(svg,0,yb+128,"Rows are corners, columns are steps. Shown:",{fill:"var(--ink-3)",size:10.5});
+  T_(svg,0,yb+141,`${home.seq.map(c=>L[c]).join("→")} and ${away.seq.map(c=>L[c]).join("→")}`,{fill:"var(--ink-3)",size:10.5});
+}
+/* ================= the plot ================= */
+const plot=$("plot");const ctx=plot.getContext("2d");
+let geom=null;
+function plotGeom(){
+  const W=plot.clientWidth||plot.parentElement.clientWidth;const vertical=W<640;
+  const H=vertical?Math.round(Math.min(720,Math.max(560,W*1.7))):Math.round(Math.min(640,Math.max(440,W*0.46)));
+  const m=vertical?{a0:44,a1:H-64,c0:26,c1:W-10}:{a0:64,a1:W-148,c0:40,c1:H-24};
+  return {W,H,vertical,...m};
+}
+function strandPoint(g,lay,s,t,off){ // along, across
+  const step=(g.a1-g.a0)/(lay.n+1);const lane=(g.c1-g.c0)/4;
+  return [g.a0+t*step, g.c0+lane*(s.seq[t]+0.5)+off];
+}
+function pitches(g,lay){const lane=(g.c1-g.c0)/4,p=Math.min(7,0.88*lane/lay.maxB);return{home:p,away:p};}
+let baseCv=null,baseKey="";
+function drawPlot(){
+  const g=geom=plotGeom();const lay=layout(n);const dpr=Math.min(3,window.devicePixelRatio||1);
+  const W=Math.round(g.W*dpr),Hh=Math.round(g.H*dpr);
+  if(plot.width!==W||plot.height!==Hh||plot.style.height!==g.H+"px"){plot.style.height=g.H+"px";plot.width=W;plot.height=Hh;}
+  const col={ink:css("--ink"),ink2:css("--ink-2"),ink3:css("--ink-3"),rule:css("--rule"),rule2:css("--rule-2"),count:css("--count"),countDeep:css("--count-deep"),paper:css("--paper")};
+  const dark=css("--overprint")==="screen";
+  const XY=(a,c)=>g.vertical?[c,a]:[a,c];
+  const step=(g.a1-g.a0)/(n+1),lane=(g.c1-g.c0)/4;
+  const P=pitches(g,lay);
+  // every stroke is plotted once into a cached sheet; only the picked walk is redrawn on top
+  const key=[n,W,Hh,col.paper,col.count,col.ink3].join("|");
+  if(key!==baseKey){baseKey=key;baseCv=baseCv||document.createElement("canvas");baseCv.width=W;baseCv.height=Hh;
+  const ctx=baseCv.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,g.W,g.H);
+  // structure: lane hairlines, column ticks
+  ctx.lineWidth=0.5;ctx.strokeStyle=col.rule2;
+  for(let c=0;c<4;c++){const cc=g.c0+lane*(c+0.5);ctx.beginPath();ctx.moveTo(...XY(g.a0-10,cc));ctx.lineTo(...XY(g.a1+10,cc));ctx.stroke();}
+  ctx.strokeStyle=col.rule;
+  for(let t=0;t<=n+1;t++){const a=g.a0+t*step;ctx.beginPath();ctx.moveTo(...XY(a,g.c0-10));ctx.lineTo(...XY(a,g.c0-4));ctx.stroke();
+    ctx.beginPath();ctx.moveTo(...XY(a,g.c1+4));ctx.lineTo(...XY(a,g.c1+10));ctx.stroke();}
+  ctx.font=`400 10px "Martian Mono", ui-monospace, monospace`;ctx.fillStyle=col.ink3;ctx.textAlign="center";ctx.textBaseline="middle";
+  for(let t=1;t<=n;t++){const a=g.a0+t*step;const [x,y]=XY(a,g.c0-20);ctx.fillText(String(t),x,y);}
+  // registration crosses, as on a plot
+  const cross=(x,y)=>{ctx.beginPath();ctx.moveTo(x-5,y);ctx.lineTo(x+5,y);ctx.moveTo(x,y-5);ctx.lineTo(x,y+5);ctx.stroke();};
+  ctx.strokeStyle=col.ink3;ctx.lineWidth=0.5;
+  // lane letters
+  ctx.font=`500 15px "Martian Mono", ui-monospace, monospace`;ctx.fillStyle=col.ink;
+  for(let c=0;c<4;c++){const cc=g.c0+lane*(c+0.5);const [x,y]=g.vertical?[cc,g.a0-30]:[g.a0-40,cc];ctx.fillText(L[c],x,y);}
+  // strands
+  const drawGroup=(G,pitch,color,width,alpha)=>{
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.globalAlpha=alpha;
+    for(const s of G){ctx.beginPath();let prev=null;
+      for(let t=0;t<=n+1;t++){const p=strandPoint(g,lay,s,t,s.off[t]*pitch);
+        if(!prev)ctx.moveTo(...XY(p[0],p[1]));
+        else{const h=step*0.5;ctx.bezierCurveTo(...XY(prev[0]+h,prev[1]),...XY(p[0]-h,p[1]),...XY(p[0],p[1]));}
+        prev=p;}
+      ctx.stroke();}
+    ctx.globalAlpha=1;};
+  const away=lay.walks.filter(s=>!s.home),home=lay.walks.filter(s=>s.home);
+  ctx.globalCompositeOperation=dark?"screen":"multiply";
+  const dens=(pitch,w)=>Math.max(1,w/pitch);
+  // stroke opacity from coverage: where k strokes overlap one pixel, the ink should reach a set darkness,
+  // so overprinting (not saturation) shows the count. 1 − (1 − T)^(1/k) is the alpha that gives darkness T for k strokes.
+  const alphaFor=(T,k)=>1-Math.pow(1-T,1/Math.max(1,k));
+  const aAway=(dark?0.7:1)*Math.max(0.01,alphaFor(away.length<=64?0.55:0.3,dens(P.away,0.5)));
+  const aHome=alphaFor(0.95,dens(P.home,0.8));
+  drawGroup(away,P.away,col.ink3,0.5,aAway);
+  ctx.globalCompositeOperation="source-over";
+  drawGroup(home,P.home,col.count,0.8,aHome);
+  ctx.globalCompositeOperation="source-over";
+  // end labels, plotted in the machine's own lettering
+  const homeN=home.length,all=lay.walks.length;
+  ctx.textAlign=g.vertical?"center":"left";ctx.textBaseline="middle";
+  const endA=g.a1;const bLane=g.c0+lane*1.5;
+  if(!g.vertical){
+    ctx.font=`300 28px "Martian Mono", ui-monospace, monospace`;ctx.fillStyle=homeN?col.countDeep:col.ink3;
+    ctx.fillText(fmtI(homeN),endA+18,bLane-8);
+    ctx.font=`400 10px "Martian Mono", ui-monospace, monospace`;ctx.fillStyle=col.ink2;
+    ctx.fillText(homeN===1?"comes home":"come home",endA+18,bLane+14);
+    ctx.fillStyle=col.ink3;ctx.fillText(`of ${fmtI(all)} in all`,endA+18,g.c0+lane*3.5);
+    ctx.textAlign="center";ctx.fillText("start",g.a0+step*0.5,g.c1+20);
+    if(n>=1)ctx.fillText("end",g.a1-step*0.5,g.c1+20);
+  }else{
+    ctx.font=`300 24px "Martian Mono", ui-monospace, monospace`;ctx.fillStyle=homeN?col.countDeep:col.ink3;ctx.textAlign="left";
+    ctx.fillText(fmtI(homeN),g.c0+lane*1.0+4,endA+26);
+    ctx.font=`400 9.5px "Martian Mono", ui-monospace, monospace`;ctx.fillStyle=col.ink2;
+    ctx.fillText(homeN===1?"comes home":"come home",g.c0+lane*1.0+4,endA+48);
+    ctx.fillStyle=col.ink3;ctx.textAlign="right";ctx.fillText(`of ${fmtI(all)}`,g.c1,endA+48);
+  }
+  }
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,Hh);ctx.drawImage(baseCv,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
+  // the picked walk, heavy
+  const wk=lay.walks[picked];
+  if(wk){ctx.save();ctx.strokeStyle=wk.home?col.countDeep:col.ink;ctx.lineWidth=2;ctx.lineJoin="round";ctx.beginPath();let prev=null;
+    const pitch=wk.home?P.home:P.away;
+    for(let t=0;t<=n+1;t++){const p=strandPoint(g,lay,wk,t,wk.off[t]*pitch);
+      if(!prev)ctx.moveTo(...XY(p[0],p[1]));else{const h=step*0.5;ctx.bezierCurveTo(...XY(prev[0]+h,prev[1]),...XY(p[0]-h,p[1]),...XY(p[0],p[1]));}prev=p;}
+    ctx.stroke();ctx.restore();}
+}
+function pickAt(clientX,clientY,preferHome){
+  const r=plot.getBoundingClientRect();const x=clientX-r.left,y=clientY-r.top;const g=geom;if(!g)return;
+  const lay=layout(n);const [a,c]=g.vertical?[y,x]:[x,y];const step=(g.a1-g.a0)/(n+1);
+  let tf=(a-g.a0)/step;if(tf<0||tf>n+1)return;const t=Math.min(n,Math.floor(tf));
+  const xr=(a-(g.a0+t*step))/step; // solve x(s)=xr for the horizontal-tangent cubic
+  let lo=0,hi=1;for(let i=0;i<30;i++){const m=(lo+hi)/2;const xm=1.5*m-1.5*m*m+m*m*m;if(xm<xr)lo=m;else hi=m;}
+  const s=(lo+hi)/2,ys=3*s*s-2*s*s*s;const P=pitches(g,lay);
+  let best=-1,bd=1e9,bestHome=-1,bdh=1e9;
+  lay.walks.forEach((w,i)=>{const pitch=w.home?P.home:P.away;const p0=strandPoint(g,lay,w,t,w.off[t]*pitch),p1=strandPoint(g,lay,w,t+1,w.off[t+1]*pitch);
+    const cc=p0[1]+(p1[1]-p0[1])*ys,d=Math.abs(cc-c);if(d<bd){bd=d;best=i;}if(w.home&&d<bdh){bdh=d;bestHome=i;}});
+  const choose=(bestHome>=0&&bdh<10)?bestHome:best;
+  if(choose>=0&&choose!==picked){picked=choose;drawPlot();drawSolid();writeReadout();}
+}
+plot.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")pickAt(e.clientX,e.clientY);});
+plot.addEventListener("pointerdown",e=>pickAt(e.clientX,e.clientY));
+plot.addEventListener("keydown",e=>{
+  const lay=layout(n);const homes=lay.walks.map((w,i)=>w.home?i:-1).filter(i=>i>=0);const list=homes.length?homes:lay.walks.map((_,i)=>i);
+  let k=list.indexOf(picked);
+  if(e.key==="ArrowDown"||e.key==="ArrowRight"){k=(k+1)%list.length;}else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){k=(k-1+list.length)%list.length;}else return;
+  e.preventDefault();picked=list[k];drawPlot();drawSolid();writeReadout();});
+
+function writeReadout(){
+  const lay=layout(n);const wk=lay.walks[picked];if(!wk)return;
+  $("seq").textContent=wk.seq.map(c=>L[c]).join(" → ");
+  const endPlace=L[wk.seq[n]]+"→"+L[wk.seq[n+1]];
+  $("seqNote").innerHTML=wk.home
+    ?`${n} steps, starting on A→B and ending on A→B, heading the same way. <span class="c">A round trip.</span>`
+    :`${n} steps, starting on A→B and ending on ${endPlace}. Not a round trip.`;
+  $("seq").style.color=wk.home?"var(--count-deep)":"var(--ink)";
+}
+
+/* ================= the strip (also the control for n) ================= */
+const cols=$("cols");let stripVertical=null;
+function buildStrip(){
+  const vertical=matchMedia("(max-width: 620px)").matches;if(vertical===stripVertical)return;stripVertical=vertical;
+  $("strip").classList.toggle("vert",vertical);cols.setAttribute("aria-orientation",vertical?"vertical":"horizontal");
+  cols.textContent="";
+  for(let k=1;k<=12;k++){const c=document.createElement("div");c.className="col";c.dataset.n=k;
+    const bound=6*Math.SQRT2**k+5,diff=S.roundTrips[k]-2**k,pos=50-diff/bound*44; // percent along the gauge
+    c.innerHTML=`<span class="k">${k}</span><span class="rt">${fmtI(S.roundTrips[k])}</span><span class="tw">${fmtI(2**k)}</span>`+
+      `<span class="ga"><b class="band"></b><b class="zero"></b><i class="dot" style="${vertical?"left:"+(100-pos).toFixed(1):"top:"+pos.toFixed(1)}%"></i></span>`+
+      `<span class="ps">${fmtI(S.perStart[k])}</span><span class="lp">${fmtI(S.blocks[k])}</span>`;
+    cols.appendChild(c);}
+  if(typeof writeText==="function"&&cols.isConnected)cols.querySelectorAll(".col").forEach(c=>c.classList.toggle("on",+c.dataset.n===n));
+}
+let rendered=false;
+function setN(k){k=Math.max(1,Math.min(12,k));if(k===n&&rendered)return;n=k;rendered=true;
+  const lay=layout(n);const firstHome=lay.walks.findIndex(w=>w.home);picked=firstHome>=0?firstHome:0;renderAll();}
+function nFromPointer(e){const r=cols.getBoundingClientRect();
+  return stripVertical?1+Math.floor((e.clientY-r.top)/r.height*12):1+Math.floor((e.clientX-r.left)/r.width*12);}
+let dragging=false;
+cols.addEventListener("pointerdown",e=>{setN(nFromPointer(e));if(!stripVertical||e.pointerType==="mouse"){dragging=true;cols.setPointerCapture(e.pointerId);}});
+cols.addEventListener("pointermove",e=>{if(dragging)setN(nFromPointer(e));});
+cols.addEventListener("pointerup",()=>dragging=false);cols.addEventListener("pointercancel",()=>dragging=false);
+cols.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+  if(d){e.preventDefault();setN(n+d);}else if(e.key==="Home"){e.preventDefault();setN(1);}else if(e.key==="End"){e.preventDefault();setN(12);}});
+
+/* ================= the tones ================= */
+const lam=S.tones.find(t=>t.im>0);
+function supT(parent,base,exp,tail,attrs){const t=el("text",attrs,parent);t.appendChild(document.createTextNode(base));
+  const s=el("tspan",{dy:"-0.45em","font-size":"0.72em"},t,String(exp));const r=el("tspan",{dy:"0.45em"},t,tail||"");return t;}
+function drawTones(){
+  const svg=$("tones");svg.textContent="";
+  const W=440,H=330,cx=196,cy=170,sc=78;const X=re=>cx+re*sc,Y=im=>cy-im*sc;
+  el("line",{x1:X(-2.35),y1:cy,x2:X(2.75),y2:cy,stroke:"var(--rule)","stroke-width":0.6},svg);
+  el("line",{x1:cx,y1:Y(1.95),x2:cx,y2:Y(-1.95),stroke:"var(--rule)","stroke-width":0.6},svg);
+  for(const v of [-2,-1,1,2])el("line",{x1:X(v),y1:cy-3,x2:X(v),y2:cy+3,stroke:"var(--ink-3)","stroke-width":0.6},svg);
+  for(const v of [-1,1])el("line",{x1:cx-3,y1:Y(v),x2:cx+3,y2:Y(v),stroke:"var(--ink-3)","stroke-width":0.6},svg);
+  T_(svg,X(-2),cy+17,MINUS+"2",{anchor:"middle",fill:"var(--ink-3)",size:10.5});
+  T_(svg,cx+7,Y(1)+4,"i",{fill:"var(--ink-3)",size:10.5});T_(svg,cx+7,Y(-1)+4,MINUS+"i",{fill:"var(--ink-3)",size:10.5});
+  T_(svg,X(2.75),cy+17,"real",{anchor:"end",fill:"var(--ink-3)",size:10.5});
+  T_(svg,cx-6,Y(1.9),"imaginary",{anchor:"end",fill:"var(--ink-3)",size:10.5});
+  el("circle",{cx,cy,r:Math.SQRT2*sc,fill:"none",stroke:"var(--tone)","stroke-width":0.8},svg);
+  // pairs that multiply to 2
+  el("path",{d:`M${X(1)+3},${cy+12} Q${X(1.5)},${cy+44} ${X(2)-3},${cy+12}`,fill:"none",stroke:"var(--ink-3)","stroke-width":0.6},svg);
+  T_(svg,X(1.5),cy+52,"2 × 1 = 2",{anchor:"middle",size:10.5});
+  el("line",{x1:X(lam.re),y1:Y(lam.im)+15,x2:X(lam.re),y2:Y(-lam.im)-15,stroke:"var(--ink-3)","stroke-width":0.6,"stroke-dasharray":"2 3"},svg);
+  T_(svg,X(lam.re)+7,cy-56,"each times its",{size:10.5});T_(svg,X(lam.re)+7,cy-44,"mirror image = 2",{size:10.5});
+  for(const t of S.tones){const x=X(t.re),y=Y(t.im);
+    el("circle",{cx:x,cy:y,r:4,fill:"var(--tone)"},svg);
+    for(let k=1;k<t.mult;k++)el("circle",{cx:x,cy:y,r:4+k*3.4,fill:"none",stroke:"var(--tone)","stroke-width":1},svg);}
+  const lab=(x,y,txt,anchor)=>T_(svg,x,y,txt,{anchor,fill:"var(--tone-deep)",size:10.5});
+  lab(X(2)+8,cy-12,"2, once");
+  lab(X(1)-16,cy+24,"1, three times","end");
+  lab(X(-1)-10,cy-14,MINUS+"1, twice","end");
+  lab(X(lam.re)+18,Y(lam.im)-6,`(${MINUS}1 + i√7)/2, three times`);
+  lab(X(lam.re)+18,Y(-lam.im)+14,`(${MINUS}1 ${MINUS} i√7)/2, three times`);
+  const a=-2.45,rx=X(Math.SQRT2*Math.cos(a)),ry=Y(Math.SQRT2*Math.sin(a));
+  el("circle",{cx:rx,cy:ry,r:1.8,fill:"var(--ink)"},svg);
+  el("polyline",{points:`${rx},${ry} ${rx-18},${ry+18} ${rx-30},${ry+18}`,fill:"none",stroke:"var(--ink-3)","stroke-width":0.6},svg);
+  T_(svg,rx-33,ry+15,"circle of",{anchor:"end",size:10.5});T_(svg,rx-33,ry+27,"radius √2",{anchor:"end",size:10.5});
+  T_(svg,W,H-6,"a ring around a dot: the same tone once more",{anchor:"end",fill:"var(--ink-3)",size:10.5});
+}
+function drawSpiral(){
+  const svg=$("spiral");svg.textContent="";
+  const K=5;const pts=[];for(let k=1;k<=K;k++)pts.push(S.pw([lam.re,lam.im],k));
+  const sc=27,cx=170,cy=132;const X=re=>cx+re*sc,Y=im=>cy-im*sc;
+  el("line",{x1:X(-5.9),y1:cy,x2:X(3.2),y2:cy,stroke:"var(--rule)","stroke-width":0.6},svg);
+  el("line",{x1:cx,y1:Y(4.4),x2:cx,y2:Y(-2),stroke:"var(--rule)","stroke-width":0.6},svg);
+  el("circle",{cx,cy,r:Math.SQRT2*sc,fill:"none",stroke:"var(--rule)","stroke-width":0.6},svg);
+  el("polyline",{points:pts.map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "),fill:"none",stroke:"var(--tone)","stroke-width":0.6,"stroke-dasharray":"1.5 2.5"},svg);
+  pts.forEach((p,i)=>{const k=i+1;el("line",{x1:cx,y1:cy,x2:X(p[0]),y2:Y(p[1]),stroke:"var(--tone)","stroke-width":k===1?1.8:0.9},svg);
+    el("circle",{cx:X(p[0]),cy:Y(p[1]),r:2.6,fill:"var(--tone)"},svg);
+    const ang=Math.atan2(p[1],p[0]);T_(svg,X(p[0])+Math.cos(ang)*13,Y(p[1])-Math.sin(ang)*13+4,String(k),{anchor:"middle",fill:"var(--tone-deep)",size:11,attrs:{"font-weight":500}});});
+  const a1=0,a2=Math.atan2(lam.im,lam.re);const r=16;
+  el("path",{d:`M${cx+r},${cy} A${r},${r} 0 0 0 ${cx+r*Math.cos(a2)},${cy-r*Math.sin(a2)}`,fill:"none",stroke:"var(--ink-2)","stroke-width":0.7},svg);
+  const deg=(a2*180/Math.PI).toFixed(1);
+  ["power 1: the tone itself,","length √2 ≈ 1.414, at",`${deg}° from the real axis.`,"","each power after it turns",`${deg}° further and is`,"√2 times longer."].forEach((t,i)=>T_(svg,256,26+i*15,t,{size:11}));
+}
+
+/* ================= the chain ================= */
+function drawChain(){
+  const svg=$("chain");svg.textContent="";
+  const one=S.tones.find(t=>t.re===1&&t.im===0),mone=S.tones.find(t=>t.re===-1&&t.im===0),two=S.tones.find(t=>t.re===2&&t.im===0),lb=S.tones.find(t=>t.im<0);
+  const P=t=>S.pw([t.re,t.im],n);
+  // order: the long arrow 2ⁿ; then each complex tone followed by its mirror image, three times; then the five short ones
+  const terms=[{z:P(two),w:2.4,kind:"two"}];for(let k=0;k<lam.mult;k++){terms.push({z:P(lam),w:1.5,kind:"pair"});terms.push({z:P(lb),w:1.5,kind:"pair"});}
+  for(let k=0;k<one.mult;k++)terms.push({z:P(one),w:1.1,kind:"short"});for(let k=0;k<mone.mult;k++)terms.push({z:P(mone),w:1.1,kind:"short"});
+  const pts=[[0,0]];terms.forEach(t=>{const p=pts[pts.length-1];pts.push([p[0]+t.z[0],p[1]+t.z[1]]);});
+  const end=pts[pts.length-1],two_n=2**n;
+  const W=Math.max(300,svg.parentElement.clientWidth||900),narrow=W<640;
+  // ——— band: the whole chain at its true scale ———
+  const padX=narrow?8:16;
+  const xmin=Math.min(0,...pts.map(p=>p[0])),xmax=Math.max(...pts.map(p=>p[0]));
+  const scT=(W-2*padX)/(xmax-xmin);
+  // ——— panel: the tail, magnified (or, when that would barely magnify, the whole chain) ———
+  const Wp=narrow?W:Math.min(W*0.62,780),panelX=W-Wp,m=narrow?46:64;let Hp=narrow?280:330;
+  const fit=(lo,hi,reach)=>Math.min((Wp-2*m)/Math.max(hi-lo,1e-9),(Hp-2*m)/(2*reach));
+  let tail=pts.slice(1),tx0=Math.min(...tail.map(p=>p[0])),tx1=Math.max(...tail.map(p=>p[0])),reach=Math.max(...tail.map(p=>Math.abs(p[1])),0.5);
+  let scM=fit(tx0,tx1,reach);const whole=(tx1-tx0)>0.3*(xmax-xmin)||scM/scT<1.4; // the end of the chain is a large part of it: no inset needed
+  if(whole){tx0=xmin;tx1=xmax;reach=Math.max(...pts.map(p=>Math.abs(p[1])),0.5);scM=fit(tx0,tx1,reach);}
+  Hp=Math.max(narrow?190:210,Math.min(Hp,2*reach*scM+2*m));
+  const vy0=-reach,vy1=reach,ty0=Math.min(...tail.map(p=>p[1])),ty1=Math.max(...tail.map(p=>p[1]));
+  const bandHalf=Math.max(6,reach*scT),bandY=24+bandHalf;
+  const XT=v=>padX+(v-xmin)*scT,YT=v=>bandY-v*scT;
+  const panelTop=whole?18:bandY+bandHalf+40;
+  const midX=(tx0+tx1)/2,midY=0;const pcx=panelX+Wp/2,pcy=panelTop+Hp/2;
+  const XM=v=>pcx+(v-midX)*scM,YM=v=>pcy-(v-midY)*scM;
+  const H=panelTop+Hp+(narrow?20:10);
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+  const line=(x1,y1,x2,y2,stroke,w,extra)=>el("line",Object.assign({x1,y1,x2,y2,stroke,"stroke-width":w},extra||{}),svg);
+  const arrow=(xa,ya,xb,yb,w,color)=>{const dx=xb-xa,dy=yb-ya,len=Math.hypot(dx,dy);if(len<0.8)return;
+    const ux=dx/len,uy=dy/len,hl=Math.min(8,len*0.42),hw=Math.min(3.4,len*0.2);
+    line(xa,ya,xb-ux*hl*0.7,yb-uy*hl*0.7,color,w,{"stroke-linecap":"round"});
+    el("path",{d:`M${xb},${yb}L${xb-ux*hl-uy*hw},${yb-uy*hl+ux*hw}L${xb-ux*hl+uy*hw},${yb-uy*hl-ux*hw}Z`,fill:color},svg);};
+  // band
+  if(!whole){
+  T_(svg,0,10,"the whole chain, true to scale",{fill:"var(--ink-3)",size:10.5});
+  line(XT(xmin)-4,bandY,XT(xmax)+4,bandY,"var(--rule)",0.6);
+  line(XT(0),bandY-4,XT(0),bandY+4,"var(--ink-3)",0.6);T_(svg,XT(0),bandY+16,"0",{anchor:"middle",fill:"var(--ink-3)",size:10.5});
+  for(let i=0;i<terms.length;i++)arrow(XT(pts[i][0]),YT(pts[i][1]),XT(pts[i+1][0]),YT(pts[i+1][1]),i?1:1.8,"var(--tone)");
+  // the loupe: a hairline box around the tail, and leaders down to the panel
+  const bx0=XT(tx0)-4,bx1=XT(tx1)+4,by0=YT(vy1)-3,by1=YT(vy0)+3;
+  const lb0=Math.min(bx0,bx1-10),lb1=Math.max(bx1,lb0+10);
+  el("rect",{x:lb0,y:by0,width:lb1-lb0,height:by1-by0,fill:"none",stroke:"var(--ink-2)","stroke-width":0.7},svg);
+  line(lb0,by1,panelX,panelTop,"var(--rule)",0.6);line(lb1,by1,W,panelTop,"var(--rule)",0.6);
+  el("rect",{x:panelX,y:panelTop,width:Wp,height:Hp,fill:"none",stroke:"var(--rule)","stroke-width":0.6},svg);
+  }
+  const mag=scM/scT;
+  T_(svg,panelX+8,panelTop+16,whole?"the whole chain":`the end of the chain, magnified ${mag>=10?Math.round(mag):mag.toFixed(1)} times`,{fill:"var(--ink-3)",size:10.5});
+  // panel: the real axis with whole-number ticks
+  const clipId="chainclip";const defs=el("defs",{},svg);const cp=el("clipPath",{id:clipId},defs);el("rect",{x:panelX,y:panelTop,width:Wp,height:Hp},cp);
+  const g=el("g",{"clip-path":`url(#${clipId})`},svg);
+  const gl=(x1,y1,x2,y2,stroke,w,extra)=>el("line",Object.assign({x1,y1,x2,y2,stroke,"stroke-width":w},extra||{}),g);
+  const oy=YM(0);gl(panelX,oy,panelX+Wp,oy,"var(--rule)",0.6);
+  let stepT=1;for(const s of [1,2,5,10,20,50,100,200,500,1000]){stepT=s;if(s*scM>=7)break;}
+  const v0=Math.ceil((midX-(Wp/2)/scM)/stepT)*stepT,v1=Math.floor((midX+(Wp/2)/scM)/stepT)*stepT;
+  for(let v=v0;v<=v1;v+=stepT)gl(XM(v),oy-2.5,XM(v),oy+2.5,"var(--ink-3)",0.5);
+  // the incoming long arrow
+  const xin=Math.max(panelX,XM(0));
+  if(XM(two_n)-xin>2){gl(xin,oy,XM(two_n)-6,oy,"var(--tone)",2.4,{"stroke-linecap":"round"});
+    el("path",{d:`M${XM(two_n)},${oy}L${XM(two_n)-9},${oy-3.6}L${XM(two_n)-9},${oy+3.6}Z`,fill:"var(--tone)"},g);}
+  const g2=svg;
+  for(let i=1;i<terms.length;i++)arrow(XM(pts[i][0]),YM(pts[i][1]),XM(pts[i+1][0]),YM(pts[i+1][1]),terms[i].w,"var(--tone)");
+  for(let i=1;i<pts.length;i++)el("circle",{cx:XM(pts[i][0]),cy:YM(pts[i][1]),r:1.6,fill:"var(--tone)"},svg);
+  // labels in the panel
+  const down=Math.abs(ty0)>=Math.abs(ty1); // does the zigzag hang below the axis?
+  supT(svg,"2",n,` = ${fmtI(two_n)}`,{x:Math.max(panelX+10,Math.min(XM(two_n),panelX+Wp)-14),y:down?oy-10:oy+20,"text-anchor":XM(two_n)-14>panelX+120?"end":"start",fill:"var(--tone-deep)","font-family":"var(--mono)","font-size":11.5});
+  if(XM(0)<panelX-2)T_(svg,panelX+8,panelTop+30,"the long arrow starts at 0, off to the left",{fill:"var(--ink-3)",size:10.5});
+  line(XM(two_n),oy+3,XM(two_n),oy+10,"var(--ink-3)",0.6);
+  const pl=P(lam),pm=P(lb);
+  T_(svg,pcx,down?panelTop+Hp-12:panelTop+46,`each pair: (${fmtC(pl[0],pl[1])}) + (${fmtC(pm[0],pm[1])}) = ${fmt1(pl[0]+pm[0])}`,{anchor:"middle",fill:"var(--tone-deep)",size:10.5});
+  const ex=XM(end[0]);
+  line(ex,oy-14,ex,oy+14,"var(--count)",1.8);
+  const ly=down?oy-46:oy+50;
+  if(down){if(oy-14-(ly+8)>2)line(ex,ly+8,ex,oy-14,"var(--count)",0.6);}else if(ly-22-(oy+14)>2)line(ex,oy+14,ex,ly-22,"var(--count)",0.6);
+  const cxl=Math.min(Math.max(ex,panelX+60),panelX+Wp-60);
+  T_(svg,cxl,ly,fmtI(Math.round(end[0])),{anchor:"middle",fill:"var(--count-deep)",size:24,attrs:{"font-weight":300}});
+  T_(svg,cxl,ly+16,"round trips",{anchor:"middle",fill:"var(--count-deep)",size:10.5});
+  // left of the panel on wide screens: how the chain is built
+  if(!narrow){const shortSeen=scM>=5;
+    const k=["The chain, tip to tail:","","the long arrow, 2 raised to the power "+n+";","then three pairs, each a complex tone","followed by its mirror image;","then three 1s and two "+MINUS+"1s, each raised","to the power "+n+(shortSeen?".":", too short to see here."),"","It ends exactly on a whole number:"];
+    k.forEach((t,i)=>T_(svg,0,panelTop+40+i*16,t,{size:10.5,fill:i===0?"var(--ink)":"var(--ink-2)"}));
+    T_(svg,0,panelTop+40+9*16,`the count of round trips, ${fmtI(S.roundTrips[n])}.`,{size:10.5,fill:"var(--count-deep)"});}
+  $("chainCap").textContent=`The twelve tones, each raised to the power ${n}, laid tip to tail`;
+}
+
+/* ================= text that depends on n ================= */
+function writeText(){
+  const lay=layout(n);const home=lay.walks.filter(w=>w.home).length,all=lay.walks.length;
+  $("tally").innerHTML=`<span class="big c">${fmtI(home)}</span> of these <span class="big">${fmtI(all)}</span> walks come home.<br><span style="color:var(--ink-2)">From all twelve starting places together: <span class="big c">${fmtI(S.roundTrips[n])}</span> round trips.</span>`;
+  document.querySelectorAll("#nrow button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===n)));
+  $("regN").textContent=`drawn for n = ${n}`;
+  const one=S.tones.find(t=>t.re===1&&t.im===0),mone=S.tones.find(t=>t.re===-1&&t.im===0),lb=S.tones.find(t=>t.im<0);
+  const pl=S.pw([lam.re,lam.im],n),pm=S.pw([lb.re,lb.im],n);
+  const ones=one.mult,mones=mone.mult*((n%2)?-1:1);
+  $("sum").innerHTML=`<span class="t">${fmtI(2**n)}</span> + <span class="t">3 × 1</span> + <span class="t">2 × ${(n%2)?"("+MINUS+"1)":"1"}</span> + <span class="t">3 × (${fmtC(pl[0],pl[1],3)})</span> + <span class="t">3 × (${fmtC(pm[0],pm[1],3)})</span> = <span class="c">${fmtI(S.roundTrips[n])}</span>`+
+    `<br><span style="color:var(--ink-3)">The five short arrows are the 1s and ${MINUS}1s raised to the power ${n}; together they add ${ones+mones}. Each complex tone is followed by its mirror image, so the chain zigzags back to the real axis after every pair: the imaginary parts cancel exactly.</span>`;
+  document.querySelectorAll("[data-v]").forEach(e=>{const v=e.dataset.v;
+    e.textContent=v==="n"?String(n):v==="two"?fmtI(2**n):v==="bound"?(6*Math.SQRT2**n+5).toFixed(1):v==="rt"?fmtI(S.roundTrips[n]):"";});
+  cols.setAttribute("aria-valuenow",n);cols.setAttribute("aria-valuetext",`n = ${n}: ${S.roundTrips[n]} round trips`);
+  cols.querySelectorAll(".col").forEach(c=>c.classList.toggle("on",+c.dataset.n===n));
+}
+function writeTonesList(){
+  const dl=$("toneslist");dl.innerHTML="";
+  const name=t=>t.im===0?(t.re<0?MINUS:"")+Math.abs(t.re):`(${MINUS}1 ${t.im>0?"+":MINUS} i√7)/2`;
+  const order=[...S.tones].sort((a,b)=>(a.im!==0)-(b.im!==0)||b.re-a.re||b.im-a.im);
+  for(const t of order){const dt=document.createElement("dt");dt.textContent=name(t);const dd=document.createElement("dd");
+    dd.textContent=(["","once","twice","three times"][t.mult]||t.mult+" times")+(t.im!==0?`   ≈ ${fmtC(t.re,t.im,3)}`:"");dl.append(dt,dd);}
+}
+
+function renderAll(){drawPlot();drawSolid();writeReadout();drawChain();writeText();}
+
+/* ================= boot ================= */
+{const nr=$("nrow");for(let k=1;k<=12;k++){const b=document.createElement("button");b.type="button";b.dataset.n=k;b.textContent=k;b.setAttribute("aria-label",`${k} step${k>1?"s":""}`);b.addEventListener("click",()=>setN(k));nr.appendChild(b);}}
+buildStrip();drawKey();drawTones();drawSpiral();writeTonesList();
+setN(9);
+const chk=$("check"),chkT=$("checkText");
+if(fails.length){chk.classList.add("bad");chkT.textContent=`Check failed: ${fails.length} of ${nChecks} computed values disagree with the reference: ${fails.slice(0,4).join("; ")}${fails.length>4?"…":""}`;console.error("Plate check failed",fails);}
+else chkT.textContent=`Checked when this page loaded: the 12 × 12 table was built from the walker’s rule, and its powers, eigenvalues and walks were computed afresh. All ${nChecks} checks against the reference values agree.`;
+let rz=null;new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(()=>{drawPlot();drawChain();buildStrip();writeText();});}).observe(plot.parentElement);
+const redrawTheme=()=>{drawPlot();};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redrawTheme);
+new MutationObserver(redrawTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+if(document.fonts&&document.fonts.ready&&document.fonts.ready.then)document.fonts.ready.then(()=>{baseKey="";drawPlot();});
+})();
+</script>

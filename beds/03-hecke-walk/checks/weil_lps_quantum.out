@@ -1,0 +1,18 @@
+PASS group compression and Harrow eigenvalues: (60, 3.5185019723022305e-15, 2.220446049250313e-16)
+PASS worked example adjacency and first unitary: (3.252899310416338e-15, 2.603703785810335e-16)
+PASS reference partial transpose t=0.2000000: -0.372290198
+PASS reference partial transpose t=1.1770846: -0.000000000
+PASS reference partial transpose t=2.0000000: 0.134021302
+PASS isospectral dephasings, fixed input: 0.04000000000000001
+PASS isospectral dephasings, fixed input: -0.019999999999999962
+PASS edge memory determinant: 1.0454875104409608e-14
+PASS power square and eventual CP N=5 p=29 sign=1: min=0.187648456, identity witness=0.187648456, certified among k<=10: 9
+PASS power square and eventual CP N=5 p=29 sign=-1: min=0.403800475, identity witness=0.403800475, certified among k<=10: 9
+PASS power square and eventual CP N=11 p=5 sign=1: min=-0.797844168, identity witness=-0.769230769, certified among k<=10: 5
+PASS power square and eventual CP N=11 p=5 sign=-1: min=-0.733289506, identity witness=-0.723076923, certified among k<=10: 6
+PASS power square and eventual CP N=13 p=17 sign=1: min=-0.250017611, identity witness=-0.247290640, certified among k<=10: 7
+PASS power square and eventual CP N=13 p=17 sign=-1: min=-0.235026471, identity witness=-0.234482759, certified among k<=10: 7
+PASS power square and eventual CP N=19 p=5 sign=1: min=-1.538461538, identity witness=-1.538461538, certified among k<=10: 4
+PASS exact Choi witness: -1.5384615384615385
+PASS power square and eventual CP N=19 p=5 sign=-1: min=-1.263380749, identity witness=-1.256410256, certified among k<=10: 4
+PASS exact Choi witness: -1.2564102564102564

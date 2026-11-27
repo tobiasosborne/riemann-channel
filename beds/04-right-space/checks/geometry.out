@@ -1,0 +1,28 @@
+PASS positive similitude g=1 min eigenvalue=0.876894
+PASS effective residual on graph surface residual=42 affine residual=21
+PASS positive similitude g=2 min eigenvalue=0.727998
+PASS effective residual on graph surface residual=51 affine residual=30
+PASS Galois fiber count [0, 1, 2]
+PASS Galois fiber count [1, 2, 0]
+PASS Galois fiber count [2, 0, 1]
+PASS chain compression ([[13.0, 18.0], [18.0, 37.0]], 86.0, 156.99999999999994)
+PASS trace log 5.056245805348308
+PASS polar volume lost (1.0, 156.99999999999994)
+PASS finite graded shift [[2.0, 0.0], [3.0, 6.0], [0.0, 1.0]]
+PASS product formula (-1.7635885922613588, 1.7635885922613586)
+PASS product formula (0.6931471805599453, -0.6931471805599453)
+PASS error absorption per fa (5505493061443.341, 31250000000000.0)
+PASS mixed cutoff Gram [0.05979908 0.96406937 3.40551107]
+PASS Weil form recovery ((17.881656888913852+0j), (17.88165688891385+0j))
+PASS Weil form recovery ((12.251140989225583+0j), (12.251140989225584+0j))
+PASS self-dual comb 7.401486830834377e-17
+PASS Poisson overlap (2, 6.0)
+PASS Poisson overlap (3, 6.0)
+PASS Poisson overlap (4, 3.0)
+PASS Poisson overlap (6, 6.0)
+PASS Poisson overlap (9, 2.0)
+PASS Poisson overlap (12, 3.0)
+PASS normalized determinant ratio (0.15555555555555575, 0.15555555555555553)
+PASS dyadic polar obstruction (0.7071067811865475, 1.4142135623730951)
+PASS finite-shell coefficient 0.0
+PASS discrete spectrum mean square (6.316501363428767, 6.3159670193354085)

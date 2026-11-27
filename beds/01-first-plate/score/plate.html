@@ -1,0 +1,1524 @@
+<title>Twelve Tones</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap');
+
+:root {
+  --paper: oklch(0.968 0.011 88);
+  --paper-2: oklch(0.945 0.013 85);
+  --wash: oklch(0.925 0.017 82);
+  --ink: oklch(0.25 0.016 60);
+  --ink-2: oklch(0.45 0.016 62);
+  --ink-3: oklch(0.62 0.013 70);
+  --rule: oklch(0.83 0.012 80);
+  --rule-2: oklch(0.905 0.010 84);
+  --tone: oklch(0.52 0.088 195);
+  --tone-deep: oklch(0.44 0.072 198);
+  --tone-tint: oklch(0.925 0.028 192);
+  --count: oklch(0.64 0.145 58);
+  --count-deep: oklch(0.50 0.125 52);
+  --count-tint: oklch(0.93 0.045 72);
+  --display: "Bodoni Moda", "Bodoni 72", Didot, "Libre Bodoni", Georgia, serif;
+  --text: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: oklch(0.205 0.011 65);
+    --paper-2: oklch(0.235 0.012 65);
+    --wash: oklch(0.262 0.014 66);
+    --ink: oklch(0.925 0.013 85);
+    --ink-2: oklch(0.77 0.013 80);
+    --ink-3: oklch(0.585 0.012 75);
+    --rule: oklch(0.37 0.012 70);
+    --rule-2: oklch(0.29 0.012 68);
+    --tone: oklch(0.76 0.085 192);
+    --tone-deep: oklch(0.83 0.07 190);
+    --tone-tint: oklch(0.30 0.035 198);
+    --count: oklch(0.79 0.135 70);
+    --count-deep: oklch(0.85 0.115 75);
+    --count-tint: oklch(0.31 0.05 62);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: oklch(0.205 0.011 65);
+  --paper-2: oklch(0.235 0.012 65);
+  --wash: oklch(0.262 0.014 66);
+  --ink: oklch(0.925 0.013 85);
+  --ink-2: oklch(0.77 0.013 80);
+  --ink-3: oklch(0.585 0.012 75);
+  --rule: oklch(0.37 0.012 70);
+  --rule-2: oklch(0.29 0.012 68);
+  --tone: oklch(0.76 0.085 192);
+  --tone-deep: oklch(0.83 0.07 190);
+  --tone-tint: oklch(0.30 0.035 198);
+  --count: oklch(0.79 0.135 70);
+  --count-deep: oklch(0.85 0.115 75);
+  --count-tint: oklch(0.31 0.05 62);
+  color-scheme: dark;
+}
+
+body { background: var(--paper); color: var(--ink); margin: 0; }
+
+.plate {
+  font-family: var(--text);
+  font-size: clamp(17px, 0.95rem + 0.25vw, 19px);
+  line-height: 1.56;
+  font-optical-sizing: auto;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  color: var(--ink);
+  background: var(--paper);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 64px 96px;
+  -webkit-text-size-adjust: 100%;
+  overflow-wrap: break-word;
+}
+.plate *, .plate *::before, .plate *::after { box-sizing: border-box; }
+.grid {
+  max-width: 1160px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) minmax(0, 17rem);
+  column-gap: 3.5rem;
+  justify-content: center;
+}
+.grid > * { grid-column: 1; min-width: 0; }
+.grid > .wide, .grid > figure, .grid > .row, .grid > section { grid-column: 1 / -1; }
+section, .row {
+  display: grid; grid-template-columns: subgrid; column-gap: 3.5rem; min-width: 0;
+}
+section > *, .row > * { grid-column: 1; min-width: 0; }
+section > .row, section > figure, section > .wide { grid-column: 1 / -1; }
+.row > .note, .row > .key { grid-column: 2; }
+.row > .note { align-self: start; }
+.row > .frontis { grid-column: 2; align-self: start; padding-top: 2.2rem; }
+
+p { margin: 0 0 0.85em; }
+i, em { font-style: italic; }
+sup { font-size: 0.68em; line-height: 0; vertical-align: 0.5em; font-variant-numeric: lining-nums; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: 0.07em; }
+.nb { white-space: nowrap; }
+.tone-ink { color: var(--tone-deep); }
+.count-ink { color: var(--count-deep); }
+
+/* header */
+.overline { font-variant-caps: all-small-caps; letter-spacing: 0.14em; color: var(--ink-2); margin: 0 0 0.6rem; font-size: 0.95em; }
+h1 {
+  font-family: var(--display); font-weight: 400; font-optical-sizing: auto;
+  font-size: clamp(58px, 10vw, 128px); line-height: 0.92; letter-spacing: -0.012em;
+  margin: 0 0 1.1rem; font-variation-settings: "opsz" 56;
+}
+.dek { font-style: italic; font-size: 1.32em; line-height: 1.35; color: var(--ink-2); margin: 0 0 2.4rem; max-width: 30em; }
+.lede { font-size: 1.08em; }
+.inks { margin-top: 0.4rem; }
+.swatch { display: inline-block; width: 0.62em; height: 0.62em; border-radius: 50%; vertical-align: 0.06em; margin-right: 0.18em; }
+.swatch.t { background: var(--tone); } .swatch.c { background: var(--count); }
+
+h2 {
+  font-family: var(--display); font-weight: 400; font-size: clamp(30px, 2.2rem + 0.6vw, 44px);
+  line-height: 1.05; margin: 2.9em 0 0.7em; font-variation-settings: "opsz" 28;
+  position: relative; display: flex; align-items: baseline; gap: 0.4em;
+}
+h2 .numeral { font-family: var(--display); font-variation-settings: "opsz" 28; font-size: 0.62em; color: var(--ink-3); position: absolute; right: 100%; margin-right: 0.75em; white-space: nowrap; }
+
+.note {
+  font-size: 0.8em; line-height: 1.5; color: var(--ink-2);
+  padding-top: 0.25em;
+}
+.note p { margin: 0 0 0.6em; }
+.claim {
+  font-style: italic; font-size: 1.28em; line-height: 1.42; color: var(--ink);
+  margin: 1.2em 0 1.3em; padding: 0.85em 0; border-top: 0.75px solid var(--rule); border-bottom: 0.75px solid var(--rule);
+}
+ul.notice-list { margin: 0 0 1em; padding: 0; list-style: none; counter-reset: k; }
+ul.notice-list li { position: relative; padding-left: 2.1em; margin-bottom: 0.75em; counter-increment: k; }
+ul.notice-list li::before { content: counter(k); position: absolute; left: 0.2em; top: 0.05em; font-family: var(--text); font-size: 1.05em; color: var(--ink-3); font-variant-numeric: lining-nums; }
+
+/* figures */
+figure { margin: 2.2em 0 2.6em; display: grid; grid-template-columns: subgrid; column-gap: 3.5rem; grid-column: 1 / -1; }
+figure > * { grid-column: 1 / -1; min-width: 0; }
+.art { position: relative; width: 100%; }
+.art svg { display: block; overflow: visible; }
+.art:focus-visible, svg:focus-visible, canvas:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.pair { display: flex; flex-wrap: wrap; gap: 28px 44px; align-items: flex-start; }
+figcaption, .cap { font-size: 0.86em; line-height: 1.5; color: var(--ink-2); }
+figcaption b, .cap b { color: var(--ink); font-weight: 600; }
+.figno { font-variant-caps: all-small-caps; letter-spacing: 0.08em; color: var(--ink); margin-right: 0.35em; font-weight: 600; }
+.foot { margin-top: 1.2em; }
+.readout { font-size: 0.92em; line-height: 1.5; margin: 1em 0 0; color: var(--ink); min-height: 3em; }
+.hint { color: var(--ink-3); font-style: italic; }
+
+.ctl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin: 0 0 14px; font-size: 0.9em; color: var(--ink-2); }
+.ctl .grp { display: inline-flex; align-items: baseline; gap: 4px; }
+.ctl .val { font-variant-numeric: lining-nums tabular-nums; color: var(--ink); min-width: 1.6em; text-align: center; display: inline-block; }
+.ctl .val.big { font-family: var(--display); font-size: 1.5em; line-height: 1; }
+button.b {
+  font: inherit; color: var(--ink); background: none; border: 0; padding: 2px 7px; margin: 0; cursor: pointer;
+  border-radius: 2px; line-height: 1.2;
+}
+button.b:hover { background: var(--wash); }
+button.b:disabled { color: var(--rule); cursor: default; background: none; }
+button.b:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+button.b.play { font-style: italic; color: var(--ink-2); }
+
+/* keys */
+.key { font-size: 0.78em; }
+.key h4 { margin: 0 0 6px; font-weight: 400; font-variant-caps: all-small-caps; letter-spacing: 0.13em; color: var(--ink-2); font-size: 1.05em; }
+.key svg { display: block; overflow: visible; }
+
+/* svg type and marks */
+.plate svg text { font-family: var(--text); font-variant-numeric: lining-nums tabular-nums; }
+.l { font-size: 12.5px; fill: var(--ink-2); }
+.l-s { font-size: 11px; fill: var(--ink-3); }
+.l-i { font-style: italic; }
+.l-ink { fill: var(--ink); }
+.l-tone { fill: var(--tone-deep); }
+.l-count { fill: var(--count-deep); }
+.l-sc { font-variant-caps: all-small-caps; letter-spacing: 0.1em; }
+.l-bod { font-family: var(--display) !important; font-variation-settings: "opsz" 12; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hair { stroke: var(--rule); stroke-width: 0.75; fill: none; }
+.hair-2 { stroke: var(--rule-2); stroke-width: 0.75; fill: none; }
+.hair-3 { stroke: var(--ink-3); stroke-width: 0.75; fill: none; }
+.lead { stroke: var(--ink-3); stroke-width: 0.6; fill: none; }
+.dash { stroke-dasharray: 2.5 3; }
+.wash { fill: var(--wash); }
+.paper2 { fill: var(--paper-2); }
+.hand { stroke: var(--tone); stroke-linecap: round; fill: none; }
+.tone-f { fill: var(--tone); }
+.tone-s { stroke: var(--tone); fill: none; }
+.count-f { fill: var(--count); }
+.count-s { stroke: var(--count); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ink-f { fill: var(--ink); }
+.ink-s { stroke: var(--ink); fill: none; }
+.ink3-f { fill: var(--ink-3); }
+.paper-f { fill: var(--paper); }
+.hit { fill: transparent; cursor: pointer; }
+.clickable { cursor: pointer; }
+
+/* wall */
+.wall { width: 100%; display: block; cursor: pointer; }
+.loops { margin: 1.2em 0 0; border-collapse: collapse; font-size: 0.82em; font-variant-numeric: lining-nums tabular-nums; }
+.loops th { font-weight: 400; text-align: left; color: var(--ink-2); padding: 2px 14px 2px 0; font-style: italic; white-space: nowrap; }
+.loops td { text-align: right; padding: 2px 0 2px 10px; min-width: 2.2em; }
+.loops tr.c td, .loops td.c { color: var(--count-deep); }
+.loops tr.e td, .loops td.e { color: var(--ink-3); }
+.loops-wrap { overflow-x: auto; max-width: 100%; }
+
+/* names strip */
+.names { margin-top: 4.5em; padding-top: 1.6em; border-top: 0.75px solid var(--ink); }
+.names h2 { margin-top: 0.2em; }
+table.nm { border-collapse: collapse; width: 100%; font-size: 0.86em; line-height: 1.45; margin-top: 0.6em; }
+table.nm th { text-align: left; font-weight: 400; font-variant-caps: all-small-caps; letter-spacing: 0.1em; color: var(--ink-2); padding: 0 18px 8px 0; border-bottom: 0.75px solid var(--rule); }
+table.nm td { vertical-align: top; padding: 10px 18px 10px 0; border-bottom: 0.75px solid var(--rule-2); }
+table.nm td:first-child { color: var(--ink); width: 30%; }
+table.nm td.m { font-style: italic; color: var(--ink-2); }
+table.nm td.p { color: var(--ink-2); width: 22%; }
+table.nm .j { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: 0.06em; color: var(--ink); font-size: 1.08em; }
+.colophon { margin-top: 3em; font-size: 0.78em; color: var(--ink-3); }
+.colophon .ok { color: var(--ink-2); }
+
+#notice { grid-column: 1 / -1; border: 1.5px solid var(--ink); padding: 0.8em 1em; margin: 0 0 2em; font-size: 0.9em; }
+
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); max-width: 40rem; }
+  section, .row { grid-template-columns: minmax(0, 1fr); }
+  .row > .note, .row > .key, .row > .frontis { grid-column: 1; }
+  .row > .frontis { max-width: 380px; padding-top: 0.4rem; margin-bottom: 1rem; }
+  figure { grid-template-columns: minmax(0, 1fr); }
+  h2 .numeral { position: static; margin: 0; }
+  .row > .note { border-left: 0.75px solid var(--rule); padding-left: 14px; margin: 0.2em 0 1.2em; }
+  .row > .key { margin-top: 1.2em; }
+}
+@media (max-width: 560px) {
+  .plate { padding-block: 40px 72px; }
+  table.nm, table.nm tbody, table.nm tr, table.nm td { display: block; width: auto !important; }
+  table.nm thead { display: none; }
+  table.nm tr { padding: 10px 0; border-bottom: 0.75px solid var(--rule-2); }
+  table.nm td { border: 0; padding: 2px 0; }
+  table.nm td.m::before { content: "mathematics: "; font-style: normal; color: var(--ink-3); }
+  table.nm td.p::before { content: "physics: "; color: var(--ink-3); }
+  table.nm td.p:empty { display: none; }
+}
+.on-narrow { display: none; }
+@media (max-width: 711px) { .on-wide { display: none; } .on-narrow { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .plate * { transition: none !important; } }
+</style>
+
+<div class="plate">
+<div class="grid">
+
+<div id="notice" role="alert" hidden></div>
+
+<header class="wide row">
+  <div>
+    <p class="overline">A plate in two inks</p>
+    <h1>Twelve Tones</h1>
+    <p class="dek">A walker on a tetrahedron, counted and heard.</p>
+    <p class="lede">A bell has a shape, and the shape decides its tones. You can learn the tones by striking the bell and listening, without ever measuring it. This page is about a small object that has a shape and twelve tones. For this object, something we can count about the shape and the twelve tones hold the same information. Knowing one, you can work out the other.</p>
+    <p class="inks">Two inks run through the page, and each has one meaning. <span class="count-ink"><span class="swatch c"></span>Amber</span> marks what is counted: walks, round trips, whole numbers. <span class="tone-ink"><span class="swatch t"></span>Teal</span> marks the tones, a short fixed list of numbers we meet in part <span class="sc">ii</span>. Everything else is black and grey.</p>
+  </div>
+  <div class="frontis">
+    <div id="frontis-art" aria-hidden="true"></div>
+    <p class="note" style="margin-top:12px">Twelve rows, one for each tone. Twelve columns, one for each step. Each hand points where its tone points after that many steps. Under them is one amber dot per step, whose area is the number of round trips. Part <span class="sc">iii</span> explains how to read it.</p>
+    <p class="note">Every number on this page is computed in your browser from one small table of 0s and 1s, and checked, when the page loads. None of them is typed in.</p>
+  </div>
+</header>
+
+<!-- ============================ I ============================ -->
+<section id="walker">
+  <h2><span class="numeral">I</span>The walker</h2>
+  <div class="row">
+    <div>
+      <p>Take a tetrahedron. It has <span data-k="corners"></span> corners, which we call A, B, C and D, and <span data-k="edges"></span> edges, one joining each pair of corners. A walker moves along the edges, one edge per step. On arriving at a corner it leaves by one of the two <em>other</em> edges there. It never turns straight back along the edge it came by.</p>
+      <p>To say where the walker is, naming a corner is not enough. We need the edge it is on and which way it is heading. Call that its <em>place</em>, and write A→B for “on the edge between A and B, heading for B”. Six edges with two headings each make <span data-k="places"></span> places. From every place there are exactly <span data-k="choices"></span> next places.</p>
+    </div>
+    <aside class="note"><p>Seen from above, a tetrahedron looks like a triangle with a point in the middle: the fourth corner, D, stands over the centre of the triangle ABC. All six edges are visible from there and none of them crosses another, which is why the figure uses that view.</p></aside>
+  </div>
+
+  <figure id="fig-rule">
+    <div class="art pair" id="rule-art" tabindex="0" role="group" aria-label="The walker's rule. Use the arrow keys to choose a place."></div>
+    <p class="readout" id="rule-readout" aria-live="polite"></p>
+    <div class="row foot">
+      <figcaption><span class="figno">Figure 1</span>The rule, drawn twice. <b>Left:</b> the tetrahedron seen from above. Each edge carries two places, one for each heading, and an arrowhead shows the heading. <b>Right:</b> the same rule as a table with 12 rows and 12 columns, one for each place, in the same order. A dot means the row's place leads to the column's place in one step; a blank means it does not. Every row has exactly two dots. <span class="hint">Press any arrowhead or any row to choose a place.</span></figcaption>
+      <div class="key" id="key-rule"><h4>How to read</h4></div>
+    </div>
+  </figure>
+
+  <div class="row">
+    <div>
+      <p>A <em>round trip</em> of <i>n</i> steps is a walk of <i>n</i> steps that ends where it began: on the same edge, heading the same way. Count the round trips that start from each of the twelve places and add the twelve numbers up. Call the total <em>the number of round trips of length <i>n</i></em>.</p>
+      <p>For three steps there are <span data-k="c3" class="count-ink num"></span>. The walker can go round any of the <span data-k="triangles"></span> triangles, in either direction, starting from any of the three places on it. For <span data-k="zeros"></span> steps there are none at all. Larger <i>n</i> brings more, and they soon become too many to find by hand. Part <span class="sc">iv</span> draws every one of them.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ II ============================ -->
+<section id="tones">
+  <h2><span class="numeral">II</span>The tones</h2>
+  <div class="row">
+    <div>
+      <p>The table in Figure 1 is a square matrix of 0s and 1s, and like any square matrix it has eigenvalues. This one has twelve of them, counting repeats. We call them the walker's <em>tones</em>. They are</p>
+      <p class="tone-ink" data-k="tonelist" style="padding-left:1.4em"></p>
+      <p>Here is why they deserve the name. An eigenvalue belongs to a pattern of numbers on the twelve places (its eigenvector) that the rule leaves alone except for multiplying it by the eigenvalue. Apply the rule <i>n</i> times and the pattern is multiplied by the eigenvalue's <i>n</i>-th power. When the eigenvalue is complex, that multiplication is a movement. Multiplying a point of the plane by a complex number turns it about 0 through a fixed angle and stretches its distance from 0 by a fixed factor. So at every step each tone turns its own hand through its own angle and stretches it by its own factor.</p>
+    </div>
+    <aside class="note"><p>A physicist draws a pure note in just this way: a hand going round a dial at a steady rate. What reaches the ear is the hand's shadow on one line. The walker's tones are hands of the same kind. The difference is that they move in whole steps, not continuously.</p></aside>
+  </div>
+
+  <figure id="fig-dial">
+    <div class="row">
+      <div class="art" id="dial-art"></div>
+      <div class="key" id="key-dial"><h4>How to read</h4></div>
+    </div>
+    <div class="row foot">
+      <figcaption><span class="figno">Figure 2</span>The twelve tones as points in the plane. A point's distance from 0 is how much that tone stretches its hand at each step, and its angle from the horizontal axis is how far it turns the hand. The horizontal axis is where the ordinary real numbers live. We will call it <em>the counting line</em>, because every count on this page is a whole number on it. The dashed circle has radius <span data-k="rootq"></span>.</figcaption>
+    </div>
+  </figure>
+
+  <div class="row">
+    <div>
+      <p>The figure shows four things.</p>
+      <ul class="notice-list">
+        <li><b>The tone 2 is forced.</b> The walker has two choices at every step, so from any place there are 2 × 2 × ⋯ × 2 = 2<sup><i>n</i></sup> walks of <i>n</i> steps, and some tone must account for that growth. It sits on the counting line and never turns. It is the loud one.</li>
+        <li><b>Tones come in pairs that multiply to exactly 2.</b> The tone 2 pairs with one of the 1s. Each <span class="tone-ink nb" data-k="aplus"></span> pairs with a <span class="tone-ink nb" data-k="aminus"></span>, its mirror image across the counting line. That leaves two 1s and two −1s. These are bookkeeping, fixed by the shape alone: the tetrahedron has <span data-k="edges"></span> edges and <span data-k="corners"></span> corners, <span data-k="edges"></span> − <span data-k="corners"></span> = <span data-k="ec"></span>, and there are <span data-k="ec"></span> of each.</li>
+        <li><b>The six turning tones all lie on one circle,</b> of radius <span data-k="rootq"></span>, the square root of the number of choices. Each of them turns <span data-k="deg"></span>° at every step, three anticlockwise and three clockwise.</li>
+        <li><b>On the circle is the quietest a pair can be.</b> When two numbers multiply to 2, either both lie at distance √2 from 0, or one lies inside that circle and the other outside. The outside one would grow faster than (√2)<sup><i>n</i></sup> and drown out its partner. Here no tone except the forced 2 lies outside.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ III ============================ -->
+<section id="score">
+  <h2><span class="numeral">III</span>The score</h2>
+  <div class="row">
+    <div>
+      <p>Here is the claim of this page:</p>
+      <p class="claim">For every number of steps <i>n</i>, the number of round trips of length <i>n</i> is the sum of the <i>n</i>-th powers of the twelve tones.</p>
+      <p>Figure 3 is laid out like the score a conductor reads. Time runs <span class="on-wide">from left to right</span><span class="on-narrow">down the page (on a screen this narrow the score is turned on its side)</span> in steps 1, 2, 3, …, 12. Each of the twelve tones has a line of its own, as each player in an orchestra has a line in the conductor's score, and lines that play the same tone are bracketed together. At every step each line carries a small dial whose hand points the way that tone points after that many steps. Each tone's line runs in the direction of the counting line, through the middle of every dial on it. A hand that points to the right adds to the count, and a hand that points to the left takes away from it.</p>
+      <p>The loud tone always points right. The 1s point right too, and the −1s flip back and forth. The six turning tones go round by <span data-k="deg"></span>° a step: three of them one way, and their mirror images the other way.</p>
+      <p>The amber line at the foot of the score is the count of round trips. Read <span class="on-wide">down any column</span><span class="on-narrow">across any row</span>: the count is what the twelve hands add up to at that step. Under the score, the twelve hands of the chosen step are laid tip to tail, each with the length and direction of its tone's <i>n</i>-th power. However they wander, the chain always ends exactly on the counting line, on a whole number. That number is the count.</p>
+    </div>
+    <aside class="note">
+      <p><b>Why the claim holds,</b> in three facts from linear algebra. Raise the table to the <i>n</i>-th power: the entry in row <i>p</i> and column <i>q</i> counts the walks of <i>n</i> steps from place <i>p</i> to place <i>q</i>. So the diagonal entries count round trips, and their sum is the number of round trips of length <i>n</i>. The sum of the diagonal of any square matrix equals the sum of its eigenvalues. And the eigenvalues of the <i>n</i>-th power are the <i>n</i>-th powers of the eigenvalues.</p>
+      <p><b>It also runs backwards.</b> The twelve counts in the amber line are enough to recover the twelve tones, by a recipe of Newton's. The sums of the first twelve powers of twelve numbers fix the polynomial whose roots those numbers are. This page finds the tones exactly that way when it loads.</p>
+    </aside>
+  </div>
+
+  <figure id="fig-score">
+    <div class="ctl" id="score-ctl"></div>
+    <div class="art" id="score-art"></div>
+    <div class="art" id="chain-art" style="margin-top:26px"></div>
+    <p class="sr" id="chain-readout" aria-live="polite"></p>
+    <div class="row foot">
+      <figcaption><span class="figno">Figure 3</span>Twelve tones over twelve steps, and the count they make. <b>Above:</b> the score. Read along a line to follow one tone through time; read <span class="on-wide">down a column</span><span class="on-narrow">across a row</span> to add everything sounding at that step. <b>Below:</b> the twelve hands of the chosen step, tip to tail, first all of them at their true sizes and then the eleven quiet ones close up. Each mirror pair brings the chain back to the counting line, always at a whole number. <span class="hint">Choose a step by pressing it, with the arrow keys, or with ‹ ›. Play runs the steps in order, and you can watch each hand turn through its tone's angle.</span></figcaption>
+      <div class="key" id="key-score"><h4>How to read</h4></div>
+    </div>
+  </figure>
+
+  <div class="row">
+    <div>
+      <p>In every column the vertical parts of the hands cancel, because each turning tone has a mirror twin. Their <i>n</i>-th powers are mirror images too, and added together they land back on the counting line. Each pair adds a whole number: <span data-k="xseq" class="tone-ink num"></span> for steps 1, 2, 3, …. Each number in that list is minus the one before it, minus twice the one before that.</p>
+    </div>
+    <aside class="note"><p>That rule for the pair sums is the tones' own arithmetic written out. The two mirror tones are the roots of <i>x</i><sup>2</sup> + <i>x</i> + 2 = 0, so every power of them obeys <i>x</i><sup><i>n</i></sup> = −<i>x</i><sup><i>n</i>−1</sup> − 2<i>x</i><sup><i>n</i>−2</sup>.</p></aside>
+  </div>
+</section>
+
+<!-- ============================ IV ============================ -->
+<section id="trips">
+  <h2><span class="numeral">IV</span>The round trips themselves</h2>
+  <div class="row">
+    <div>
+      <p>The amber line of the score makes a definite claim at every step: for example, <span data-k="c7" class="count-ink num"></span> round trips of seven steps. A sceptic should want to see them. Figure 4 draws every round trip of the chosen length, one small mark each, found by trying every walk and keeping the ones that come home. That search never touches a tone.</p>
+      <p>Forget where a round trip began and you are left with a <em>loop</em>. A loop of <i>n</i> steps can be begun from any of the places it passes through, so the round trips gather into families, one per loop, and the figure keeps each family together. Some loops are a shorter loop walked several times over. The rest are the <em>building blocks</em>.</p>
+    </div>
+    <aside class="note"><p>A walk written on four lines, one per corner, is a kind of tune that never repeats the note it just left. Our walker's rule forbids the move A→B→A, and on the four lines that is the zigzag from one line to another and straight back.</p></aside>
+  </div>
+
+  <figure id="fig-trips">
+    <div class="ctl" id="trips-ctl"></div>
+    <div class="art pair" id="trip-art"></div>
+    <div class="art" id="wall-art" style="margin-top:22px"></div>
+    <p class="readout" id="wall-readout" aria-live="polite"></p>
+    <div class="row foot">
+      <figcaption><span class="figno">Figure 4</span>Every round trip of <i>n</i> steps. <b>Above:</b> one of them. On the tetrahedron, the weight of an amber line shows how many times the trip uses that place. On the four lines it is written out in time: each segment is a place, running from the line of the corner the walker has left to the line of the corner it is heading for. The first and last segments are the same place. <b>Below:</b> all of them, one mark each, families together. <span class="hint">Press any mark to draw it above.</span></figcaption>
+      <div class="key" id="key-trip"><h4>How to read</h4></div>
+    </div>
+  </figure>
+
+  <div class="row">
+    <div>
+      <p>Counting building blocks of each length gives a second row of whole numbers. They come out close to 2<sup><i>n</i></sup>/<i>n</i>, and they stay close for the same reason the round trips stay close to 2<sup><i>n</i></sup>: the turning tones are on the circle. The table below sets the two rows side by side.</p>
+      <div class="loops-wrap"><table class="loops" id="loops-table"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ V ============================ -->
+<section id="quiet">
+  <h2><span class="numeral">V</span>Loud and quiet</h2>
+  <div class="row">
+    <div>
+      <p>Now take the loud tone away and listen to the rest. The count is 2<sup><i>n</i></sup> plus whatever the eleven quiet hands add. The six turning hands have length (√2)<sup><i>n</i></sup> and the other five have length 1. Wherever they point, together they can reach no farther than <span data-k="boundf" class="nb"></span>. This was the dashed circle in the close-up of Figure 3. Figure 5 plots what the quiet hands actually add at each step, inside that limit.</p>
+    </div>
+  </div>
+
+  <figure id="fig-quiet">
+    <div class="row">
+      <div class="art" id="quiet-art"></div>
+      <div class="key" id="key-quiet"><h4>How to read</h4></div>
+    </div>
+    <div class="row foot">
+      <figcaption><span class="figno">Figure 5</span>What the eleven quiet tones add at each step, the count minus 2<sup><i>n</i></sup>, drawn the way a sound is drawn: a wave inside its envelope. The envelope is the shaded region bounded by the dashed lines, the farthest the quiet hands could reach at each step. <span class="hint">Press a step to choose it.</span></figcaption>
+    </div>
+  </figure>
+
+  <div class="row">
+    <div>
+      <p>So the number of round trips is 2<sup><i>n</i></sup>, give or take at most <span data-k="boundf" class="nb"></span>. The allowance grows only like the square root of the count, so as a share of the count it shrinks. At step 12 there are <span data-k="c12" class="count-ink num"></span> round trips against 2<sup>12</sup> = <span data-k="p12" class="num"></span>, and the allowance is <span data-k="r12" class="num"></span>. Had any turning tone been off the circle, its partner outside would have grown faster than (√2)<sup><i>n</i></sup>, and the allowance with it. With every one of them on the circle, the walker's returns are spread as evenly as returns can be.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ NAMES ============================ -->
+<section class="names" id="names">
+  <h2><span class="numeral">&nbsp;</span>Names for these things</h2>
+  <div class="row">
+    <div><p>Everything above can be said in the plain words already used. Specialists have their own names for each of these objects. Here they are, set out as jargon, so that you can find each one in the literature.</p></div>
+  </div>
+  <div class="wide">
+    <table class="nm">
+      <thead><tr><th>On this page</th><th>A mathematician says</th><th>A physicist says</th></tr></thead>
+      <tbody>
+        <tr><td>the tetrahedron, its corners and edges</td><td class="m">the <span class="j">complete graph</span> on four <span class="j">vertices</span>, K<sub>4</sub>. Every vertex has three edges, so it is <span class="j">3-regular</span>, and <i>q</i> = 2 is the number of ways on</td><td class="p"></td></tr>
+        <tr><td>a place: an edge with a heading</td><td class="m">a <span class="j">directed edge</span></td><td class="p"></td></tr>
+        <tr><td>the walker who never turns straight back</td><td class="m">a <span class="j">non-backtracking walk</span></td><td class="p"></td></tr>
+        <tr><td>the 12 × 12 table of the rule</td><td class="m">the <span class="j">non-backtracking matrix</span>, or <span class="j">Hashimoto matrix</span>, <i>B</i></td><td class="p">a <span class="j">transfer matrix</span></td></tr>
+        <tr><td>round trips of length <i>n</i></td><td class="m"><span class="j">closed non-backtracking walks</span>; their number is the <span class="j">trace</span> tr <i>B</i><sup><i>n</i></sup></td><td class="p"><span class="j">periodic orbits</span></td></tr>
+        <tr><td>loops, and the building-block loops</td><td class="m"><span class="j">cycles</span>, and <span class="j">primitive cycles</span>, also called <span class="j">prime cycles</span>. Every loop is a building block walked some whole number of times, just as every whole number is built from primes.</td><td class="p"><span class="j">primitive periodic orbits</span></td></tr>
+        <tr><td>the tones</td><td class="m">the <span class="j">eigenvalues</span> of <i>B</i>, together its <span class="j">spectrum</span></td><td class="p"><span class="j">resonances</span></td></tr>
+        <tr><td>the count is the sum of the <i>n</i>-th powers of the tones</td><td class="m">tr <i>B</i><sup><i>n</i></sup> = Σ λ<sup><i>n</i></sup>, a <span class="j">trace identity</span></td><td class="p">a <span class="j">trace formula</span>: periodic orbits on one side, resonances on the other</td></tr>
+        <tr><td>the two 1s and two −1s fixed by the shape</td><td class="m">the <span class="j">trivial eigenvalues</span> ±1, each with multiplicity |<i>E</i>| − |<i>V</i>| = 2, from <span class="j">Ihara's determinant formula</span></td><td class="p"></td></tr>
+        <tr><td>all the building-block loop counts packed into one function</td><td class="m">the <span class="j">Ihara zeta function</span> <i>Z</i>(<i>u</i>), the product over building-block loops of 1/(1 − <i>u</i><sup>length</sup>). It equals 1/det(1 − <i>uB</i>), so it has a pole at 1/λ for every tone λ.</td><td class="p">a <span class="j">dynamical zeta function</span></td></tr>
+        <tr><td>all six turning tones on the circle of radius √2</td><td class="m">the <span class="j">Ramanujan property</span>. Put <i>u</i> = 2<sup>−<i>s</i></sup>: the circle becomes the line on which <i>s</i> has real part ½, and the statement says that every pole not forced by the shape lies on that line. This is the <span class="j">Riemann hypothesis</span> for this object, and here it is true.</td><td class="p">resonances on the <span class="j">critical line</span></td></tr>
+        <tr><td>2<sup><i>n</i></sup>, give or take 6·(√2)<sup><i>n</i></sup> + 5</td><td class="m">the <span class="j">prime number theorem</span> for the graph, with the best possible <span class="j">error term</span>; K<sub>4</sub> is a <span class="j">Ramanujan graph</span></td><td class="p">the <span class="j">spectral gap</span> at its largest</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="colophon wide" id="colophon"></p>
+</section>
+
+</div>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ------------------------------------------------------------------ *
+ *  Reference values from the brief. Used only to CHECK what the page
+ *  computes; nothing below draws from them.
+ * ------------------------------------------------------------------ */
+const REF = {
+  counts: [0, 0, 24, 24, 0, 96, 168, 168, 528, 1200, 1848, 3960],
+  tones: [[2, 0, 1], [1, 0, 3], [-1, 0, 2], [-0.5, Math.sqrt(7) / 2, 3], [-0.5, -Math.sqrt(7) / 2, 3]],
+  blocks: [0, 0, 8, 6, 0, 12, 24, 18, 56, 120, 168, 320],
+};
+const NMAX = 12;
+const failures = [];
+const check = (ok, msg) => { if (!ok) { failures.push(msg); console.error('Twelve Tones check failed: ' + msg); } return ok; };
+
+/* ------------------------------------------------------------------ *
+ *  The specimen: places and the 12 x 12 table
+ * ------------------------------------------------------------------ */
+const CORN = ['A', 'B', 'C', 'D'];
+const PL = [];
+for (let u = 0; u < 4; u++) for (let v = 0; v < 4; v++) if (u !== v) PL.push([u, v]);
+const NP = PL.length;
+const TBL = PL.map(a => PL.map(b => (a[1] === b[0] && b[1] !== a[0]) ? 1 : 0));
+const NEXT = TBL.map(row => row.map((x, j) => x ? j : -1).filter(j => j >= 0));
+const placeName = i => CORN[PL[i][0]] + '→' + CORN[PL[i][1]];
+const reverseOf = i => PL.findIndex(p => p[0] === PL[i][1] && p[1] === PL[i][0]);
+const nCorners = 4, nEdges = NP / 2, nChoices = NEXT[0].length;
+check(NEXT.every(r => r.length === nChoices), 'every place should have the same number of next places');
+
+/* counts: diagonal sums of powers of the table */
+function matMul(A, B) {
+  const n = A.length, C = Array.from({ length: n }, () => new Array(n).fill(0));
+  for (let i = 0; i < n; i++) for (let k = 0; k < n; k++) { const a = A[i][k]; if (a) for (let j = 0; j < n; j++) C[i][j] += a * B[k][j]; }
+  return C;
+}
+const counts = [NP];
+{ let P = TBL.map((r, i) => r.map((_, j) => i === j ? 1 : 0));
+  for (let n = 1; n <= NMAX; n++) { P = matMul(P, TBL); let s = 0; for (let i = 0; i < NP; i++) s += P[i][i]; counts[n] = s; } }
+for (let n = 1; n <= NMAX; n++) check(counts[n] === REF.counts[n - 1], `round trips of length ${n}: computed ${counts[n]}, reference ${REF.counts[n - 1]}`);
+
+/* characteristic polynomial from the counts (Newton's identities, exact) */
+const e = [1n];
+for (let k = 1; k <= NP; k++) {
+  let s = 0n;
+  for (let i = 1; i <= k; i++) s += (i % 2 ? 1n : -1n) * e[k - i] * BigInt(counts[i]);
+  check(s % BigInt(k) === 0n, 'Newton identity did not divide exactly');
+  e[k] = s / BigInt(k);
+}
+const charPoly = e.map((v, k) => (k % 2 ? -v : v));      // monic, x^12 first
+
+/* complex helpers */
+const cmul = (a, b) => ({ re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re });
+const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return { re: (a.re * b.re + a.im * b.im) / d, im: (a.im * b.re - a.re * b.im) / d }; };
+
+/* numerical roots (Durand-Kerner), only to PROPOSE factors */
+function roots(c) {
+  const n = c.length - 1;
+  let z = Array.from({ length: n }, (_, k) => ({ re: 2.7 * Math.cos(2 * Math.PI * k / n + 0.4), im: 2.7 * Math.sin(2 * Math.PI * k / n + 0.4) }));
+  for (let it = 0; it < 20000; it++) {
+    let maxd = 0;
+    for (let i = 0; i < n; i++) {
+      let p = { re: c[0], im: 0 };
+      for (let j = 1; j <= n; j++) { p = cmul(p, z[i]); p.re += c[j]; }
+      let d = { re: 1, im: 0 };
+      for (let j = 0; j < n; j++) if (j !== i) d = cmul(d, { re: z[i].re - z[j].re, im: z[i].im - z[j].im });
+      const w = cdiv(p, d);
+      z[i] = { re: z[i].re - w.re, im: z[i].im - w.im };
+      maxd = Math.max(maxd, Math.hypot(w.re, w.im));
+    }
+    if (maxd < 1e-14) break;
+  }
+  return z;
+}
+const approx = roots(charPoly.map(Number));
+const clusters = [];
+for (const z of approx) {
+  const c = clusters.find(c => Math.hypot(c.re - z.re, c.im - z.im) < 2e-3);
+  if (c) { c.sum.re += z.re; c.sum.im += z.im; c.m++; c.re = c.sum.re / c.m; c.im = c.sum.im / c.m; }
+  else clusters.push({ re: z.re, im: z.im, m: 1, sum: { re: z.re, im: z.im } });
+}
+/* turn proposals into exact integer factors and verify by exact multiplication */
+const factors = [];
+for (const c of clusters) {
+  if (Math.abs(c.im) < 1e-3) {
+    const r = Math.round(c.re);
+    check(Math.abs(c.re - r) < 1e-3, 'a real tone is not a whole number');
+    factors.push({ kind: 'real', r, m: c.m });
+  } else if (c.im > 0) {
+    const b = Math.round(-2 * c.re), q = Math.round(c.re * c.re + c.im * c.im);
+    const mate = clusters.find(d => d.im < 0 && Math.abs(d.re - c.re) < 1e-3 && Math.abs(d.im + c.im) < 1e-3);
+    check(mate && mate.m === c.m, 'a complex tone has no mirror twin of the same multiplicity');
+    factors.push({ kind: 'quad', b, q, m: c.m });
+  }
+}
+function pmul(a, b) { const r = new Array(a.length + b.length - 1).fill(0n); a.forEach((x, i) => b.forEach((y, j) => { r[i + j] += x * y; })); return r; }
+{ let prod = [1n];
+  for (const f of factors) for (let k = 0; k < f.m; k++) prod = pmul(prod, f.kind === 'real' ? [1n, BigInt(-f.r)] : [1n, BigInt(f.b), BigInt(f.q)]);
+  check(prod.length === charPoly.length && prod.every((v, i) => v === charPoly[i]), 'the proposed tones do not multiply back to the table\'s polynomial exactly'); }
+
+/* the distinct tones, ordered as on the score */
+const MINUS = '−';
+const fmt = v => (v < 0 ? MINUS : '') + Math.abs(v);
+const fmtS = v => (v < 0 ? MINUS : v > 0 ? '+' : '') + Math.abs(v);
+const distinct = [];
+factors.filter(f => f.kind === 'real').sort((a, b) => b.r - a.r).forEach(f =>
+  distinct.push({ re: f.r, im: 0, m: f.m, mag: Math.abs(f.r), th: f.r < 0 ? Math.PI : 0, label: fmt(f.r), real: true }));
+factors.filter(f => f.kind === 'quad').forEach(f => {
+  const disc = 4 * f.q - f.b * f.b, re = -f.b / 2, im = Math.sqrt(disc) / 2;
+  [1, -1].forEach(s => distinct.push({
+    re, im: s * im, m: f.m, mag: Math.sqrt(f.q), th: Math.atan2(s * im, re), real: false, quad: f, sgn: s,
+    label: `(${fmt(-f.b)} ${s > 0 ? '+' : MINUS} i√${disc})/2`, parts: [fmt(-f.b) + ' ' + (s > 0 ? '+' : MINUS) + ' i√' + disc, '2'],
+  }));
+});
+/* check the multiset against the brief */
+REF.tones.forEach(([re, im, m]) => check(distinct.some(t => Math.abs(t.re - re) < 1e-9 && Math.abs(t.im - im) < 1e-9 && t.m === m), `tone ${re}${im ? (im > 0 ? '+' : '') + im.toFixed(4) + 'i' : ''} ×${m} not found`));
+check(distinct.reduce((s, t) => s + t.m, 0) === NP, 'there should be twelve tones');
+
+const loud = distinct.reduce((a, b) => (b.mag > a.mag ? b : a));
+const Q = loud.re;                                         // 2: the number of choices
+const turning = distinct.filter(t => !t.real);
+const quadF = factors.find(f => f.kind === 'quad');
+const nTurning = turning.reduce((s, t) => s + t.m, 0);     // 6
+const nUnit = distinct.filter(t => t !== loud).reduce((s, t) => s + (t.real ? t.m : 0), 0) - (loud.real ? 0 : 0); // quiet real ones
+const quietReal = distinct.filter(t => t.real).reduce((s, t) => s + t.m, 0) - 1; // 5
+const turnDeg = Math.abs(turning[0].th) * 180 / Math.PI;
+check(Q === nChoices, 'the loud tone should be the number of choices');
+check(turning.every(t => t.quad.q === Q), 'each mirror pair should multiply to exactly the number of choices');
+check(distinct.some(t => t.real && t.re === 1), 'the loud tone should have a partner 1');
+const mult = v => (distinct.find(t => t.real && t.re === v) || { m: 0 }).m;
+check(mult(1) - 1 === nEdges - nCorners && mult(-1) === nEdges - nCorners, 'bookkeeping tones should number edges minus corners');
+
+/* pair sums: alpha^n + conj(alpha)^n, exactly, by the recurrence of the quadratic */
+const X = [2, -quadF.b];
+for (let n = 2; n <= NMAX; n++) X[n] = -quadF.b * X[n - 1] - quadF.q * X[n - 2];
+const realPow = (r, n) => Math.pow(r, n);
+for (let n = 1; n <= NMAX; n++) {
+  let exact = 0;
+  distinct.filter(t => t.real).forEach(t => { exact += t.m * realPow(t.re, n); });
+  exact += quadF.m * X[n];
+  check(exact === counts[n], `sum of ${n}-th powers of the tones (${exact}) differs from the count (${counts[n]})`);
+  let s = { re: 0, im: 0 };
+  distinct.forEach(t => { const m = Math.pow(t.mag, n), a = t.th * n; s.re += t.m * m * Math.cos(a); s.im += t.m * m * Math.sin(a); });
+  check(Math.abs(s.re - counts[n]) < 1e-6 && Math.abs(s.im) < 1e-6, `numerical chain at step ${n} misses the count`);
+}
+const bound = t => nTurning * Math.pow(Math.sqrt(Q), t) + quietReal;
+for (let n = 1; n <= NMAX; n++) check(Math.abs(counts[n] - Math.pow(Q, n)) <= bound(n), `step ${n} exceeds the bound`);
+
+/* every round trip, by brute force over walks */
+const tripCache = {};
+function canonical(cyc) {
+  const n = cyc.length; let best = null, off = 0;
+  for (let r = 0; r < n; r++) { const s = cyc.slice(r).concat(cyc.slice(0, r)).join(','); if (best === null || s < best) { best = s; off = r; } }
+  let d = n;
+  for (const dd of Array.from({ length: n }, (_, i) => i + 1)) if (n % dd === 0) { let ok = true; for (let i = 0; i < n; i++) if (cyc[i] !== cyc[(i + dd) % n]) { ok = false; break; } if (ok) { d = dd; break; } }
+  return { key: best, off, d };
+}
+function trips(n) {
+  if (tripCache[n]) return tripCache[n];
+  const found = [], seq = new Array(n + 1);
+  const dfs = k => { if (k === n) { if (seq[n] === seq[0]) found.push(seq.slice()); return; } for (const j of NEXT[seq[k]]) { seq[k + 1] = j; dfs(k + 1); } };
+  for (let s = 0; s < NP; s++) { seq[0] = s; dfs(0); }
+  const groups = new Map();
+  for (const t of found) {
+    const c = canonical(t.slice(0, n));
+    if (!groups.has(c.key)) groups.set(c.key, { key: c.key, d: c.d, members: [] });
+    groups.get(c.key).members.push({ seq: t, off: c.off });
+  }
+  const gl = [...groups.values()].sort((a, b) => (b.d - a.d) || (a.key < b.key ? -1 : 1));
+  const list = [], spans = [];
+  gl.forEach(g => { g.members.sort((a, b) => a.off - b.off); spans.push({ start: list.length, len: g.members.length, d: g.d }); g.members.forEach(m => list.push(m.seq)); });
+  const blocks = gl.filter(g => g.d === n).length;
+  return (tripCache[n] = { list, spans, groups: gl, blocks });
+}
+function mobius(n) { let m = 1, x = n; for (let p = 2; p * p <= x; p++) if (x % p === 0) { x /= p; if (x % p === 0) return 0; m = -m; } if (x > 1) m = -m; return m; }
+for (let n = 1; n <= NMAX; n++) {
+  const T = trips(n);
+  check(T.list.length === counts[n], `brute-force round trips of length ${n}: ${T.list.length}, table says ${counts[n]}`);
+  let s = 0; for (let d = 1; d <= n; d++) if (n % d === 0) s += mobius(n / d) * counts[d];
+  check(s / n === T.blocks, `building blocks of length ${n} disagree between two methods`);
+  check(T.blocks === REF.blocks[n - 1], `building blocks of length ${n}: computed ${T.blocks}, reference ${REF.blocks[n - 1]}`);
+}
+
+/* ------------------------------------------------------------------ *
+ *  Filling the prose with computed values
+ * ------------------------------------------------------------------ */
+const times = m => ['', 'once', 'twice', 'three times', 'four times'][m] || m + ' times';
+const sup = s => `<sup>${s}</sup>`;
+const fill = (k, html) => document.querySelectorAll(`[data-k="${k}"]`).forEach(el => { el.innerHTML = html; });
+fill('corners', nCorners); fill('edges', nEdges); fill('places', NP); fill('choices', nChoices);
+fill('ec', nEdges - nCorners);
+fill('c3', counts[3]); fill('c7', counts[7]); fill('c12', counts[12]);
+fill('triangles', trips(3).blocks / 2);
+{ const z = []; for (let n = 1; n <= NMAX; n++) if (counts[n] === 0) z.push(n);
+  fill('zeros', z.length > 1 ? z.slice(0, -1).join(', ') + ' or ' + z[z.length - 1] : z.join('')); }
+fill('tonelist', distinct.map(t => `<span class="nb">${t.label}, ${times(t.m)}</span>`).join(';&ensp;') + '.');
+fill('aplus', turning[0].label); fill('aminus', turning[1].label);
+fill('rootq', `√${Q} ≈ ${Math.sqrt(Q).toFixed(3)}`);
+fill('deg', turnDeg.toFixed(1));
+fill('xseq', X.slice(1, 9).map(fmt).join(', ') + ', …');
+fill('boundf', `${nTurning}·(√${Q})<sup><i>n</i></sup> + ${quietReal}`);
+fill('p12', Math.pow(Q, 12)); fill('r12', Math.round(bound(12)));
+
+/* ------------------------------------------------------------------ *
+ *  Drawing helpers
+ * ------------------------------------------------------------------ */
+const NS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, parent) { const el = document.createElementNS(NS, tag); if (attrs) for (const k in attrs) if (attrs[k] != null) el.setAttribute(k, attrs[k]); if (parent) parent.appendChild(el); return el; }
+function T(parent, x, y, text, cls, extra) { const el = S('text', Object.assign({ x, y, class: cls }, extra || {}), parent); el.textContent = text; return el; }
+/* text with superscript parts: parts = [[text, isSup], ...] */
+function TS(parent, x, y, parts, cls, extra, fs) {
+  const el = S('text', Object.assign({ x, y, class: cls }, extra || {}), parent);
+  const sh = (fs || 12.5) * 0.38;
+  parts.forEach(([t, s, it]) => {
+    const sp = S('tspan', s ? { dy: -sh, 'font-size': '72%' } : {}, el); sp.textContent = t;
+    if (it) sp.setAttribute('font-style', 'italic');
+    if (s) { const back = S('tspan', { dy: sh }, el); back.textContent = ' '; }
+  });
+  return el;
+}
+const pow = (b, e) => [[String(b)], [String(e), true]];
+function svgIn(container, w, h, label) {
+  container.innerHTML = '';
+  const s = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: label ? 'img' : null, 'aria-label': label || null }, container);
+  return s;
+}
+function arrow(g, x1, y1, x2, y2, cls, sw, head) {
+  S('line', { x1, y1, x2, y2, class: cls, 'stroke-width': sw }, g);
+  const L = Math.hypot(x2 - x1, y2 - y1);
+  if (head && L > head * 1.6) {
+    const ux = (x2 - x1) / L, uy = (y2 - y1) / L, px = -uy, py = ux, hw = head * 0.42;
+    S('path', { d: `M${x2},${y2} L${x2 - ux * head + px * hw},${y2 - uy * head + py * hw} L${x2 - ux * head - px * hw},${y2 - uy * head - py * hw} Z`, class: 'tone-f' }, g);
+  }
+}
+function leader(svg, ax, ay, tx, ty, lines, anchor) {
+  S('circle', { cx: ax, cy: ay, r: 1.6, class: 'ink3-f' }, svg);
+  const mid = anchor === 'end' ? tx + 3 : tx - 3;
+  S('polyline', { points: `${ax},${ay} ${mid},${ty} ${tx},${ty}`, class: 'lead' }, svg);
+  lines.forEach((ln, i) => T(svg, anchor === 'end' ? tx - 4 : tx + 4, ty + 4 + i * 14, ln, 'l', { 'text-anchor': anchor || 'start', 'font-size': 12 }));
+}
+const nice = x => { const p = Math.pow(10, Math.floor(Math.log10(x))), f = x / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; };
+const css = (el, name) => getComputedStyle(el).getPropertyValue(name).trim();
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ------------------------------------------------------------------ *
+ *  State
+ * ------------------------------------------------------------------ */
+const state = { n: 7, t: 7, place: 0, trip: 0 };
+const views = [];
+function setN(n, animate) {
+  n = Math.max(1, Math.min(NMAX, n));
+  if (n === state.n) return;
+  state.n = n; state.trip = 0;
+  views.forEach(v => v.onN && v.onN());
+  animateChain(n, animate);
+}
+
+/* ------------------------------------------------------------------ *
+ *  The tetrahedron, seen from above
+ * ------------------------------------------------------------------ */
+function tetGeom(S0) {
+  const cx = S0 / 2, cy = S0 * 0.55, R = S0 * 0.39;
+  const P = [[cx, cy - R], [cx - R * Math.cos(Math.PI / 6), cy + R / 2], [cx + R * Math.cos(Math.PI / 6), cy + R / 2], [cx, cy]];
+  const lane = i => {
+    const [u, v] = PL[i], a = P[u], b = P[v];
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / L, dy = (b[1] - a[1]) / L;
+    const nx = -dy, ny = dx, o = S0 * 0.021, g = S0 * 0.06;
+    return { x1: a[0] + dx * g + nx * o, y1: a[1] + dy * g + ny * o, x2: b[0] - dx * g + nx * o, y2: b[1] - dy * g + ny * o, dx, dy, nx, ny };
+  };
+  return { P, lane, cx, cy, R };
+}
+function chevron(g, x, y, dx, dy, s, cls, filled) {
+  const px = -dy, py = dx;
+  const d = `M${x + dx * s},${y + dy * s} L${x - dx * s + px * s * 0.8},${y - dy * s + py * s * 0.8} L${x - dx * s * 0.45},${y - dy * s * 0.45} L${x - dx * s - px * s * 0.8},${y - dy * s - py * s * 0.8} Z`;
+  return S('path', { d, class: cls, 'stroke-width': filled ? 0 : 1, 'stroke-linejoin': 'round' }, g);
+}
+function drawTet(container, size, mode, data) {
+  const svg = svgIn(container, size, size * 0.98, mode === 'rule' ? 'The tetrahedron seen from above, with its twelve places' : 'The chosen round trip on the tetrahedron');
+  const G = tetGeom(size);
+  // edges
+  for (let u = 0; u < 4; u++) for (let v = u + 1; v < 4; v++) S('line', { x1: G.P[u][0], y1: G.P[u][1], x2: G.P[v][0], y2: G.P[v][1], class: 'hair', 'stroke-width': 1 }, svg);
+  const uses = new Array(NP).fill(0);
+  if (mode === 'trip' && data) for (let k = 0; k < data.length - 1; k++) uses[data[k]]++;
+  const chs = size * 0.022;
+  for (let i = 0; i < NP; i++) {
+    const L = G.lane(i), mx = (L.x1 + L.x2) / 2, my = (L.y1 + L.y2) / 2;
+    let laneCls = 'hair', sw = 0.75, chCls = 'ink3-f', sc = chs;
+    if (mode === 'rule') {
+      if (i === state.place) { laneCls = 'ink-s'; sw = 1.6; chCls = 'ink-f'; sc = chs * 1.45; }
+      else if (NEXT[state.place].includes(i)) { laneCls = 'count-s'; sw = 1.8; chCls = 'count-f'; sc = chs * 1.45; }
+      else if (i === reverseOf(state.place)) { laneCls = 'hair-3 dash'; sw = 0.9; }
+    } else if (uses[i]) { laneCls = 'count-s'; sw = 0.9 + 1.5 * uses[i]; chCls = 'count-f'; sc = chs * (1.25 + 0.12 * uses[i]); }
+    S('line', { x1: L.x1, y1: L.y1, x2: L.x2, y2: L.y2, class: laneCls, 'stroke-width': sw }, svg);
+    chevron(svg, mx, my, L.dx, L.dy, sc, chCls, true);
+    if (mode === 'trip' && data && i === data[0]) {
+      S('circle', { cx: mx, cy: my, r: sc * 2.6, class: 'ink-s', 'stroke-width': 1 }, svg);
+    }
+    if (mode === 'rule') {
+      const hit = S('circle', { cx: mx + L.nx * 4, cy: my + L.ny * 4, r: size * 0.045, class: 'hit' }, svg);
+      const t = S('title', null, hit); t.textContent = placeName(i);
+      hit.addEventListener('click', () => { state.place = i; renderRule(); });
+    }
+  }
+  // corners
+  const off = size * 0.075;
+  const lab = [[0, -off * 0.95], [-off * 0.95, off * 0.55], [off * 0.95, off * 0.55], [0, off * 1.25]];
+  G.P.forEach((p, i) => {
+    S('circle', { cx: p[0], cy: p[1], r: 2.6, class: 'ink-f' }, svg);
+    T(svg, p[0] + lab[i][0], p[1] + lab[i][1] + 6, CORN[i], 'l l-ink', { 'text-anchor': 'middle', 'font-size': Math.max(16, size * 0.065), 'font-style': 'italic' });
+  });
+  return { svg, G };
+}
+
+/* ------------------------------------------------------------------ *
+ *  Figure 1: the rule
+ * ------------------------------------------------------------------ */
+const ruleArt = document.getElementById('rule-art');
+function renderRule() {
+  const W = ruleArt.clientWidth;
+  ruleArt.innerHTML = '';
+  const narrow = W < 640;
+  const tetBox = document.createElement('div'); ruleArt.appendChild(tetBox);
+  const tabBox = document.createElement('div'); ruleArt.appendChild(tabBox);
+  const tsize = narrow ? Math.min(W, 340) : Math.min(340, W * 0.4);
+  drawTet(tetBox, tsize, 'rule');
+  // table
+  const lw = 40, th = 40;
+  const cell = Math.max(16, Math.min(24, ((narrow ? W : W - tsize - 44) - lw - 10) / NP));
+  const w = lw + cell * NP + 4, h = th + cell * NP + 4;
+  const svg = svgIn(tabBox, w, h, 'The rule as a 12 by 12 table');
+  const sel = state.place;
+  S('rect', { x: lw - 2, y: th + sel * cell, width: cell * NP + 4, height: cell, class: 'wash' }, svg);
+  for (let i = 0; i < NP; i++) {
+    const rl = T(svg, lw - 6, th + i * cell + cell / 2 + 4, placeName(i), 'l' + (i === sel ? ' l-ink' : ''), { 'text-anchor': 'end', 'font-size': 11.5 });
+    const cl = T(svg, 0, 0, placeName(i), 'l' + (NEXT[sel].includes(i) ? ' l-count' : ''), { 'font-size': 11.5, transform: `translate(${lw + i * cell + cell / 2 + 4},${th - 6}) rotate(-90)` });
+    for (let j = 0; j < NP; j++) {
+      const x = lw + j * cell + cell / 2, y = th + i * cell + cell / 2;
+      if (TBL[i][j]) S('circle', { cx: x, cy: y, r: cell * 0.2, class: (i === sel ? 'count-f' : 'ink-f') }, svg);
+      else S('circle', { cx: x, cy: y, r: 0.9, class: 'ink3-f', opacity: 0.45 }, svg);
+    }
+    const hit = S('rect', { x: 0, y: th + i * cell, width: w, height: cell, class: 'hit' }, svg);
+    hit.addEventListener('click', () => { state.place = i; renderRule(); });
+  }
+  // grid frame hairlines every 3 (groups by leaving corner)
+  for (let k = 0; k <= NP; k += 3) {
+    S('line', { x1: lw, y1: th + k * cell, x2: lw + NP * cell, y2: th + k * cell, class: 'hair-2' }, svg);
+    S('line', { x1: lw + k * cell, y1: th, x2: lw + k * cell, y2: th + NP * cell, class: 'hair-2' }, svg);
+  }
+  const nx = NEXT[sel].map(placeName), rv = placeName(reverseOf(sel));
+  const [u, v] = PL[sel];
+  document.getElementById('rule-readout').innerHTML =
+    `From <b>${placeName(sel)}</b>, on the edge between ${CORN[u]} and ${CORN[v]} heading for ${CORN[v]}, the walker can go on to <span class="count-ink">${nx[0]}</span> or <span class="count-ink">${nx[1]}</span>: two ways, the two amber dots in row ${placeName(sel)}. It may not go to ${rv}, because that would mean turning straight back (dashed).`;
+}
+ruleArt.addEventListener('keydown', ev => {
+  if (['ArrowDown', 'ArrowRight'].includes(ev.key)) { state.place = (state.place + 1) % NP; renderRule(); ev.preventDefault(); }
+  if (['ArrowUp', 'ArrowLeft'].includes(ev.key)) { state.place = (state.place + NP - 1) % NP; renderRule(); ev.preventDefault(); }
+});
+
+/* key: one edge, two places */
+function renderKeyRule() {
+  const box = document.getElementById('key-rule'); box.querySelectorAll('svg').forEach(s => s.remove());
+  const w = 270, h = 150, svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}` }, box);
+  const ax = 22, bx = 248, y = 62, o = 8;
+  S('line', { x1: ax, y1: y, x2: bx, y2: y, class: 'hair', 'stroke-width': 1 }, svg);
+  S('circle', { cx: ax, cy: y, r: 3, class: 'ink-f' }, svg); S('circle', { cx: bx, cy: y, r: 3, class: 'ink-f' }, svg);
+  T(svg, ax - 4, y - 10, 'A', 'l l-ink', { 'font-size': 15, 'font-style': 'italic', 'text-anchor': 'middle' });
+  T(svg, bx + 4, y - 10, 'B', 'l l-ink', { 'font-size': 15, 'font-style': 'italic', 'text-anchor': 'middle' });
+  S('line', { x1: ax + 14, y1: y + o, x2: bx - 14, y2: y + o, class: 'hair' }, svg);
+  S('line', { x1: ax + 14, y1: y - o, x2: bx - 14, y2: y - o, class: 'hair' }, svg);
+  chevron(svg, 170, y + o, 1, 0, 6, 'ink-f', true);
+  chevron(svg, 92, y - o, -1, 0, 6, 'ink3-f', true);
+  S('line', { x1: 92, y1: y - o - 7, x2: 92, y2: 22, class: 'lead' }, svg);
+  T(svg, 98, 22, 'B→A: the same edge, heading the', 'l', { 'font-size': 12 });
+  T(svg, 98, 36, 'other way. A different place.', 'l', { 'font-size': 12 });
+  S('line', { x1: 170, y1: y + o + 7, x2: 170, y2: 104, class: 'lead' }, svg);
+  T(svg, 98, 118, 'A→B: on the edge between A and B,', 'l', { 'font-size': 12 });
+  T(svg, 98, 132, 'heading for B. The arrowhead', 'l', { 'font-size': 12 });
+  T(svg, 98, 146, 'shows the heading.', 'l', { 'font-size': 12 });
+}
+
+/* ------------------------------------------------------------------ *
+ *  Figure 2: the tones in the plane
+ * ------------------------------------------------------------------ */
+function ringGlyph(g, x, y, m, scale) {
+  const k = scale || 1;
+  S('circle', { cx: x, cy: y, r: 4.2 * k, class: 'tone-f' }, g);
+  for (let j = 1; j < m; j++) S('circle', { cx: x, cy: y, r: (4.2 + 3.6 * j) * k, class: 'tone-s', 'stroke-width': 1.1 * k }, g);
+}
+function renderDial() {
+  const box = document.getElementById('dial-art');
+  const W = Math.min(box.clientWidth, 720);
+  const wide = W >= 540;
+  const x0 = -2.05, x1 = wide ? 3.0 : 2.45, yr = wide ? 1.95 : 1.85;
+  const sc = W / (x1 - x0), H = Math.round(2 * yr * sc);
+  const svg = svgIn(box, W, H, 'The twelve tones as points in the plane');
+  const X = x => (x - x0) * sc, Y = y => H / 2 - y * sc;
+  // axes
+  S('line', { x1: X(x0), y1: Y(0), x2: X(x1), y2: Y(0), class: 'hair' }, svg);
+  S('line', { x1: X(0), y1: Y(-yr + 0.1), x2: X(0), y2: Y(yr - 0.1), class: 'hair-2' }, svg);
+  [-1, 0, 1, 2].forEach(v => { S('line', { x1: X(v), y1: Y(0) - 3, x2: X(v), y2: Y(0) + 3, class: 'hair-3' }, svg); });
+  T(svg, X(0) - 5, Y(0) + 15, '0', 'l-s', { 'text-anchor': 'end' });
+  if (wide) T(svg, X(x1) - 2, Y(0) + 44, 'the counting line', 'l-s l-i', { 'text-anchor': 'end' });
+  // the circle
+  const rq = Math.sqrt(Q);
+  S('circle', { cx: X(0), cy: Y(0), r: rq * sc, class: 'hair-3 dash' }, svg);
+  const ca = 0.62;
+  T(svg, X(rq * Math.cos(ca)) + 6, Y(rq * Math.sin(ca)) - 4, `radius √${Q}`, 'l l-i');
+  // pair link 2 -- 1 (arc below axis)
+  const p1 = X(1), p2 = X(Q);
+  S('path', { d: `M${p1},${Y(0) + 9} Q${(p1 + p2) / 2},${Y(0) + 34} ${p2},${Y(0) + 9}`, class: 'hair-3' }, svg);
+  T(svg, (p1 + p2) / 2, Y(0) + 46, `2 × 1 = 2`, 'l', { 'text-anchor': 'middle', 'font-size': 12 });
+  // pair link alpha -- conj (vertical dashed)
+  const a = turning[0];
+  S('line', { x1: X(a.re), y1: Y(a.im) + 14, x2: X(a.re), y2: Y(-a.im) - 14, class: 'hair-3 dash' }, svg);
+  if (wide) {
+    T(svg, X(a.re) - 8, Y(0.62), 'these two', 'l-s l-i', { 'text-anchor': 'end' });
+    T(svg, X(a.re) - 8, Y(0.62) + 14, 'multiply to 2', 'l-s l-i', { 'text-anchor': 'end' });
+  }
+  // angle arc for alpha
+  const ra = 0.36;
+  const arcEnd = [X(ra * Math.cos(a.th)), Y(ra * Math.sin(a.th))];
+  S('path', { d: `M${X(ra)},${Y(0)} A${ra * sc},${ra * sc} 0 0 0 ${arcEnd[0]},${arcEnd[1]}`, class: 'tone-s', 'stroke-width': 1 }, svg);
+  T(svg, X(0.22), Y(0.47), `${turnDeg.toFixed(1)}°`, 'l l-tone', { 'font-size': 12 });
+  S('line', { x1: X(0), y1: Y(0), x2: X(a.re), y2: Y(a.im), class: 'tone-s dash', 'stroke-width': 0.8 }, svg);
+  // tones
+  distinct.forEach(t => ringGlyph(svg, X(t.re), Y(t.im), t.m));
+  const fs = wide ? 15 : 13.5;
+  const lab = (t, dx, dy, anchor, note, ndx, ndy, nanchor) => {
+    T(svg, X(t.re) + dx, Y(t.im) + dy, t.label, 'l l-tone', { 'text-anchor': anchor, 'font-size': fs });
+    if (note && wide) note.forEach((ln, i) => T(svg, X(t.re) + (ndx == null ? dx : ndx), Y(t.im) + (ndy == null ? dy + 16 : ndy) + i * 14, ln, 'l l-i', { 'text-anchor': nanchor || anchor, 'font-size': 12 }));
+  };
+  const t2 = distinct[0], t1 = distinct.find(t => t.real && t.re === 1), tm = distinct.find(t => t.real && t.re === -1);
+  lab(t2, 0, -16, 'middle', ['once; doubles at each', 'step and never turns'], 14, 4, 'start');
+  lab(t1, 0, -18, 'middle', ['three times;', 'stays put'], -16, 26, 'end');
+  lab(tm, -16, -22, 'end', ['twice; flips', 'at every step']);
+  lab(turning[0], -18, -6, 'end', ['three times; turns', `${turnDeg.toFixed(1)}° and stretches`, `by √${Q} at each step`]);
+  lab(turning[1], -18, 4, 'end', ['three times; the mirror', 'image, turning the', 'other way']);
+}
+function renderKeyDial() {
+  const box = document.getElementById('key-dial'); box.querySelectorAll('svg').forEach(s => s.remove());
+  const w = 270, h = 250, svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}` }, box);
+  const a = turning[0], sc = 64, ox = 128, oy = 172;
+  const X = x => ox + x * sc, Y = y => oy - y * sc;
+  S('line', { x1: 8, y1: oy, x2: 262, y2: oy, class: 'hair' }, svg);
+  T(svg, 262, oy + 16, 'the counting line', 'l-s l-i', { 'text-anchor': 'end' });
+  S('circle', { cx: ox, cy: oy, r: 2.4, class: 'ink-f' }, svg);
+  T(svg, ox + 4, oy + 16, '0', 'l-s');
+  S('line', { x1: ox, y1: oy, x2: X(a.re), y2: Y(a.im), class: 'tone-s dash', 'stroke-width': 1 }, svg);
+  const ra = 0.42;
+  S('path', { d: `M${X(ra)},${oy} A${ra * sc},${ra * sc} 0 0 0 ${X(ra * Math.cos(a.th))},${Y(ra * Math.sin(a.th))}`, class: 'tone-s', 'stroke-width': 1.1 }, svg);
+  ringGlyph(svg, X(a.re), Y(a.im), a.m, 1.2);
+  // ring note, upper right
+  const rx = X(a.re) + 15, ry = Y(a.im) - 4;
+  S('polyline', { points: `${rx},${ry} ${150},${ry - 34} ${154},${ry - 34}`, class: 'lead' }, svg);
+  T(svg, 158, ry - 38, 'a dot and two rings:', 'l', { 'font-size': 12 }); T(svg, 158, ry - 24, 'this tone occurs', 'l', { 'font-size': 12 }); T(svg, 158, ry - 10, 'three times', 'l', { 'font-size': 12 });
+  // angle note, right
+  const am = [X(ra * Math.cos(a.th / 2)), Y(ra * Math.sin(a.th / 2))];
+  S('polyline', { points: `${am[0]},${am[1]} ${154},${112}`, class: 'lead' }, svg);
+  T(svg, 158, 108, 'angle from the counting', 'l', { 'font-size': 12 }); T(svg, 158, 122, 'line: how far the hand', 'l', { 'font-size': 12 }); T(svg, 158, 136, `turns at each step, ${turnDeg.toFixed(1)}°`, 'l', { 'font-size': 12 });
+  // distance note, left
+  const dm = [X(a.re * 0.55), Y(a.im * 0.55)];
+  S('polyline', { points: `${dm[0]},${dm[1]} ${86},${dm[1] - 6}`, class: 'lead' }, svg);
+  ['distance from 0:', 'the stretch at', 'each step,', `√${Q} ≈ ${Math.sqrt(Q).toFixed(3)}`].forEach((t, i) => T(svg, 82, dm[1] - 16 + i * 14, t, 'l', { 'font-size': 12, 'text-anchor': 'end' }));
+}
+
+/* ------------------------------------------------------------------ *
+ *  Figure 3: the score
+ * ------------------------------------------------------------------ */
+const staves = [];
+distinct.forEach((t, gi) => { for (let k = 0; k < t.m; k++) staves.push({ tone: t, gi, k }); });
+const groups = distinct.map((t, gi) => ({ tone: t, gi, rows: staves.filter(s => s.gi === gi) }));
+const behaviour = t => t.real ? (t.re === Q ? 'doubles at each step' : t.re === 1 ? 'stays put' : t.re === -1 ? 'flips at each step' : '') :
+  (t.sgn > 0 ? `turns ${turnDeg.toFixed(1)}° a step` : `turns ${turnDeg.toFixed(1)}° the other way`);
+
+const scoreArt = document.getElementById('score-art');
+let scoreGeom = null;
+function renderScore() {
+  const W = scoreArt.clientWidth;
+  const horiz = W >= 680;
+  const svgHolder = scoreArt;
+  svgHolder.innerHTML = '';
+  const n = state.n;
+  if (horiz) {
+    const Lw = W >= 1000 ? 238 : 200, cw = (W - Lw - 8) / NMAX, rowH = W >= 1000 ? 34 : 30, gGap = 14, top = 34;
+    let y = top; const ys = [];
+    groups.forEach((g, gi) => { g.rows.forEach(() => { ys.push(y + rowH / 2); y += rowH; }); y += gGap; });
+    const footY = y + 4, countY = footY + 44, H = countY + 22;
+    const svg = svgIn(svgHolder, W, H);
+    svg.setAttribute('tabindex', '0'); svg.setAttribute('role', 'slider'); svg.setAttribute('aria-label', 'Step');
+    svg.setAttribute('aria-valuemin', 1); svg.setAttribute('aria-valuemax', NMAX); svg.setAttribute('aria-valuenow', n);
+    svg.setAttribute('aria-valuetext', `step ${n}: ${counts[n]} round trips`);
+    const cx = k => Lw + cw * (k - 0.5);
+    S('rect', { x: Lw + cw * (n - 1) + 1, y: 8, width: cw - 2, height: H - 8, class: 'wash' }, svg);
+    T(svg, Lw - 14, 22, 'step', 'l l-sc', { 'text-anchor': 'end' });
+    for (let k = 1; k <= NMAX; k++) T(svg, cx(k), 22, k, k === n ? 'l l-ink' : 'l-s', { 'text-anchor': 'middle', 'font-style': 'italic', 'font-size': k === n ? 14 : 12 });
+    const rd = Math.min(cw * 0.34, rowH * 0.41);
+    let si = 0;
+    groups.forEach((g, gi) => {
+      const y0 = ys[si], y1 = ys[si + g.rows.length - 1];
+      // bracket
+      const bx = Lw - 9;
+      S('path', { d: `M${bx + 5},${y0 - rowH * 0.42} H${bx} V${y1 + rowH * 0.42} H${bx + 5}`, class: 'hair-3', 'stroke-width': 1 }, svg);
+      // label
+      const t = g.tone, lx = Lw - 18, ym = (y0 + y1) / 2;
+      if (g.rows.length === 1) {
+        const tx = T(svg, lx, ym + 5, '', 'l', { 'text-anchor': 'end' });
+        const a1 = S('tspan', { class: 'l-tone', 'font-size': 16 }, tx); a1.textContent = t.label;
+        const a2 = S('tspan', { 'font-style': 'italic', 'font-size': 12, dx: 6 }, tx); a2.textContent = times(t.m) + ', ' + behaviour(t);
+      } else {
+        T(svg, lx, ym - (g.rows.length > 2 ? 9 : 3), t.label, 'l l-tone', { 'text-anchor': 'end', 'font-size': 16 });
+        T(svg, lx, ym + (g.rows.length > 2 ? 9 : 13), times(t.m) + (g.rows.length > 2 ? '' : ', ' + behaviour(t)), 'l l-i', { 'text-anchor': 'end', 'font-size': 12 });
+        if (g.rows.length > 2) T(svg, lx, ym + 24, behaviour(t), 'l l-i', { 'text-anchor': 'end', 'font-size': 12 });
+      }
+      g.rows.forEach(() => {
+        const yy = ys[si];
+        S('line', { x1: Lw, y1: yy, x2: W - 8, y2: yy, class: 'hair' }, svg);
+        for (let k = 1; k <= NMAX; k++) {
+          const x = cx(k), a = t.th * k, on = k === n;
+          S('circle', { cx: x, cy: yy, r: rd, class: 'hair-2', 'stroke-width': 0.8 }, svg);
+          const hx = x + rd * Math.cos(a), hy = yy - rd * Math.sin(a);
+          S('line', { x1: x, y1: yy, x2: hx, y2: hy, class: 'hand', 'stroke-width': on ? 2.4 : 1.6 }, svg);
+          S('circle', { cx: hx, cy: hy, r: on ? 2.6 : 2, class: 'tone-f' }, svg);
+          S('circle', { cx: x, cy: yy, r: 1.1, class: 'tone-f' }, svg);
+        }
+        si++;
+      });
+    });
+    // foot: the count
+    S('line', { x1: Lw - 9, y1: footY, x2: W - 8, y2: footY, class: 'hair-3' }, svg);
+    S('line', { x1: Lw - 9, y1: footY + 3, x2: W - 8, y2: footY + 3, class: 'hair-3' }, svg);
+    T(svg, Lw - 18, countY - 8, 'round trips', 'l l-count l-sc', { 'text-anchor': 'end', 'font-size': 14 });
+    T(svg, Lw - 18, countY + 8, 'what the twelve hands add up to', 'l-s l-i', { 'text-anchor': 'end' });
+    const fsz = Math.min(26, cw * 0.31);
+    for (let k = 1; k <= NMAX; k++) {
+      T(svg, cx(k), countY + 4, counts[k], 'l-bod ' + (k === n ? 'count-f' : 'l-count'), { 'text-anchor': 'middle', 'font-size': k === n ? fsz * 1.18 : fsz, 'font-weight': k === n ? 600 : 400 });
+    }
+    scoreGeom = { horiz, Lw, cw, svg };
+    svg.addEventListener('click', ev => { const r = svg.getBoundingClientRect(); const k = Math.ceil((ev.clientX - r.left - Lw) / cw); if (k >= 1 && k <= NMAX) setN(k, true); });
+    hookKeys(svg);
+  } else {
+    // on its side: time runs down
+    const stepW = 30, countW = 66, gGap = 6;
+    const vw = (W - stepW - countW - gGap * (groups.length - 1) - 6) / NP;
+    const headH = 84, rowH = Math.max(28, vw + 9);
+    const H = headH + rowH * NMAX + 8;
+    const svg = svgIn(svgHolder, W, H);
+    svg.setAttribute('tabindex', '0'); svg.setAttribute('role', 'slider'); svg.setAttribute('aria-label', 'Step');
+    svg.setAttribute('aria-valuemin', 1); svg.setAttribute('aria-valuemax', NMAX); svg.setAttribute('aria-valuenow', n);
+    svg.setAttribute('aria-valuetext', `step ${n}: ${counts[n]} round trips`);
+    const xs = []; let x = stepW;
+    groups.forEach(g => { g.rows.forEach(() => { xs.push(x + vw / 2); x += vw; }); x += gGap; });
+    const countX = W - 4;
+    const ry = k => headH + rowH * (k - 0.5);
+    S('rect', { x: 0, y: headH + rowH * (n - 1) + 1, width: W, height: rowH - 2, class: 'wash' }, svg);
+    // group heads
+    let si = 0;
+    groups.forEach(g => {
+      const x0 = xs[si] - vw / 2 + 1, x1 = xs[si + g.rows.length - 1] + vw / 2 - 1, xm = (x0 + x1) / 2;
+      S('path', { d: `M${x0},${headH - 6} V${headH - 10} H${x1} V${headH - 6}`, class: 'hair-3', 'stroke-width': 1 }, svg);
+      const t = g.tone;
+      if (t.real) T(svg, xm, headH - 18, t.label, 'l l-tone', { 'text-anchor': 'middle', 'font-size': 15 });
+      else {
+        T(svg, xm, headH - 40, t.parts[0], 'l l-tone', { 'text-anchor': 'middle', 'font-size': 11.5 });
+        S('line', { x1: xm - 24, y1: headH - 35, x2: xm + 24, y2: headH - 35, class: 'tone-s', 'stroke-width': 0.8 }, svg);
+        T(svg, xm, headH - 22, t.parts[1], 'l l-tone', { 'text-anchor': 'middle', 'font-size': 11.5 });
+      }
+      g.rows.forEach(() => { S('line', { x1: xs[si], y1: headH, x2: xs[si], y2: H - 6, class: 'hair-2' }, svg); si++; });
+    });
+    T(svg, countX, headH - 30, 'round', 'l l-count l-sc', { 'text-anchor': 'end', 'font-size': 13 });
+    T(svg, countX, headH - 16, 'trips', 'l l-count l-sc', { 'text-anchor': 'end', 'font-size': 13 });
+    T(svg, 2, headH - 16, 'step', 'l-s l-sc');
+    S('line', { x1: W - countW + 4, y1: headH - 4, x2: W - countW + 4, y2: H - 6, class: 'hair-3' }, svg);
+    S('line', { x1: W - countW + 7, y1: headH - 4, x2: W - countW + 7, y2: H - 6, class: 'hair-3' }, svg);
+    const rd = Math.min(vw * 0.42, rowH * 0.36);
+    for (let k = 1; k <= NMAX; k++) {
+      const y = ry(k), on = k === n;
+      T(svg, 4, y + 4, k, on ? 'l l-ink' : 'l-s', { 'font-style': 'italic' });
+      staves.forEach((s, i) => {
+        const a = s.tone.th * k;
+        S('circle', { cx: xs[i], cy: y, r: rd, class: 'hair-2', 'stroke-width': 0.8 }, svg);
+        const hx = xs[i] + rd * Math.cos(a), hy = y - rd * Math.sin(a);
+        S('line', { x1: xs[i], y1: y, x2: hx, y2: hy, class: 'hand', 'stroke-width': on ? 2 : 1.4 }, svg);
+        S('circle', { cx: hx, cy: hy, r: on ? 2.2 : 1.7, class: 'tone-f' }, svg);
+      });
+      T(svg, countX, y + 6, counts[k], 'l-bod ' + (on ? 'count-f' : 'l-count'), { 'text-anchor': 'end', 'font-size': on ? 19 : 16, 'font-weight': on ? 600 : 400 });
+    }
+    scoreGeom = { horiz, svg };
+    svg.addEventListener('click', ev => { const r = svg.getBoundingClientRect(); const k = Math.ceil((ev.clientY - r.top - headH) / rowH); if (k >= 1 && k <= NMAX) setN(k, true); });
+    hookKeys(svg);
+  }
+}
+function hookKeys(el) {
+  el.addEventListener('keydown', ev => {
+    const k = ev.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown') { setN(state.n + 1, true); ev.preventDefault(); }
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') { setN(state.n - 1, true); ev.preventDefault(); }
+    else if (k === 'Home') { setN(1, true); ev.preventDefault(); }
+    else if (k === 'End') { setN(NMAX, true); ev.preventDefault(); }
+    else return;
+    requestAnimationFrame(() => { if (scoreGeom && document.activeElement !== scoreGeom.svg && el.isConnected === false) scoreGeom.svg.focus(); });
+  });
+}
+
+/* controls */
+function stepper(container, label, getV, setV, max, big) {
+  const g = document.createElement('span'); g.className = 'grp';
+  const lab = document.createElement('span'); lab.textContent = label; lab.style.marginRight = '4px';
+  const prev = document.createElement('button'); prev.className = 'b'; prev.textContent = '‹'; prev.setAttribute('aria-label', 'previous ' + label);
+  const val = document.createElement('span'); val.className = 'val' + (big ? ' big' : '');
+  const next = document.createElement('button'); next.className = 'b'; next.textContent = '›'; next.setAttribute('aria-label', 'next ' + label);
+  g.append(lab, prev, val, next); container.appendChild(g);
+  prev.addEventListener('click', () => setV(getV() - 1));
+  next.addEventListener('click', () => setV(getV() + 1));
+  const upd = () => { const v = getV(), m = max(); val.textContent = v; prev.disabled = v <= 1; next.disabled = v >= m; };
+  return { upd, val };
+}
+const scoreCtl = document.getElementById('score-ctl');
+const stepA = stepper(scoreCtl, 'step', () => state.n, v => setN(v, true), () => NMAX, true);
+const playBtn = document.createElement('button'); playBtn.className = 'b play'; playBtn.textContent = '▸︎ play the steps';
+scoreCtl.appendChild(playBtn);
+let playing = false, playTimer = null;
+function stopPlay() { playing = false; clearTimeout(playTimer); playBtn.textContent = '▸︎ play the steps'; }
+playBtn.addEventListener('click', () => {
+  if (playing) return stopPlay();
+  playing = true; playBtn.textContent = '❙❙ pause';
+  if (state.n >= NMAX) setN(1, false);
+  const tick = () => { if (!playing) return; if (state.n >= NMAX) return stopPlay(); setN(state.n + 1, true); playTimer = setTimeout(tick, 1250); };
+  playTimer = setTimeout(tick, 400);
+});
+
+/* key for the score: one dial note, enlarged, from the real data */
+function renderKeyScore() {
+  const box = document.getElementById('key-score'); box.querySelectorAll('svg').forEach(s => s.remove());
+  const w = 270, h = 420, svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}` }, box);
+  const a = turning[0], k = 3, cx = 56, cy = 52, r = 34;
+  // one dial note, enlarged: the tone (-1 + i sqrt7)/2 at step 3
+  S('line', { x1: 8, y1: cy, x2: 104, y2: cy, class: 'hair' }, svg);
+  S('circle', { cx, cy, r, class: 'hair-2', 'stroke-width': 1 }, svg);
+  const ang = a.th * k, hx = cx + r * Math.cos(ang), hy = cy - r * Math.sin(ang);
+  S('line', { x1: cx, y1: cy, x2: hx, y2: hy, class: 'hand', 'stroke-width': 2.4 }, svg);
+  S('circle', { cx: hx, cy: hy, r: 3, class: 'tone-f' }, svg);
+  S('circle', { cx, cy, r: 1.5, class: 'tone-f' }, svg);
+  const deg3 = ((turnDeg * k) % 360).toFixed(1);
+  S('polyline', { points: `${hx + 3},${hy} 120,${cy - 20} 124,${cy - 20}`, class: 'lead' }, svg);
+  [`hand: the direction of`, `${a.label}`, `after ${k} steps: ${deg3}°,`, `that is, ${k} × ${turnDeg.toFixed(1)}°`].forEach((ln, i) => T(svg, 128, cy - 16 + i * 14, ln, 'l', { 'font-size': 12 }));
+  S('line', { x1: 14, y1: cy + 3, x2: 14, y2: 112, class: 'lead' }, svg);
+  T(svg, 8, 126, 'the tone\'s line: the direction of the', 'l', { 'font-size': 12 });
+  T(svg, 8, 140, 'counting line. Pointing right adds;', 'l', { 'font-size': 12 });
+  T(svg, 8, 154, 'pointing left takes away.', 'l', { 'font-size': 12 });
+  // one mirror pair of the chain, enlarged: step 7
+  const n7 = 7, m = Math.pow(a.mag, n7), ang7 = a.th * n7, s7 = 5;
+  const bx = 22, by = 330;
+  const p1 = [bx + m * Math.cos(ang7) * s7, by - m * Math.sin(ang7) * s7];
+  const p2 = [p1[0] + m * Math.cos(-ang7) * s7, p1[1] - m * Math.sin(-ang7) * s7];
+  S('line', { x1: 6, y1: by, x2: p2[0] + 24, y2: by, class: 'hair' }, svg);
+  const g = S('g', null, svg);
+  arrow(g, bx, by, p1[0], p1[1], 'hand', 1.8, 9);
+  arrow(g, p1[0], p1[1], p2[0], p2[1], 'hand', 1.8, 9);
+  [[bx, by], [p2[0], p2[1]]].forEach(([x, y]) => { S('circle', { cx: x, cy: y, r: 3.2, class: 'paper-f' }, svg); S('circle', { cx: x, cy: y, r: 3.2, class: 'hair-3', 'stroke-width': 1.1 }, svg); });
+  const m1 = [(bx + p1[0]) / 2 - 4, (by + p1[1]) / 2];
+  S('polyline', { points: `${m1[0]},${m1[1]} ${m1[0]},212`, class: 'lead' }, svg);
+  T(svg, 8, 192, `in the chain: ${a.label}`, 'l', { 'font-size': 12 });
+  TS(svg, 8, 206, [['raised to the power '], [String(n7), false, true]], 'l', { 'font-size': 12 }, 12);
+  const m2 = [(p1[0] + p2[0]) / 2 + 4, (p1[1] + p2[1]) / 2];
+  S('polyline', { points: `${m2[0]},${m2[1]} 150,${m2[1] - 18} 154,${m2[1] - 18}`, class: 'lead' }, svg);
+  T(svg, 158, m2[1] - 14, 'its mirror twin', 'l', { 'font-size': 12 });
+  S('polyline', { points: `${p2[0]},${p2[1] + 4} ${p2[0]},${by + 30}`, class: 'lead' }, svg);
+  T(svg, 8, by + 44, `together they land back on the counting`, 'l', { 'font-size': 12 });
+  T(svg, 8, by + 58, `line, ${fmt(X[n7])} further on: a whole number.`, 'l', { 'font-size': 12 });
+  T(svg, 8, by + 72, `Small rings mark such landings.`, 'l', { 'font-size': 12 });
+}
+
+/* ------------------------------------------------------------------ *
+ *  Figure 3, below: the chain
+ * ------------------------------------------------------------------ */
+const chainArt = document.getElementById('chain-art');
+const hands = [];   // laid in this order: loud, 1s, -1s, then mirror pairs alternating
+{ const reals = distinct.filter(t => t.real);
+  reals.forEach(t => { for (let k = 0; k < t.m; k++) hands.push({ tone: t, th: t.re < 0 ? (k % 2 ? -Math.PI : Math.PI) : 0 }); });
+  const up = turning.find(t => t.sgn > 0), dn = turning.find(t => t.sgn < 0);
+  for (let k = 0; k < up.m; k++) { hands.push({ tone: up, th: up.th }); hands.push({ tone: dn, th: dn.th }); } }
+let animRaf = null;
+function animateChain(target, animate) {
+  if (animRaf) cancelAnimationFrame(animRaf);
+  const from = state.t;
+  if (!animate || reduceMotion.matches || Math.abs(from - target) < 1e-9) { state.t = target; drawChain(); return; }
+  const dur = 700 * Math.sqrt(Math.abs(target - from)), t0 = performance.now();
+  const frame = now => {
+    const u = Math.min(1, (now - t0) / dur), ez = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    state.t = from + (target - from) * ez; drawChain();
+    if (u < 1) animRaf = requestAnimationFrame(frame); else { state.t = target; animRaf = null; drawChain(); }
+  };
+  animRaf = requestAnimationFrame(frame);
+}
+function chainPoints(t) {
+  const pts = [[0, 0]];
+  hands.forEach(h => { const m = Math.pow(h.tone.mag, t), a = h.th * t, p = pts[pts.length - 1]; pts.push([p[0] + m * Math.cos(a), p[1] + m * Math.sin(a)]); });
+  return pts;
+}
+function drawChain() {
+  const W = chainArt.clientWidth, t = state.t, n = Math.round(t), whole = Math.abs(t - n) < 1e-6;
+  const side = W >= 760;
+  const Hm = side ? 170 : 140;
+  const D = side ? Math.min(420, Math.round(W * 0.4)) : Math.min(W, 380);
+  const lowTop = Hm + 30;
+  const sumW = side ? W - D - 70 : W;
+  const sumH = 270;
+  const H = side ? lowTop + D + 70 : lowTop + D + 100 + sumH;
+  const svg = svgIn(chainArt, W, H, `The twelve hands at step ${n}, laid tip to tail, ending at ${counts[n]}`);
+  const pts = chainPoints(t), loudEnd = pts[1][0], R = bound(t), end = pts[pts.length - 1];
+  const pairSideUp = pts[7][1] >= 0;          // where the first mirror pair's triangle goes
+  const label2n = (x, y, anchor) => TS(svg, x, y, [['2'], [String(n), true, true], [` = ${Math.pow(Q, n)}`]], 'l l-tone', { 'text-anchor': anchor || 'middle', 'font-size': 13 }, 13);
+  const countMark = (x, y, fs, above, lift) => {
+    S('circle', { cx: x, cy: y, r: 8.5, class: 'paper-f' }, svg);
+    S('circle', { cx: x, cy: y, r: 5, class: 'count-f' }, svg);
+    S('circle', { cx: x, cy: y, r: 8.5, class: 'count-s', 'stroke-width': 1 }, svg);
+    T(svg, x, above ? y - 14 - lift : y + fs * 0.8 + 12 + lift, counts[n], 'l-bod count-f', { 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 500, style: 'font-variation-settings:"opsz" 24' });
+  };
+
+  // ---- the whole chain, at true size
+  T(svg, 0, 14, 'all twelve hands, tip to tail, at their true sizes', 'l l-sc');
+  const padL = 16, padR = 20, top = 34, bot = 34;
+  const xmin = Math.min(0, ...pts.map(p => p[0])), xmax = Math.max(...pts.map(p => p[0]));
+  const ymax = Math.max(0.6, ...pts.map(p => Math.abs(p[1])));
+  const aw = W - padL - padR, ah = Hm - top - bot;
+  const sc = Math.min(aw / Math.max(1e-9, xmax - xmin), (ah / 2) / ymax);
+  const ox = padL + (aw - (xmax - xmin) * sc) / 2 - xmin * sc, oy = top + ah / 2;
+  const MX = x => ox + x * sc, MY = y => oy - y * sc;
+  S('line', { x1: 0, y1: oy, x2: W, y2: oy, class: 'hair' }, svg);
+  const tstep = nice((xmax - xmin) / 9);
+  for (let v = Math.ceil(xmin / tstep) * tstep; v <= xmax + 1e-9; v += tstep) S('line', { x1: MX(v), y1: oy - 2.5, x2: MX(v), y2: oy + 2.5, class: 'hair-3' }, svg);
+  T(svg, 0, Hm - 2, `counting line; ticks every ${tstep}`, 'l-s l-i');
+  // the reach circle at this scale, and the magnifier lines down to the close-up
+  const ccx = side ? W - D / 2 - 10 : W / 2, ccy = lowTop + 28 + D / 2, Rpx = D / 2 - 6;
+  const sr = R * sc, sx = MX(loudEnd);
+  if (sr < ah * 0.62) {
+    S('circle', { cx: sx, cy: oy, r: Math.max(sr, 3), class: 'hair-3 dash', 'stroke-width': 0.8 }, svg);
+    S('line', { x1: sx - Math.max(sr, 3), y1: oy, x2: ccx - Rpx, y2: ccy, class: 'lead' }, svg);
+    S('line', { x1: sx + Math.max(sr, 3), y1: oy, x2: ccx + Rpx, y2: ccy, class: 'lead' }, svg);
+  }
+  const g = S('g', null, svg);
+  const head = Math.max(4, Math.min(9, sc * Math.pow(Math.SQRT2, t) * 0.4));
+  for (let i = 0; i < hands.length; i++) arrow(g, MX(pts[i][0]), MY(pts[i][1]), MX(pts[i + 1][0]), MY(pts[i + 1][1]), 'hand', i === 0 ? 2.2 : 1.5, i === 0 ? 10 : head);
+  S('circle', { cx: MX(0), cy: oy, r: 2.8, class: 'ink-f' }, svg);
+  T(svg, MX(0), oy + (pairSideUp ? 20 : -12), 'start', 'l-s l-i', { 'text-anchor': 'middle' });
+  if (whole) {
+    countMark(MX(end[0]), oy, 30, !pairSideUp, 0);
+  }
+
+  // ---- close-up of the eleven quiet hands
+  T(svg, side ? ccx - D / 2 : 0, lowTop + 10, 'close up: the eleven quiet hands', 'l l-sc');
+  const csc = Rpx / R;
+  const CX = x => ccx + (x - loudEnd) * csc, CY = y => ccy - y * csc;
+  S('circle', { cx: ccx, cy: ccy, r: Rpx, class: 'paper2' }, svg);
+  S('circle', { cx: ccx, cy: ccy, r: Rpx, class: 'hair-3 dash', 'stroke-width': 0.9 }, svg);
+  S('line', { x1: ccx - Rpx - 12, y1: ccy, x2: ccx + Rpx + 12, y2: ccy, class: 'hair' }, svg);
+  const cst = nice(R / 3.4);
+  const lblY = pairSideUp ? ccy + 15 : ccy - 7;
+  for (let v = Math.ceil((loudEnd - R) / cst) * cst; v <= loudEnd + R + 1e-9; v += cst) {
+    S('line', { x1: CX(v), y1: ccy - 3, x2: CX(v), y2: ccy + 3, class: 'hair-3' }, svg);
+    if (whole && Math.abs(v - loudEnd) > cst * 0.5 && Math.abs(CX(v) - CX(end[0])) > 24) T(svg, CX(v), lblY, fmt(Math.round(v)), 'l-s', { 'text-anchor': 'middle' });
+  }
+  const cg = S('g', null, svg);
+  for (let i = 1; i < hands.length; i++) arrow(cg, CX(pts[i][0]), CY(pts[i][1]), CX(pts[i + 1][0]), CY(pts[i + 1][1]), 'hand', 1.7, Math.max(4, Math.min(9, csc * 0.4)));
+  if (whole) for (let i = 2; i < pts.length - 1; i++) if (Math.abs(pts[i][1]) < 1e-6) {
+    S('circle', { cx: CX(pts[i][0]), cy: ccy, r: 2.6, class: 'paper-f' }, svg);
+    S('circle', { cx: CX(pts[i][0]), cy: ccy, r: 2.6, class: 'hair-3', 'stroke-width': 1 }, svg);
+  }
+  S('circle', { cx: ccx, cy: ccy, r: 3, class: 'tone-f' }, svg);
+  if (whole) {
+    const tri = Math.abs(pts[7][1]) * csc;
+    // 2^n under (or over) the centre, on the side away from the triangles
+    const dy = pairSideUp ? 1 : -1;
+    S('line', { x1: ccx, y1: ccy + dy * 4, x2: ccx, y2: ccy + dy * 30, class: 'tone-s', 'stroke-width': 0.8 }, svg);
+    label2n(ccx, ccy + dy * 30 + (dy > 0 ? 14 : -5));
+    const apart = Math.abs(CX(end[0]) - ccx) > 70;
+    countMark(CX(end[0]), ccy, 34, !pairSideUp, apart ? 8 : 34 + (pairSideUp ? 0 : tri * 0));
+    const by = ccy + Rpx + 22;
+    T(svg, ccx, by, 'dashed: the farthest eleven hands of these lengths can reach,', 'l-s l-i', { 'text-anchor': 'middle' });
+    TS(svg, ccx, by + 14, [[`${nTurning}·(√${Q})`], [String(n), true, true], [` + ${quietReal} = ${R.toFixed(1)}`]], 'l-s l-i', { 'text-anchor': 'middle' }, 11);
+  }
+
+  // ---- the same sum, written out as an addition
+  const n0 = state.n, P = Math.pow(Q, n0), ones = mult(1), mones = mult(-1), mv = mones * Math.pow(-1, n0);
+  const sx0 = 0, sy0 = side ? lowTop + 50 : lowTop + D + 112;
+  const numX = sx0 + 92, txtX = numX + 18;
+  T(svg, sx0, sy0 - 8, `step ${n0}: the column, added up`, 'l l-sc');
+  const rows = [
+    [P, [['the loud tone 2, to the power '], [String(n0), false, true]]],
+    [ones, [[`the ${ones === 3 ? 'three' : ones} 1s`]]],
+    [mv, [[`the two −1s, to the power `], [String(n0), false, true]]],
+  ];
+  for (let k = 0; k < quadF.m; k++) rows.push([X[n0], [[`mirror pair ${['one', 'two', 'three', 'four'][k] || k + 1}`]]]);
+  const rh = 27;
+  rows.forEach(([v, words], i) => {
+    const y = sy0 + 22 + i * rh;
+    T(svg, numX, y, i === 0 ? String(v) : (v < 0 ? MINUS + ' ' + Math.abs(v) : '+ ' + v), 'l l-tone', { 'text-anchor': 'end', 'font-size': 17 });
+    TS(svg, txtX, y, words, 'l l-i', { 'font-size': 13 }, 13);
+  });
+  const ly = sy0 + 22 + rows.length * rh - 14;
+  S('line', { x1: sx0 + 20, y1: ly, x2: numX + 4, y2: ly, class: 'ink-s', 'stroke-width': 0.8 }, svg);
+  T(svg, numX + 2, ly + 40, counts[n0], 'l-bod count-f', { 'text-anchor': 'end', 'font-size': 38, 'font-weight': 500, style: 'font-variation-settings:"opsz" 28' });
+  T(svg, txtX, ly + 34, 'round trips of ' + n0 + ' steps', 'l l-count', { 'font-size': 14 });
+  T(svg, txtX, ly + 50, 'the foot of column ' + n0 + ' in the score', 'l-s l-i');
+
+  // readout for screen readers
+  document.getElementById('chain-readout').textContent =
+    `Step ${n0}: ${P} from the loud tone, plus ${ones}, ${mv < 0 ? 'minus ' + (-mv) : 'plus ' + mv}, and ${quadF.m} mirror pairs of ${X[n0]} each, make ${counts[n0]} round trips.`;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Figure 4: the round trips
+ * ------------------------------------------------------------------ */
+const tripCtl = document.getElementById('trips-ctl');
+const stepB = stepper(tripCtl, 'step', () => state.n, v => setN(v, false), () => NMAX, true);
+const tripStep = stepper(tripCtl, 'round trip', () => state.trip + 1, v => { const N = counts[state.n]; if (!N) return; state.trip = ((v - 1) % N + N) % N; renderTrip(); renderWall(); }, () => counts[state.n], false);
+const ofSpan = document.createElement('span'); ofSpan.className = 'num'; tripCtl.lastChild.appendChild(ofSpan);
+const tripArt = document.getElementById('trip-art');
+function renderTrip() {
+  const W = tripArt.clientWidth, n = state.n, T4 = trips(n), N = T4.list.length;
+  tripStep.upd(); ofSpan.textContent = N ? ` of ${N}` : ' none';
+  tripArt.innerHTML = '';
+  const narrow = W < 640;
+  const tb = document.createElement('div'), sb = document.createElement('div');
+  tripArt.append(tb, sb);
+  const tsize = narrow ? Math.min(W, 300) : 260;
+  const seq = N ? T4.list[state.trip] : null;
+  drawTet(tb, tsize, 'trip', seq);
+  // the walk on four lines
+  const sw = narrow ? W : W - tsize - 44;
+  const lg = 26, top = 34, lx = 26;
+  const h = top + lg * 3 + 58;
+  const svg = svgIn(sb, sw, h, 'The chosen round trip written out in time, one line per corner');
+  for (let c = 0; c < 4; c++) {
+    S('line', { x1: lx, y1: top + c * lg, x2: sw - 4, y2: top + c * lg, class: 'hair' }, svg);
+    T(svg, 6, top + c * lg + 5, CORN[c], 'l l-ink', { 'font-style': 'italic', 'font-size': 14 });
+  }
+  if (!seq) {
+    T(svg, lx + 14, top + lg * 1.5 + 5, `No walk of ${n} steps ends where it began.`, 'l l-i', { 'font-size': 14 });
+    return;
+  }
+  const corners = seq.map(p => PL[p][0]).concat([PL[seq[n]][1]]);
+  const dx = Math.min(56, (sw - lx - 24) / (n + 1));
+  const X = k => lx + 12 + k * dx, Y = c => top + c * lg;
+  // first and last segment, emphasised
+  [[0, 'begins on ' + placeName(seq[0])], [n, 'back on ' + placeName(seq[n]) + ', after ' + n + ' steps']].forEach(([k, txt], i) => {
+    S('line', { x1: X(k), y1: Y(corners[k]), x2: X(k + 1), y2: Y(corners[k + 1]), class: 'count-s', 'stroke-width': 6, opacity: 0.35 }, svg);
+  });
+  const pts = corners.map((c, k) => `${X(k)},${Y(c)}`).join(' ');
+  S('polyline', { points: pts, class: 'count-s', 'stroke-width': 2 }, svg);
+  corners.forEach((c, k) => S('circle', { cx: X(k), cy: Y(c), r: 3.2, class: 'count-f' }, svg));
+  const ly = top + lg * 3 + 22;
+  for (let k = 0; k <= n; k++) T(svg, (X(k) + X(k + 1)) / 2, ly, k === 0 ? 'start' : String(k), 'l-s l-i', { 'text-anchor': 'middle' });
+  T(svg, X(0), 14, 'begins on ' + placeName(seq[0]), 'l l-count', { 'font-size': 12 });
+  T(svg, X(n + 1), ly + 18, 'back on ' + placeName(seq[n]) + ' after ' + n + ' steps', 'l l-count', { 'text-anchor': 'end', 'font-size': 12 });
+}
+const wallArt = document.getElementById('wall-art');
+let wallRects = [];
+function renderWall() {
+  const W = wallArt.clientWidth, n = state.n, T4 = trips(n), N = T4.list.length;
+  wallArt.innerHTML = '';
+  const readout = document.getElementById('wall-readout');
+  if (!N) { readout.innerHTML = `<span class="count-ink"><b>0</b></span> round trips of ${n} steps: the wall is empty.`; return; }
+  const asp = Math.max(1.1, Math.min(2.2, (n + 1) / 4.2));
+  const Hmax = W < 640 ? 380 : 330;
+  let ch = Math.sqrt(W * Hmax / (N * asp));
+  ch = Math.max(5, Math.min(34, ch));
+  const cw = ch * asp;
+  const useGaps = ch >= 12;
+  // lay out
+  wallRects = []; let x = 0, y = 0;
+  T4.spans.forEach(sp => {
+    for (let i = 0; i < sp.len; i++) {
+      if (x + cw > W + 0.5) { x = 0; y += ch; }
+      wallRects.push({ x, y, w: cw, h: ch, idx: sp.start + i });
+      x += cw;
+    }
+    if (useGaps) { x += cw * 0.35; }
+  });
+  const H = Math.ceil(y + ch + 2);
+  const cv = document.createElement('canvas'); cv.className = 'wall'; cv.tabIndex = 0;
+  cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', `All ${N} round trips of ${n} steps, one mark each`);
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.height = H + 'px';
+  wallArt.appendChild(cv);
+  const g = cv.getContext('2d'); g.scale(dpr, dpr);
+  const cCount = css(wallArt, '--count'), cRule = css(wallArt, '--rule-2'), cInk = css(wallArt, '--ink'), cWash = css(wallArt, '--wash');
+  wallRects.forEach(r => {
+    const seq = T4.list[r.idx], sel = r.idx === state.trip;
+    const px = r.w * 0.14, py = r.h * 0.2, iw = r.w - 2 * px, ih = r.h - 2 * py;
+    if (sel) { g.fillStyle = cWash; g.fillRect(r.x, r.y, r.w, r.h); }
+    if (ch >= 16) { g.strokeStyle = cRule; g.lineWidth = 0.6; for (let c = 0; c < 4; c++) { g.beginPath(); g.moveTo(r.x + px, r.y + py + c * ih / 3); g.lineTo(r.x + px + iw, r.y + py + c * ih / 3); g.stroke(); } }
+    const corners = seq.map(p => PL[p][0]).concat([PL[seq[n]][1]]);
+    g.strokeStyle = sel ? cInk : cCount; g.lineWidth = sel ? 1.6 : (ch >= 16 ? 1.2 : ch >= 9 ? 0.9 : 0.75); g.lineJoin = 'round';
+    g.beginPath();
+    corners.forEach((c, k) => { const X = r.x + px + iw * k / (n + 1), Y = r.y + py + ih * c / 3; k ? g.lineTo(X, Y) : g.moveTo(X, Y); });
+    g.stroke();
+  });
+  cv.addEventListener('click', ev => {
+    const b = cv.getBoundingClientRect(), mx = ev.clientX - b.left, my = ev.clientY - b.top;
+    const hit = wallRects.find(r => mx >= r.x && mx < r.x + r.w && my >= r.y && my < r.y + r.h);
+    if (hit) { state.trip = hit.idx; renderTrip(); renderWall(); }
+  });
+  cv.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowRight') { state.trip = (state.trip + 1) % N; }
+    else if (ev.key === 'ArrowLeft') { state.trip = (state.trip + N - 1) % N; }
+    else return;
+    ev.preventDefault(); renderTrip(); renderWall(); wallArt.querySelector('canvas').focus();
+  });
+  // the families, in words
+  const byD = {}; T4.groups.forEach(gg => { byD[gg.d] = (byD[gg.d] || 0) + 1; });
+  const parts = Object.keys(byD).map(Number).sort((a, b) => b - a).map(d => {
+    const k = byD[d], reps = n / d;
+    if (d === n) return `${k} building block${k === 1 ? '' : 's'} of ${n} steps, each of which can be begun from any of its ${n} places`;
+    return `${k} loop${k === 1 ? '' : 's'} of ${d} steps walked ${reps === 2 ? 'twice' : reps === 3 ? 'three times' : reps + ' times'}, each begun from any of ${d} places`;
+  });
+  readout.innerHTML = `<span class="count-ink"><b>${N}</b></span> round trips of ${n} steps, found by trying all ${NP} × 2${sup(n)} = ${NP * Math.pow(2, n)} walks. They make ${T4.groups.length} loop${T4.groups.length === 1 ? '' : 's'}: ${parts.join('; and ')}.`;
+}
+function renderKeyTrip() {
+  const box = document.getElementById('key-trip'); box.querySelectorAll('svg').forEach(s => s.remove());
+  const T3 = trips(3), seq = T3.list[0];
+  const w = 270, h = 220, svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}` }, box);
+  const top = 70, lg = 22, lx = 22;
+  for (let c = 0; c < 4; c++) { S('line', { x1: lx, y1: top + c * lg, x2: 186, y2: top + c * lg, class: 'hair' }, svg); T(svg, 6, top + c * lg + 5, CORN[c], 'l l-ink', { 'font-style': 'italic', 'font-size': 13 }); }
+  const corners = seq.map(p => PL[p][0]).concat([PL[seq[3]][1]]);
+  const X = k => lx + 20 + k * 36, Y = c => top + c * lg;
+  S('polyline', { points: corners.map((c, k) => `${X(k)},${Y(c)}`).join(' '), class: 'count-s', 'stroke-width': 2 }, svg);
+  corners.forEach((c, k) => S('circle', { cx: X(k), cy: Y(c), r: 3, class: 'count-f' }, svg));
+  const s0 = [(X(0) + X(1)) / 2, (Y(corners[0]) + Y(corners[1])) / 2];
+  S('line', { x1: s0[0], y1: s0[1] - 4, x2: s0[0], y2: 34, class: 'lead' }, svg);
+  T(svg, s0[0] - 4, 14, `a segment is a place;`, 'l', { 'font-size': 12 });
+  T(svg, s0[0] - 4, 28, `the first one here is ${placeName(seq[0])}`, 'l', { 'font-size': 12 });
+  const s3 = [(X(3) + X(4)) / 2, (Y(corners[3]) + Y(corners[4])) / 2];
+  S('polyline', { points: `${s3[0] + 3},${s3[1]} 200,${s3[1]} 204,${s3[1]}`, class: 'lead' }, svg);
+  T(svg, 208, s3[1] - 3, 'the last:', 'l', { 'font-size': 12 }); T(svg, 208, s3[1] + 11, `${placeName(seq[3])} again`, 'l', { 'font-size': 12 });
+  S('line', { x1: 186, y1: top + 3 * lg, x2: 200, y2: top + 3 * lg, class: 'lead' }, svg);
+  T(svg, 208, top + 3 * lg + 4, 'one line', 'l', { 'font-size': 12 }); T(svg, 208, top + 3 * lg + 18, 'per corner', 'l', { 'font-size': 12 });
+  T(svg, 6, top + 3 * lg + 44, `This is a round trip of 3 steps: once`, 'l', { 'font-size': 12 });
+  T(svg, 6, top + 3 * lg + 58, `round the triangle ${corners.slice(0, 3).map(c => CORN[c]).join('')}.`, 'l', { 'font-size': 12 });
+}
+
+/* loops table */
+function renderLoops() {
+  const tb = document.getElementById('loops-table');
+  const rows = [['steps', '', i => i], ['building-block loops', 'c', i => trips(i).blocks], ['2<sup><i>n</i></sup>/<i>n</i>', 'e', i => (Math.pow(Q, i) / i).toFixed(1)]];
+  let h = '';
+  if (tb.parentElement.clientWidth >= 560) {
+    rows.forEach(([lab, cls, f]) => { h += `<tr class="${cls}"><th>${lab}</th>` + Array.from({ length: NMAX }, (_, i) => `<td>${f(i + 1)}</td>`).join('') + '</tr>'; });
+  } else {
+    h += '<tr>' + rows.map(([lab]) => `<th style="text-align:right">${lab}</th>`).join('') + '</tr>';
+    for (let i = 1; i <= NMAX; i++) h += '<tr>' + rows.map(([, cls, f]) => `<td class="${cls}" style="text-align:right">${f(i)}</td>`).join('') + '</tr>';
+  }
+  tb.innerHTML = h;
+}
+
+/* ------------------------------------------------------------------ *
+ *  Figure 5: loud and quiet
+ * ------------------------------------------------------------------ */
+const quietArt = document.getElementById('quiet-art');
+function renderQuiet() {
+  const W = quietArt.clientWidth, n = state.n;
+  const Lw = W >= 520 ? 64 : 46, cw = (W - Lw - 6) / NMAX;
+  const H = W >= 520 ? 300 : 250, top = 14, bot = 30, ah = H - top - bot, mid = top + ah / 2;
+  const ymax = bound(NMAX) * 1.04, sy = (ah / 2) / ymax;
+  const svg = svgIn(quietArt, W, H, 'The count minus 2 to the n, inside its envelope');
+  svg.setAttribute('tabindex', '0'); svg.setAttribute('role', 'slider'); svg.setAttribute('aria-label', 'Step');
+  svg.setAttribute('aria-valuemin', 1); svg.setAttribute('aria-valuemax', NMAX); svg.setAttribute('aria-valuenow', n);
+  const cx = k => Lw + cw * (k - 0.5), Y = v => mid - v * sy;
+  S('rect', { x: Lw + cw * (n - 1) + 1, y: 2, width: cw - 2, height: H - 4, class: 'wash' }, svg);
+  const upper = [], lower = [];
+  for (let k = 1; k <= NMAX; k++) { upper.push(`${cx(k)},${Y(bound(k))}`); lower.unshift(`${cx(k)},${Y(-bound(k))}`); }
+  S('polygon', { points: upper.concat(lower).join(' '), class: 'paper2' }, svg);
+  S('polyline', { points: upper.join(' '), class: 'hair-3 dash', 'stroke-width': 0.9 }, svg);
+  S('polyline', { points: lower.join(' '), class: 'hair-3 dash', 'stroke-width': 0.9 }, svg);
+  S('line', { x1: Lw - 4, y1: mid, x2: W - 4, y2: mid, class: 'hair' }, svg);
+  const step = nice(ymax / 2.2);
+  for (let v = step; v < ymax; v += step) [v, -v].forEach(u => {
+    S('line', { x1: Lw - 4, y1: Y(u), x2: Lw, y2: Y(u), class: 'hair-3' }, svg);
+    T(svg, Lw - 7, Y(u) + 4, fmt(u), 'l-s', { 'text-anchor': 'end' });
+  });
+  T(svg, Lw - 7, mid + 4, '0', 'l-s', { 'text-anchor': 'end' });
+  for (let k = 1; k <= NMAX; k++) {
+    const d = counts[k] - Math.pow(Q, k), on = k === n;
+    S('line', { x1: cx(k), y1: mid, x2: cx(k), y2: Y(d), class: 'hand', 'stroke-width': on ? 2.6 : 1.7 }, svg);
+    S('circle', { cx: cx(k), cy: Y(d), r: on ? 4 : 3, class: 'tone-f' }, svg);
+    if (on || cw >= 44) T(svg, cx(k), Y(d) + (d >= 0 ? -9 : 17), fmtS(d), 'l ' + (on ? 'l-tone' : 'l-s'), { 'text-anchor': 'middle', 'font-size': on ? 13 : 11, 'font-weight': on ? 600 : 400 });
+    T(svg, cx(k), H - 8, k, on ? 'l l-ink' : 'l-s', { 'text-anchor': 'middle', 'font-style': 'italic' });
+  }
+  T(svg, Lw - 7, H - 8, 'step', 'l-s l-sc', { 'text-anchor': 'end' });
+  svg.addEventListener('click', ev => { const r = svg.getBoundingClientRect(); const k = Math.ceil((ev.clientX - r.left - Lw) / cw); if (k >= 1 && k <= NMAX) setN(k, true); });
+  hookKeys(svg);
+}
+function renderKeyQuiet() {
+  const box = document.getElementById('key-quiet'); box.querySelectorAll('svg').forEach(s => s.remove());
+  const w = 270, h = 230, svg = S('svg', { width: w, height: h, viewBox: `0 0 ${w} ${h}` }, box);
+  const k = NMAX, d = counts[k] - Math.pow(Q, k), R = bound(k), sy = 90 / R, x = 40, mid = 112;
+  S('rect', { x: x - 18, y: mid - R * sy, width: 36, height: 2 * R * sy, class: 'paper2' }, svg);
+  S('line', { x1: x - 18, y1: mid - R * sy, x2: x + 18, y2: mid - R * sy, class: 'hair-3 dash' }, svg);
+  S('line', { x1: x - 18, y1: mid + R * sy, x2: x + 18, y2: mid + R * sy, class: 'hair-3 dash' }, svg);
+  S('line', { x1: 6, y1: mid, x2: x + 24, y2: mid, class: 'hair' }, svg);
+  S('line', { x1: x, y1: mid, x2: x, y2: mid - d * sy, class: 'hand', 'stroke-width': 2.4 }, svg);
+  S('circle', { cx: x, cy: mid - d * sy, r: 4, class: 'tone-f' }, svg);
+  const ln = (y0, lines) => lines.forEach((t, i) => T(svg, 84, y0 + i * 14, t, 'l', { 'font-size': 12 }));
+  const yt = mid - R * sy;
+  S('polyline', { points: `${x + 20},${yt} 80,${yt}`, class: 'lead' }, svg); ln(yt + 4, ['dashed: the farthest the quiet', `hands could reach at step ${k}, ±${Math.round(R)}`]);
+  S('polyline', { points: `${x + 26},${mid} 80,${mid - 14}`, class: 'lead' }, svg); ln(mid - 10, ['middle line: a count of exactly', `2 to the power n`]);
+  const ye = mid - d * sy;
+  S('polyline', { points: `${x + 5},${ye} 80,${ye + 22}`, class: 'lead' }, svg); ln(ye + 26, [`stem: ${counts[k]} − ${Math.pow(Q, k)} = ${fmtS(d)},`, 'what the quiet hands really add']);
+}
+
+/* frontispiece: the score in miniature */
+function renderFrontis() {
+  const box = document.getElementById('frontis-art');
+  const W = Math.min(box.clientWidth || 272, 380), cell = W / NMAX, gg = cell * 0.28;
+  const nG = groups.length, rowsH = NP * cell + (nG - 1) * gg, dotH = cell * 1.5;
+  const H = Math.round(rowsH + 10 + dotH);
+  const svg = svgIn(box, W, H);
+  const rd = cell * 0.36;
+  let y = cell / 2;
+  groups.forEach(g => {
+    g.rows.forEach(() => {
+      for (let k = 1; k <= NMAX; k++) {
+        const x = cell * (k - 0.5), a = g.tone.th * k;
+        S('circle', { cx: x, cy: y, r: rd, class: 'hair-2', 'stroke-width': 0.7 }, svg);
+        S('line', { x1: x, y1: y, x2: x + rd * Math.cos(a), y2: y - rd * Math.sin(a), class: 'hand', 'stroke-width': 1.25 }, svg);
+        S('circle', { cx: x + rd * Math.cos(a), cy: y - rd * Math.sin(a), r: 1.5, class: 'tone-f' }, svg);
+      }
+      y += cell;
+    });
+    y += gg;
+  });
+  const dy = rowsH + 10 + dotH / 2, rmax = cell * 0.5, cmax = Math.max(...counts.slice(1));
+  S('line', { x1: 0, y1: rowsH + 4, x2: W, y2: rowsH + 4, class: 'hair-3' }, svg);
+  for (let k = 1; k <= NMAX; k++) {
+    const x = cell * (k - 0.5);
+    if (counts[k] > 0) S('circle', { cx: x, cy: dy, r: rmax * Math.sqrt(counts[k] / cmax), class: 'count-f' }, svg);
+    else S('line', { x1: x - 2, y1: dy, x2: x + 2, y2: dy, class: 'hair-3' }, svg);
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ *  Wiring
+ * ------------------------------------------------------------------ */
+views.push({ onN: () => { stepA.upd(); renderScore(); renderTrip(); renderWall(); stepB.upd(); renderQuiet(); } });
+function renderAll() {
+  renderFrontis(); renderRule(); renderKeyRule(); renderDial(); renderKeyDial();
+  renderScore(); renderKeyScore(); drawChain(); stepA.upd();
+  renderTrip(); renderWall(); renderKeyTrip(); stepB.upd(); renderLoops();
+  renderQuiet(); renderKeyQuiet();
+}
+renderAll();
+let lastW = 0;
+const ro = new ResizeObserver(() => { const w = document.querySelector('.grid').clientWidth; if (w !== lastW) { lastW = w; renderAll(); } });
+ro.observe(document.querySelector('.grid'));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderAll);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderWall);
+new MutationObserver(renderWall).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+/* the result of the checks, visibly */
+const col = document.getElementById('colophon');
+if (failures.length) {
+  const nb = document.getElementById('notice'); nb.hidden = false;
+  nb.innerHTML = `<b>A check failed.</b> Something on this page disagrees with its reference values: ${failures.map(f => f.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join('; ')}.`;
+  col.textContent = `${failures.length} check(s) failed; see the notice at the top.`;
+} else {
+  col.innerHTML = `<span class="ok">Checked when this page loaded:</span> the ${NMAX} round-trip counts, the ${NP} tones (found from the counts and confirmed by exact multiplication of whole-number polynomials), the ${NMAX} sums of powers, the ${NMAX} limits, every round trip found by trying all walks, and the ${NMAX} building-block counts found in two independent ways. All agree with the reference values.`;
+}
+})();
+</script>

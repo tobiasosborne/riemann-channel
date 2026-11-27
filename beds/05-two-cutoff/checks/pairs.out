@@ -1,0 +1,41 @@
+PASS prime projections q=5 levels=4 P=265.922170700 error=1.18e-13
+PASS Hermitian completion including ties q=5 error=2.88e-13
+PASS common zero-diagonal perturbation invisible q=5 error=0
+PASS prime projections q=5 levels=3 P=539.223188677 error=1.19e-13
+PASS Hermitian completion including ties q=5 error=1.99e-13
+PASS common zero-diagonal perturbation invisible q=5 error=0
+PASS prime projections q=5 levels=4 P=179.201120246 error=3.45e-14
+PASS Hermitian completion including ties q=5 error=1.63e-13
+PASS common zero-diagonal perturbation invisible q=5 error=0
+PASS prime projections q=5 levels=3 P=339.463404000 error=6.28e-14
+PASS Hermitian completion including ties q=5 error=4.55e-13
+PASS common zero-diagonal perturbation invisible q=5 error=0
+PASS prime projections q=11 levels=10 P=440.872718315 error=2.7e-13
+PASS Hermitian completion including ties q=11 error=4.06e-12
+PASS common zero-diagonal perturbation invisible q=11 error=0
+PASS prime projections q=11 levels=9 P=386.548731595 error=5.12e-13
+PASS Hermitian completion including ties q=11 error=7.06e-12
+PASS common zero-diagonal perturbation invisible q=11 error=0
+PASS prime projections q=11 levels=10 P=488.159205629 error=5.12e-13
+PASS Hermitian completion including ties q=11 error=3.75e-12
+PASS common zero-diagonal perturbation invisible q=11 error=0
+PASS prime projections q=11 levels=9 P=514.569698219 error=6.84e-14
+PASS Hermitian completion including ties q=11 error=8.26e-12
+PASS common zero-diagonal perturbation invisible q=11 error=0
+PASS prime projections q=13 levels=12 P=392.829303530 error=5.83e-13
+PASS Hermitian completion including ties q=13 error=7.05e-12
+PASS common zero-diagonal perturbation invisible q=13 error=0
+PASS prime projections q=13 levels=11 P=638.882211973 error=7.15e-13
+PASS Hermitian completion including ties q=13 error=8.26e-12
+PASS common zero-diagonal perturbation invisible q=13 error=0
+PASS prime projections q=13 levels=12 P=333.486449258 error=2.42e-13
+PASS Hermitian completion including ties q=13 error=1.18e-11
+PASS common zero-diagonal perturbation invisible q=13 error=0
+PASS prime projections q=13 levels=11 P=519.447009639 error=5.83e-13
+PASS Hermitian completion including ties q=13 error=5.24e-12
+PASS common zero-diagonal perturbation invisible q=13 error=0
+PASS long-order reduction long=612.350617327 self=18.961059259 error=0
+PASS fixed positive diagonal can have a negative eigenvalue lambda_min=-73.0 error=0
+PASS ramified local correction  error=0
+PASS long-source polarization q=8 direct=798.444026724 error=1.14e-13
+PASS sparsity example modulus=13 prime=3 steps=0,1,2 error=0

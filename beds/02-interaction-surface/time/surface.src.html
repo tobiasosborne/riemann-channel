@@ -1,0 +1,1137 @@
+<title>The Long Exposure</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&display=swap");
+:root {
+  --paper: #f2f0ea;
+  --paper-2: #e9e6de;
+  --ink: #1c1b18;
+  --ink-2: #4b4943;
+  --ink-3: #85827a;
+  --rule: #c9c5bb;
+  --rule-2: #dedad1;
+  --tone-words: #262521;
+  --tone-code: #77746c;
+  --tone-out: #bdb9ae;
+  --sep: #f2f0ea;
+  --rec: #c2351f;
+  --rec-deep: #a12a17;
+  --rec-tint: #f5e1d8;
+  --ghost: 0.15;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151513;
+    --paper-2: #1e1d1a;
+    --ink: #ebe7dd;
+    --ink-2: #b6b2a7;
+    --ink-3: #7d7a71;
+    --rule: #45433d;
+    --rule-2: #2c2b27;
+    --tone-words: #e6e2d7;
+    --tone-code: #8d8a81;
+    --tone-out: #4a4842;
+    --sep: #151513;
+    --rec: #f0694a;
+    --rec-deep: #f58a6f;
+    --rec-tint: #44241c;
+    --ghost: 0.16;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #151513;
+  --paper-2: #1e1d1a;
+  --ink: #ebe7dd;
+  --ink-2: #b6b2a7;
+  --ink-3: #7d7a71;
+  --rule: #45433d;
+  --rule-2: #2c2b27;
+  --tone-words: #e6e2d7;
+  --tone-code: #8d8a81;
+  --tone-out: #4a4842;
+  --sep: #151513;
+  --rec: #f0694a;
+  --rec-deep: #f58a6f;
+  --rec-tint: #44241c;
+  --ghost: 0.16;
+  color-scheme: dark;
+}
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 400 14px/1.45 "IBM Plex Sans Condensed", system-ui, sans-serif;
+  overflow: hidden; -webkit-font-smoothing: antialiased;
+}
+#app { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr auto auto; }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* header: title and where you are */
+header { display: flex; align-items: baseline; gap: 6px 22px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 8px; }
+h1 { margin: 0; font: 500 19px/1.1 "Source Serif 4", Georgia, serif; font-variation-settings: "opsz" 40; letter-spacing: .01em; white-space: nowrap; }
+h1 small { font: 400 13px "Source Serif 4", Georgia, serif; font-style: italic; color: var(--ink-2); margin-left: 8px; letter-spacing: 0; }
+nav.where { font: 500 12.5px "IBM Plex Sans Condensed", sans-serif; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 2px 0; min-width: 0; }
+nav.where button { all: unset; cursor: pointer; color: var(--ink-2); border-bottom: 1px solid transparent; }
+nav.where button:hover, nav.where button:focus-visible { color: var(--ink); border-bottom-color: var(--ink-3); }
+nav.where button[aria-current="true"] { color: var(--ink); cursor: default; }
+nav.where .sep { color: var(--ink-3); margin: 0 7px; }
+.hdr-right { margin-left: auto; display: flex; gap: 16px; align-items: baseline; }
+.hint { font-size: 12px; color: var(--ink-3); }
+.linkbtn { all: unset; cursor: pointer; font: 600 11px "IBM Plex Sans Condensed", sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.linkbtn:hover, .linkbtn:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* the film */
+#stage { position: relative; min-height: 0; overflow: hidden; touch-action: none; cursor: ew-resize; outline: none; }
+#stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#stage:focus-visible { box-shadow: inset 0 0 0 1px var(--ink-3); }
+#loading { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); font: italic 15px "Source Serif 4", serif; color: var(--ink-2); }
+
+/* subtitle strip under the film */
+#sub { min-height: 62px; padding-top: 6px; padding-bottom: 4px; display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; border-top: 1px solid var(--rule-2); }
+#tc { font: 400 11.5px "IBM Plex Mono", monospace; color: var(--ink-2); letter-spacing: .01em; }
+#tc b { font-weight: 500; color: var(--ink); }
+#tc .rec { color: var(--rec-deep); }
+#line { font: italic 400 15.5px/1.38 "Source Serif 4", Georgia, serif; font-variation-settings: "opsz" 16; max-width: 92ch; margin-top: 2px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#chap { font: 400 11.5px "IBM Plex Sans Condensed", sans-serif; color: var(--ink-3); margin-top: 1px; max-width: 110ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* calendar ribbon */
+#ribbon { height: 70px; position: relative; touch-action: none; cursor: pointer; padding-left: 0; padding-right: 0; }
+#ribbon canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* how to read */
+#key { position: absolute; z-index: 3; left: max(16px, env(safe-area-inset-left, 0px)); bottom: 14px; width: 318px; background: var(--paper);
+  border-top: 1px solid var(--ink-3); padding: 9px 0 2px; font: 400 12.5px/1.42 "IBM Plex Sans Condensed", sans-serif; color: var(--ink-2); }
+#key h2 { margin: 0 0 6px; font: 600 11px "IBM Plex Sans Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); display: flex; }
+#key h2 button { margin-left: auto; }
+#key svg { display: block; margin: 2px 0 6px; overflow: visible; }
+#key p { margin: 0 0 5px; }
+#key .r { color: var(--rec-deep); font-weight: 500; }
+#key kbd { font: 500 11px "IBM Plex Mono", monospace; color: var(--ink); }
+#key[hidden] { display: none; }
+
+/* hover readout */
+#tip { position: absolute; z-index: 4; pointer-events: none; background: var(--paper); border-left: 1px solid var(--ink-3); padding: 3px 8px 4px;
+  font: 400 12px/1.35 "IBM Plex Sans Condensed", sans-serif; color: var(--ink-2); max-width: 360px; }
+#tip b { font: 500 12px "IBM Plex Mono", monospace; color: var(--ink); word-break: break-all; }
+#tip[hidden] { display: none; }
+
+/* the page that opens inside the film */
+#page { position: absolute; z-index: 2; top: 0; bottom: 0; background: var(--paper); display: flex; flex-direction: column;
+  border-left: 1px solid var(--ink-3); border-right: 1px solid var(--ink-3); cursor: auto; overflow: hidden; }
+#page[hidden] { display: none; }
+#page .ph { padding: 12px 18px 8px 18px; border-bottom: 1px solid var(--rule-2); }
+#page .ph .lab { font: 600 10.5px "IBM Plex Sans Condensed", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); display: flex; gap: 10px; }
+#page .ph .lab button { margin-left: auto; }
+#page .ph .path { font: 500 14px/1.3 "IBM Plex Mono", monospace; color: var(--ink); margin: 4px 0 2px; word-break: break-all; }
+#page .ph .said { font: italic 14px/1.38 "Source Serif 4", serif; color: var(--ink-2); margin: 6px 0 4px; }
+#page .ph .facts { font: 400 12px "IBM Plex Sans Condensed", sans-serif; color: var(--ink-2); }
+#page .ph .facts .r { color: var(--rec-deep); }
+#page svg.vers { display: block; margin: 8px 0 2px; overflow: visible; cursor: pointer; }
+#page .body { flex: 1; overflow: auto; padding: 10px 0 40px 0; overscroll-behavior: contain; }
+#page .ln { display: grid; grid-template-columns: 44px 38px 1fr; column-gap: 8px; padding-right: 18px; }
+#page .ln .age { position: relative; height: 100%; }
+#page .ln .age i { position: absolute; top: .72em; height: 1px; background: var(--ink-3); }
+#page .ln .age i::after { content: ""; position: absolute; right: -1.5px; top: -1.5px; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-2); }
+#page .ln.new .age i { background: var(--rec); }
+#page .ln.new .age i::after, #page .ln.born .age i::after { background: var(--rec); }
+#page .ln.born .age i { background: var(--rec); }
+#page .ln .no { font: 400 10.5px/1.95 "IBM Plex Mono", monospace; color: var(--ink-3); text-align: right; user-select: none; }
+#page .ln .tx { white-space: pre-wrap; word-break: break-word; min-height: 1.2em; }
+#page.words .ln .tx { font: 400 14.5px/1.52 "Source Serif 4", Georgia, serif; font-variation-settings: "opsz" 12; }
+#page.code .ln .tx, #page.out .ln .tx { font: 400 12px/1.62 "IBM Plex Mono", monospace; }
+#page .ln.new .tx { background: var(--rec-tint); box-shadow: -4px 0 0 var(--rec-tint), 4px 0 0 var(--rec-tint); }
+#page .ln.gone .tx { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--rec); }
+#page .ln.gone .no::before { content: "−"; color: var(--rec); }
+#page .note { font: italic 13.5px/1.45 "Source Serif 4", serif; color: var(--ink-2); padding: 6px 18px 6px 98px; }
+#page .note.top { padding-top: 2px; }
+
+/* small screens */
+@media (max-width: 640px) {
+  .hint { display: none; }
+  h1 small { display: none; }
+  #key { width: auto; right: max(16px, env(safe-area-inset-right, 0px)); }
+  #line { font-size: 14px; }
+  #page .ln { grid-template-columns: 26px 1fr; column-gap: 6px; padding-right: 12px; }
+  #page .ln .no { display: none; }
+  #page .note { padding-left: 34px; padding-right: 12px; }
+  #page .ph { padding: 10px 12px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<div id="app">
+  <header class="gut">
+    <h1>The Long Exposure<small>seven weeks of one repository, every saved version a frame</small></h1>
+    <nav class="where" id="where" aria-label="Where you are"></nav>
+    <div class="hdr-right"><span class="hint" id="hint">drag to move through time · wheel to zoom · click to go in · Esc to come out</span>
+      <button class="linkbtn" id="keybtn" aria-controls="key">How to read</button></div>
+  </header>
+  <div id="stage" tabindex="0" aria-label="The film. Left and right arrows move through time; up and down choose a line of work; Enter goes in; Escape comes out; space plays.">
+    <canvas id="film"></canvas>
+    <canvas id="over"></canvas>
+    <div id="loading">developing the film…</div>
+    <div id="tip" hidden></div>
+    <section id="page" hidden aria-live="polite"></section>
+    <aside id="key" hidden aria-label="How to read">
+      <h2>How to read <button class="linkbtn" id="keyclose" aria-label="Hide how to read">hide</button></h2>
+      <svg id="keysvg" width="318" height="122"></svg>
+      <p>Each thin <b>column</b> is one saved version of the repository (a git commit), oldest on the left: <span id="k-n"></span> frames.</p>
+      <p>Each <b>band</b> is one file. Bands are stacked in the order their line of work began; a band's thickness grows with the square root of the file's size, so a file four times bigger is drawn twice as thick.</p>
+      <p><b>Tone</b> says what a file is: darkest, written words (notes, the lab book, logs); middle, program code; palest, what programs printed, and pictures.</p>
+      <p><span class="r">Red</span> marks what that version wrote. A tall red column is one save that touched many files.</p>
+      <p>Right of the playhead is the future, in pencil. Under the film, lines tie each frame to its day on the true calendar.</p>
+      <p><kbd>drag</kbd> through time · <kbd>wheel</kbd> zoom time · <kbd>click</kbd> a band to open its line of work, again to read the file · <kbd>← →</kbd> step · <kbd>space</kbd> play · <kbd>Esc</kbd> out</p>
+    </aside>
+  </div>
+  <div id="sub" class="gut"><div id="tc">&nbsp;</div><div id="line">&nbsp;</div><div id="chap">&nbsp;</div></div>
+  <div id="ribbon"><canvas id="rib"></canvas></div>
+</div>
+
+<script type="application/octet-stream" id="d-meta">/*@META@*/</script>
+<script type="application/octet-stream" id="d-text">/*@TEXT@*/</script>
+<script>
+(function () {
+'use strict';
+const $ = (s) => document.querySelector(s);
+const stage = $('#stage'), cFilm = $('#film'), cOver = $('#over'), cRib = $('#rib');
+const pageEl = $('#page'), tipEl = $('#tip'), keyEl = $('#key');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+async function gunzip(id) {
+  const b64 = document.getElementById(id).textContent.trim();
+  const bin = atob(b64), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+}
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+
+// ---------------------------------------------------------------- data
+let M, N, F, G, S, WR, WF, FG, FK, groupFiles, RUNS, TEXT = null;
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmtDate = (t) => { const d = new Date(t * 1000); return DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MONTHS[d.getMonth()]; };
+const fmtTime = (t) => { const d = new Date(t * 1000); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const isoDay = (t) => { const d = new Date(t * 1000); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const fmtBytes = (b) => b < 1024 ? b + ' bytes' : b < 1048576 ? (b / 1024).toFixed(b < 10240 ? 1 : 0) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
+const KINDS = ['written words', 'program code', 'machine output'];
+
+function prepare() {
+  N = M.frames.length; F = M.files.length; G = M.groups.length;
+  S = new Float32Array(N * F);       // sqrt(bytes) of file i after frame f
+  WR = new Uint8Array(N * F);        // 1 if frame f wrote file i (2 if it deleted it)
+  WF = new Float32Array(N * F);      // the share of file i that frame f wrote
+  FG = new Uint16Array(F); FK = new Uint8Array(F);
+  groupFiles = Array.from({ length: G }, () => []);
+  M.files.forEach((file, i) => {
+    FG[i] = file.g; FK[i] = file.k; groupFiles[file.g].push(i);
+    const v = file.v;
+    for (let k = 0; k < v.length; k++) {
+      const f0 = v[k][0], f1 = k + 1 < v.length ? v[k + 1][0] : N, b = v[k][1];
+      const s = b < 0 ? 0 : Math.sqrt(b);
+      for (let f = f0; f < f1; f++) S[f * F + i] = s;
+      WR[f0 * F + i] = b < 0 ? 2 : 1; WF[f0 * F + i] = v[k][2] == null ? 1 : v[k][2];
+    }
+    file.birth = v[0][0];
+    file.last = v[v.length - 1][0];
+    const name = file.p.split('/'); file.name = name[name.length - 1];
+  });
+  M.groups.forEach((g, gi) => {
+    let last = 0; for (const i of groupFiles[gi]) last = Math.max(last, M.files[i].last);
+    g.last = last; g.first = g.b;
+  });
+  // runs: consecutive files of one kind in one line of work, drawn as one polygon
+  RUNS = [];
+  for (let i = 0; i < F;) {
+    let e = i; while (e + 1 < F && FK[e + 1] === FK[i] && FG[e + 1] === FG[i]) e++;
+    let first = N + 1, last = -1;
+    for (let q = i; q <= e; q++) for (let f = 0; f < N; f++) if (S[f * F + q] > 0) { first = Math.min(first, f + 1); last = Math.max(last, f + 1); }
+    if (last >= 0) RUNS.push([i, e, first, last]);
+    i = e + 1;
+  }
+  // frames: written-file counts and calendar
+  M.frames.forEach((fr, f) => { let n = 0; for (let i = 0; i < F; i++) if (WR[f * F + i]) n++; fr.n = n; });
+  M.t0 = new Date(M.frames[0].t * 1000); M.t0.setHours(0, 0, 0, 0); M.t0 = M.t0.getTime() / 1000;
+  M.t1 = new Date(M.frames[N - 1].t * 1000); M.t1.setHours(24, 0, 0, 0); M.t1 = M.t1.getTime() / 1000;
+}
+
+// ---------------------------------------------------------------- view state
+const V = {
+  va: 0, vb: 0,          // visible frames, as boundary positions (0..N)
+  focus: -1,             // focused line of work (group) or -1
+  fmix: 0,               // 0 = whole stack, 1 = focus fully swollen
+  p: 0,                  // playhead: frames elapsed (0..N), the state shown is after frame ceil(p)-1
+  file: -1,              // the file open on the page, or -1
+  gap: 0,                // width of the opened page in px (animated)
+  hover: -1, hoverF: -1,
+  sel: -1,               // keyboard-chosen group
+  playing: false,
+};
+let W = 0, H = 0, DPR = 1, L = 16, R = 0, TOP = 26, BOT = 0, RP = 200;
+let ink = document.createElement('canvas'), inkCtx = ink.getContext('2d');
+let T = {};  // theme tokens
+
+function readTokens() {
+  const cs = getComputedStyle(document.documentElement);
+  for (const k of ['paper', 'paper-2', 'ink', 'ink-2', 'ink-3', 'rule', 'rule-2', 'tone-words', 'tone-code', 'tone-out', 'sep', 'rec', 'rec-deep', 'rec-tint'])
+    T[k] = cs.getPropertyValue('--' + k).trim();
+  T.ghost = parseFloat(cs.getPropertyValue('--ghost')) || 0.15;
+  T.tones = [T['tone-words'], T['tone-code'], T['tone-out']];
+}
+
+// ---------------------------------------------------------------- layout: the stack
+// state at boundary j (0..N): j = 0 is before the first frame; j = f + 1 is after frame f
+const st = (j, i) => j === 0 ? 0 : S[(j - 1) * F + i];
+let YT, HH, GT, GB, K = 1, gfac = null, GAP = 1.5;
+
+function computeScale() {
+  // factors per group: whole view = 1; focus swells one group and shrinks the rest
+  const Hf = BOT - TOP;
+  let maxAll = 0, maxIn = 0, maxOut = 0;
+  for (let j = 1; j <= N; j++) {
+    let a = 0, b = 0, ng = 0, lastg = -1;
+    for (let i = 0; i < F; i++) { const s = S[(j - 1) * F + i]; if (!s) continue; if (FG[i] === V.focus) a += s; else b += s; if (FG[i] !== lastg) { ng++; lastg = FG[i]; } }
+    maxAll = Math.max(maxAll, a + b + ng * 0); maxIn = Math.max(maxIn, a); maxOut = Math.max(maxOut, b);
+  }
+  const gapsMax = G * GAP;
+  const k0 = (Hf - gapsMax) / maxAll;
+  gfac = new Float32Array(G).fill(k0);
+  if (V.focus >= 0 && V.fmix > 0) {
+    const kin = 0.74 * (Hf - gapsMax) / Math.max(maxIn, 1e-9), kout = 0.26 * (Hf - gapsMax) / Math.max(maxOut, 1e-9);
+    const e = V.fmix;
+    for (let g = 0; g < G; g++) gfac[g] = g === V.focus ? k0 + (Math.min(kin, k0 * 400) - k0) * e : k0 + (Math.min(kout, k0) - k0) * e;
+  }
+}
+function computeStack() {
+  if (!YT) { YT = new Float32Array((N + 1) * F); HH = new Float32Array((N + 1) * F); GT = new Float32Array((N + 1) * G); GB = new Float32Array((N + 1) * G); }
+  const gsum = new Float32Array(G);
+  for (let j = 0; j <= N; j++) {
+    const o = j * F, og = j * G;
+    gsum.fill(0);
+    if (j > 0) for (let i = 0; i < F; i++) gsum[FG[i]] += S[(j - 1) * F + i];
+    for (let g = 0; g < G; g++) { GT[og + g] = NaN; GB[og + g] = NaN; }
+    let y = TOP, lastg = -1, any = false;
+    for (let i = 0; i < F; i++) {
+      const g = FG[i];
+      if (g !== lastg) { lastg = g; if (gsum[g] > 0) { if (any) y += GAP; any = true; GT[og + g] = y; } }
+      const h = j ? S[(j - 1) * F + i] * gfac[g] : 0;
+      YT[o + i] = y; HH[o + i] = h; y += h;
+      if (gsum[g] > 0) GB[og + g] = y;
+    }
+  }
+}
+const hOf = (j, i) => HH[j * F + i];
+
+// x: the film without a page maps boundary position p to [L, R]
+const xs = (p) => L + (p - V.va) / (V.vb - V.va) * (R - L);
+// on screen, with the page parted open at the playhead
+function xScreen(p) {
+  if (!V.gap) return xs(p);
+  const ph = V.p, Wf = (R - L) - V.gap;
+  const x = L + (p - V.va) / (V.vb - V.va) * Wf;
+  return p > ph + 1e-6 ? x + V.gap : x;
+}
+function pFromScreen(x) {
+  if (!V.gap) return V.va + (x - L) / (R - L) * (V.vb - V.va);
+  const Wf = (R - L) - V.gap, xp = xScreen(V.p);
+  if (x > xp && x < xp + V.gap) return V.p;
+  if (x >= xp + V.gap) x -= V.gap;
+  return V.va + (x - L) / Wf * (V.vb - V.va);
+}
+
+// ---------------------------------------------------------------- render the exposure (ink, whole camera)
+function renderInk() {
+  const t0r = performance.now();
+  ink.width = Math.round(W * DPR); ink.height = Math.round(H * DPR);
+  const c = inkCtx; c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H);
+  computeScale(); computeStack();
+  // the film has edges: nothing is drawn outside the frames in view
+  c.save(); c.beginPath(); c.rect(L, 0, R - L, H); c.clip();
+  const j0 = Math.max(0, Math.floor(V.va) - 1), j1 = Math.min(N, Math.ceil(V.vb) + 1);
+  const X = new Float32Array(j1 - j0 + 1); for (let j = j0; j <= j1; j++) X[j - j0] = xs(j);
+
+  // day rules: faint verticals where the calendar day changes
+  c.strokeStyle = T['rule-2']; c.lineWidth = 1;
+  c.beginPath();
+  for (let j = Math.max(1, j0); j <= j1 && j < N; j++) if (isoDay(M.frames[j].t) !== isoDay(M.frames[j - 1].t)) { const x = Math.round(X[j - j0]) + .5; c.moveTo(x, TOP - 6); c.lineTo(x, BOT); }
+  c.stroke();
+
+  // bands: runs of consecutive files of one kind become one polygon each
+  const paths = [new Path2D(), new Path2D(), new Path2D()];
+  for (const [i, e, first, last] of RUNS) {
+    const a = Math.max(j0, first - 1), b = Math.min(j1, last + 1);
+    if (b <= a) continue;
+    const P = paths[FK[i]];
+    P.moveTo(X[a - j0], YT[a * F + i]);
+    for (let j = a + 1; j <= b; j++) P.lineTo(X[j - j0], YT[j * F + i]);
+    for (let j = b; j >= a; j--) P.lineTo(X[j - j0], YT[j * F + e] + HH[j * F + e]);
+    P.closePath();
+  }
+  for (let k = 2; k >= 0; k--) { c.fillStyle = T.tones[k]; c.fill(paths[k]); }
+
+  // separators between files, where a band is thick enough to be seen as one file
+  const sep = new Path2D();
+  const pxPerFrame = (R - L) / (V.vb - V.va);
+  for (let q = 1; q < F; q++) {
+    if (FG[q] !== FG[q - 1]) continue;
+    let pen = false;
+    for (let j = j0; j <= j1; j++) {
+      const o = j * F + q, ha = HH[o], hb = HH[o - 1];
+      const ok = ha > 0 && hb > 0 && (ha >= 2.2 || hb >= 2.2);
+      const x = X[j - j0], y = YT[o];
+      if (ok) { if (!pen) { sep.moveTo(x, y); pen = true; } else sep.lineTo(x, y); } else pen = false;
+    }
+  }
+  c.strokeStyle = T.sep; c.lineWidth = Math.min(1, 0.35 + pxPerFrame * 0.02); c.stroke(sep);
+
+  // red: what each frame wrote (a trapezoid from the state before to the state after)
+  const red = new Path2D();
+  const fa = Math.max(0, j0), fb = Math.min(N - 1, j1 - 1);
+  for (let f = fa; f <= fb; f++) {
+    const o = f * F, xa = X[f - j0], xb = X[f + 1 - j0];
+    const w = Math.max(xb - xa, 1.1), xm = (xa + xb) / 2;
+    for (let q = 0; q < F; q++) {
+      if (!WR[o + q]) continue;
+      let ta = YT[f * F + q], ba = ta + HH[f * F + q], tb = YT[(f + 1) * F + q], bb = tb + HH[(f + 1) * F + q];
+      // the red strip's thickness is the share of the file this save wrote; a new file is red right through.
+      // a written mark stays at least 0.9 px so that small edits remain visible
+      const share = WF[o + q], minh = 0.9;
+      const shrink = (t, b) => { const h = b - t, m = (t + b) / 2, hh = Math.max(minh, h * share); return [m - hh / 2, m + hh / 2]; };
+      if (WR[o + q] === 1 && share < 1) { [ta, ba] = HH[f * F + q] > 0 ? shrink(ta, ba) : [ta, ba]; [tb, bb] = shrink(tb, bb); }
+      if (bb - tb < minh) { const m = (tb + bb) / 2; tb = m - minh / 2; bb = m + minh / 2; }
+      if (ba - ta < minh && WR[o + q] === 1 && HH[f * F + q] > 0) { const m = (ta + ba) / 2; ta = m - minh / 2; ba = m + minh / 2; }
+      const x0 = w > xb - xa ? xm - w / 2 : xa, x1 = x0 + w;
+      red.moveTo(x0, ta); red.lineTo(x1, tb); red.lineTo(x1, bb); red.lineTo(x0, ba); red.closePath();
+    }
+  }
+  c.fillStyle = T.rec; c.fill(red);
+
+  // the garden frame is not a commit: hatch its column lightly
+  if (j1 >= N) {
+    const xa = X[N - 1 - j0], xb = X[N - j0];
+    c.save(); c.beginPath(); c.rect(xa, TOP - 6, xb - xa, BOT - TOP + 6); c.clip();
+    c.strokeStyle = T['ink-3']; c.lineWidth = 0.6; c.beginPath();
+    for (let y = TOP - 6 - (xb - xa); y < BOT; y += 5) { c.moveTo(xa, y + (xb - xa)); c.lineTo(xb, y); }
+    c.globalAlpha = .5; c.stroke(); c.restore();
+  }
+  c.restore();
+  inkDirty = false;
+  renderInk.ms = performance.now() - t0r;
+}
+
+// ---------------------------------------------------------------- composite: ink up to the playhead, pencil after
+let inkDirty = true;
+function drawFilm() {
+  const c = cFilm.getContext('2d');
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cFilm.width, cFilm.height);
+  const d = DPR, xsp = Math.max(0, Math.min(W, xs(V.p)));
+  // the ink canvas is laid out without a page; on screen the film parts at the playhead
+  const sc = ((R - L) - V.gap) / (R - L);
+  const dst = (x, right) => right ? xScreen(V.p) + V.gap + (x - xsp) * sc : L + (x - L) * sc;
+  const blit = (x0, x1, right, alpha) => {
+    if (x1 - x0 < 0.01) return;
+    const a = dst(x0, right), b = dst(x1, right);
+    c.globalAlpha = alpha;
+    c.drawImage(ink, x0 * d, 0, (x1 - x0) * d, ink.height, a * d, 0, (b - a) * d, ink.height);
+  };
+  blit(0, xsp, false, 1);
+  blit(xsp, W, true, T.ghost);
+  c.globalAlpha = 1;
+}
+
+// ---------------------------------------------------------------- overlay: playhead, labels, axis
+const oc = () => cOver.getContext('2d');
+function curFrame() { return Math.max(0, Math.min(N - 1, Math.ceil(V.p - 1e-6) - 1)); }
+function labelFont(sz, w) { return (w || 500) + ' ' + sz + 'px "IBM Plex Sans Condensed", system-ui, sans-serif'; }
+
+function drawOver() {
+  const c = oc(); c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, W, H);
+  const xp = xScreen(V.p);
+  const f = curFrame();
+  // date scale along the top of the film: days, and clock times once frames are wide enough
+  c.font = labelFont(10.5, 500); c.textBaseline = 'alphabetic';
+  let lastx = -1e9;
+  const j0 = Math.max(0, Math.floor(V.va)), j1 = Math.min(N - 1, Math.ceil(V.vb));
+  const ppf = (R - L - V.gap) / (V.vb - V.va);
+  for (let j = j0; j <= j1; j++) {
+    const newDay = j === 0 || isoDay(M.frames[j].t) !== isoDay(M.frames[j - 1].t);
+    if (!newDay && ppf < 40) continue;
+    const x = xScreen(j);
+    if (x < L - 1 || x > W - 30) continue;
+    if (V.gap && x > xp - 2 && x < xp + V.gap + 2) continue;
+    const d = new Date(M.frames[j].t * 1000);
+    let lab = j === N - 1 ? '12 Nov, now' : newDay ? d.getDate() + ' ' + MONTHS[d.getMonth()] : '';
+    if (ppf >= 40 && j !== N - 1) lab = (lab ? lab + ' ' : '') + fmtTime(M.frames[j].t);
+    if (x - lastx < c.measureText(lab).width + 10) continue;
+    c.fillStyle = newDay ? T['ink-2'] : T['ink-3'];
+    c.fillText(lab, x + 3, TOP - 9);
+    c.fillRect(Math.round(x), TOP - 18, 1, newDay ? 12 : 7);
+    lastx = x;
+  }
+  // a playhead outside the view is shown as an arrow at the edge
+  if (V.p < V.va - 1e-6 || V.p > V.vb + 1e-6) {
+    const left = V.p < V.va, x = left ? L : R;
+    c.fillStyle = T.ink; c.beginPath();
+    if (left) { c.moveTo(x - 2, TOP - 14); c.lineTo(x + 7, TOP - 20); c.lineTo(x + 7, TOP - 8); }
+    else { c.moveTo(x + 2, TOP - 14); c.lineTo(x - 7, TOP - 20); c.lineTo(x - 7, TOP - 8); }
+    c.fill();
+    c.font = labelFont(10.5, 500); c.textAlign = left ? 'left' : 'right';
+    c.fillText('playhead: frame ' + (curFrame() + 1), left ? x + 10 : x - 10, TOP - 25 + 4);
+    c.textAlign = 'left';
+  }
+  // the column of the current frame: a hairline frame around it
+  if (V.p > 0) {
+    const xa = xScreen(f), xb = V.gap ? xp : xScreen(f + 1);
+    c.strokeStyle = T.ink; c.lineWidth = 1;
+    if (xb - xa > 3) { c.globalAlpha = .55; c.strokeRect(Math.round(xa) + .5, TOP - 4.5, Math.max(1, Math.round(xb - xa) - 1), BOT - TOP + 8); c.globalAlpha = 1; }
+  }
+  // the playhead
+  const inView = V.p >= V.va - 1e-6 && V.p <= V.vb + 1e-6;
+  if (inView) {
+    c.fillStyle = T.ink; c.fillRect(Math.round(xp) - 1, TOP - 18, 2, BOT - TOP + 22);
+    c.beginPath(); c.moveTo(xp - 6, TOP - 22); c.lineTo(xp + 6, TOP - 22); c.lineTo(xp, TOP - 14); c.closePath(); c.fill();
+  }
+
+  // hover outline
+  if (V.hover >= 0 && !dragging) outlineFile(c, V.hover, T.ink, 1.4);
+  if (V.file >= 0) outlineFile(c, V.file, T['rec-deep'], 1.6);
+
+  // labels at the playhead: the lines of work present now
+  if (inView) drawLabels(c, xp);
+}
+
+function outlineFile(c, i, color, lw) {
+  const file = M.files[i];
+  const a = Math.max(Math.floor(V.va), file.birth), b = Math.min(Math.ceil(V.vb), N);
+  if (b <= a) return;
+  c.beginPath();
+  c.moveTo(xScreen(a), YT[a * F + i]);
+  for (let j = a + 1; j <= b; j++) { if (V.gap && j - 1 < V.p && j > V.p) c.lineTo(xScreen(V.p), YT[Math.round(V.p) * F + i]); c.lineTo(xScreen(j), YT[j * F + i]); }
+  for (let j = b; j >= a; j--) c.lineTo(xScreen(j), YT[j * F + i] + Math.max(hOf(j, i), .6));
+  c.closePath(); c.strokeStyle = color; c.lineWidth = lw; c.stroke();
+}
+
+function drawLabels(c, xp) {
+  const j = Math.max(1, Math.min(N, Math.round(V.p)));
+  const items = [];
+  for (let g = 0; g < G; g++) {
+    const t = GT[j * G + g], b = GB[j * G + g];
+    if (isNaN(t)) continue;
+    const h = b - t;
+    if (g === V.focus && V.fmix > .5) {
+      for (const i of groupFiles[g]) { const hh = hOf(j, i); if (hh >= 5.5) items.push({ y: YT[j * F + i] + hh / 2, t: M.files[i].name, sub: '', i, g, w: 400, file: true }); }
+      if (h >= 6) items.push({ y: t + 6, t: M.groups[g].n, sub: count(g, j) + ' files', g, w: 600, head: true });
+      continue;
+    }
+    if (h < 7 && g !== V.sel) continue;
+    items.push({ y: (t + b) / 2, t: M.groups[g].n, sub: count(g, j) + '', g, w: g === V.sel ? 600 : 500 });
+  }
+  // when there is no room for every label, keep the thickest files and every line of work
+  const lh = 13, room = Math.floor((BOT - TOP) / lh);
+  if (items.length > room) {
+    const files = items.filter((it) => it.file).sort((a, b) => hOf(j, b.i) - hOf(j, a.i));
+    const keep = new Set(files.slice(0, Math.max(0, room - (items.length - files.length))));
+    for (let k = items.length - 1; k >= 0; k--) if (items[k].file && !keep.has(items[k])) items.splice(k, 1);
+  }
+  items.sort((a, b) => a.y - b.y);
+  let y = TOP;
+  for (const it of items) { it.ly = Math.max(it.y, y); y = it.ly + lh; }
+  // push back up from the bottom if needed
+  let over = (items.length ? items[items.length - 1].ly : 0) - (BOT - 2);
+  if (over > 0) for (let k = items.length - 1; k >= 0; k--) { items[k].ly -= over; if (k > 0) over = Math.max(0, items[k - 1].ly + lh - items[k].ly); }
+  const maxw = Math.max(70, Math.min(260, W - xp - (V.gap ? V.gap : 0) - 26));
+  const right = W - xp - V.gap > 120;
+  const xl = right ? xp + V.gap + 12 : xp - 12;
+  c.textBaseline = 'middle';
+  for (const it of items) {
+    let txt = it.t; c.font = labelFont(11.5, it.w);
+    const subw = it.sub ? (c.font = labelFont(10.5, 400), c.measureText('  ' + it.sub).width) : 0;
+    c.font = labelFont(11.5, it.w);
+    while (c.measureText(txt).width + subw > maxw && txt.length > 4) txt = txt.slice(0, -2) + '…';
+    const tw = c.measureText(txt).width + subw;
+    const x0 = right ? xl : xl - tw;
+    c.fillStyle = T.paper; c.globalAlpha = .88; c.fillRect(x0 - 3, it.ly - 6.5, tw + 6, 13); c.globalAlpha = 1;
+    // leader from the band to the label
+    c.strokeStyle = T['ink-3']; c.lineWidth = .6; c.beginPath();
+    c.moveTo(right ? xp + V.gap + 1 : xp - 1, it.y); c.lineTo(right ? x0 - 4 : x0 + tw + 4, it.ly); c.stroke();
+    c.fillStyle = it.g === V.focus || it.g === V.sel || it.head ? T.ink : T['ink-2'];
+    if (it.file && it.i === V.file) c.fillStyle = T['rec-deep'];
+    c.fillText(txt, x0, it.ly);
+    if (it.sub) { c.font = labelFont(10.5, 400); c.fillStyle = T['ink-3']; c.fillText('  ' + it.sub, x0 + tw - subw, it.ly); }
+  }
+}
+function count(g, j) { let n = 0; for (const i of groupFiles[g]) if (st(j, i) > 0) n++; return n; }
+
+// ---------------------------------------------------------------- the calendar ribbon
+function drawRibbon() {
+  const w = cRib.clientWidth, h = cRib.clientHeight;
+  cRib.width = Math.round(w * DPR); cRib.height = Math.round(h * DPR);
+  const c = cRib.getContext('2d'); c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, w, h);
+  const cl = L, cr = W - 16;
+  const xc = (t) => cl + (t - M.t0) / (M.t1 - M.t0) * (cr - cl);
+  const yTop = 4, yBot = h - 22;
+  // the view window on the calendar
+  const f0 = Math.max(0, Math.floor(V.va)), f1 = Math.min(N - 1, Math.ceil(V.vb) - 1);
+  // connectors: one per frame
+  c.lineWidth = .6;
+  for (let f = f0; f <= f1; f++) {
+    const x0 = xScreen(f + .5);
+    if (V.gap && f + .5 > V.p && f + .5 < V.p + 1) continue;
+    const x1 = xc(M.frames[f].t);
+    c.strokeStyle = M.frames[f].n ? T['ink-3'] : T.rule;
+    c.globalAlpha = M.frames[f].n ? .55 : .35;
+    c.beginPath(); c.moveTo(x0, yTop); c.bezierCurveTo(x0, (yTop + yBot) / 2, x1, (yTop + yBot) / 2, x1, yBot); c.stroke();
+  }
+  c.globalAlpha = 1;
+  // calendar axis: one tick per day, taller on Mondays, a dot where the day has a worklog
+  c.strokeStyle = T['ink-3']; c.fillStyle = T['ink-3'];
+  c.fillRect(cl, yBot, cr - cl, 1);
+  c.font = labelFont(10.5, 500); c.textBaseline = 'top';
+  let lastLab = -1e9;
+  for (let t = M.t0; t <= M.t1 + 1; t += 86400) {
+    const d = new Date(t * 1000), x = Math.round(xc(t)) + .5;
+    const mon = d.getDay() === 1;
+    c.fillRect(x - .5, yBot, 1, mon ? 6 : 3);
+    if (mon || t === M.t0) { const lab = d.getDate() + ' ' + MONTHS[d.getMonth()], tw = c.measureText(lab).width; if (x + tw < cr && x > lastLab + 6) { c.fillText(lab, x + 2, yBot + 6); lastLab = x + tw + 2; } }
+    const wl = M.worklogs[isoDay(t + 43200)];
+    if (wl) { c.beginPath(); c.arc(xc(t + 43200), yBot - 3, 1.6, 0, 7); c.fill(); }
+  }
+  // the playhead's frame
+  const f = curFrame();
+  if (V.p > 0) {
+    const x0 = xScreen(Math.min(V.p, f + .5)), x1 = xc(M.frames[f].t);
+    c.strokeStyle = T.ink; c.lineWidth = 1.6; c.globalAlpha = 1;
+    c.beginPath(); c.moveTo(x0, 0); c.bezierCurveTo(x0, (yTop + yBot) / 2, x1, (yTop + yBot) / 2, x1, yBot); c.stroke();
+    c.fillStyle = T.ink; c.beginPath(); c.arc(x1, yBot, 2.6, 0, 7); c.fill();
+  }
+  ribbonX = xc;
+}
+let ribbonX = null;
+
+// ---------------------------------------------------------------- words under the film
+function updateSub() {
+  const f = curFrame(), fr = M.frames[f];
+  const before = V.p <= 0;
+  const garden = f === N - 1;
+  const tc = $('#tc');
+  if (before) { tc.innerHTML = '<b>before the first frame</b>'; $('#line').textContent = 'Nothing yet. Drag right, or press space to play the seven weeks.'; $('#chap').innerHTML = '&nbsp;'; return; }
+  const who = fr.a ? ' · ' + esc(fr.a) : '';
+  tc.innerHTML = '<b>frame ' + (f + 1) + ' of ' + N + '</b> · ' + fmtDate(fr.t) + ' ' + new Date(fr.t * 1000).getFullYear() + ', ' + fmtTime(fr.t) + who +
+    (garden ? '' : ' · ' + (fr.n ? '<span class="rec">' + fr.n + (fr.n === 1 ? ' file' : ' files') + ' written</span>' : 'nothing new written') + (fr.m ? ' · two lines of work joined (a merge)' : '') + ' · ' + fr.h);
+  $('#line').textContent = fr.s;
+  const wl = M.worklogs[isoDay(fr.t)];
+  $('#chap').textContent = wl ? 'That day’s worklog begins: “' + wl[0] + '”' : (garden ? '' : 'No worklog for that day.');
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+function updateWhere() {
+  const nav = $('#where'); nav.innerHTML = '';
+  const add = (txt, fn, cur) => {
+    if (nav.childNodes.length) { const s = document.createElement('span'); s.className = 'sep'; s.textContent = '›'; nav.appendChild(s); }
+    const b = document.createElement('button'); b.textContent = txt; if (cur) b.setAttribute('aria-current', 'true'); else b.onclick = fn; nav.appendChild(b);
+  };
+  const whole = V.focus < 0 && V.va <= 0 && V.vb >= N;
+  add('the whole film', () => goWhole(), whole && V.file < 0);
+  if (!whole && V.focus < 0) add(spanWords(), null, V.file < 0);
+  if (V.focus >= 0) add(M.groups[V.focus].n, () => closePage(), V.file < 0);
+  if (V.file >= 0) add(M.files[V.file].p.split('/').slice(-1)[0], null, true);
+}
+function spanWords() {
+  const a = M.frames[Math.max(0, Math.floor(V.va))].t, b = M.frames[Math.min(N - 1, Math.ceil(V.vb) - 1)].t;
+  return isoDay(a) === isoDay(b) ? fmtDate(a) : fmtDate(a) + ' to ' + fmtDate(b);
+}
+
+// ---------------------------------------------------------------- frame loop
+let need = { ink: true, film: true, over: true, rib: true, sub: true };
+let raf = 0;
+function invalidate(what) { for (const k of what.split(' ')) need[k] = true; if (!raf) raf = requestAnimationFrame(frame); }
+function frame() {
+  raf = 0;
+  if (!M || !W) return;
+  if (need.ink) { renderInk(); need.film = need.over = need.rib = true; }
+  if (need.film) drawFilm();
+  if (need.over) drawOver();
+  if (need.rib) drawRibbon();
+  if (need.sub) { updateSub(); updateWhere(); }
+  if (V.focus >= 0 || V.file >= 0 || V.va > 0 || V.vb < N) keyAuto(false);
+  need = {};
+  if (V.file >= 0) placePage();
+}
+
+// ---------------------------------------------------------------- camera moves
+let anim = null;
+function animateTo(target, ms, done) {
+  const from = { va: V.va, vb: V.vb, fmix: V.fmix, gap: V.gap };
+  if (reduced.matches || !ms) { Object.assign(V, target); invalidate('ink film over rib sub'); done && done(); return; }
+  const t0 = performance.now();
+  if (anim) cancelAnimationFrame(anim);
+  const ease = (t) => 1 - Math.pow(1 - t, 3);
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / ms), e = ease(t);
+    for (const k in target) if (typeof target[k] === 'number' && k in from) V[k] = from[k] + (target[k] - from[k]) * e;
+    const camera = 'va' in target || 'fmix' in target;
+    invalidate(camera ? 'ink film over rib sub' : 'film over rib sub');
+    if (t < 1) anim = requestAnimationFrame(step); else { anim = null; Object.assign(V, target); invalidate('ink film over rib sub'); done && done(); }
+  };
+  anim = requestAnimationFrame(step);
+}
+function clampView(a, b) {
+  let span = Math.max(4, Math.min(N, b - a));
+  a = Math.max(0, Math.min(N - span, a)); return [a, a + span];
+}
+function goWhole() {
+  closePage(true); tipEl.hidden = true;
+  const g = V.focus;
+  animateTo({ va: 0, vb: N, fmix: 0 }, 520, () => { V.focus = -1; V.fmix = 0; invalidate('ink film over rib sub'); });
+  if (keyUser !== false && store('le-key') !== '0') keyAuto(true);
+  if (g < 0) V.focus = -1;
+}
+function focusGroup(g) {
+  if (g < 0) return;
+  tipEl.hidden = true; V.hover = -1;
+  const grp = M.groups[g];
+  if (V.focus !== g) { V.focus = g; V.fmix = 0; }
+  const a = Math.max(0, grp.first - 2), b = Math.min(N, grp.last + 4);
+  const [va, vb] = clampView(a - Math.max(0, 14 - (b - a)) / 2, b + Math.max(0, 14 - (b - a)) / 2);
+  // stand the playhead where the line of work is fully assembled, unless it is already inside it
+  if (V.p < grp.first + 1 || V.p > grp.last + 1) V.p = Math.min(vb, grp.last + 1);
+  keyAuto(false);
+  animateTo({ va, vb, fmix: 1 }, 650);
+}
+function ensureVisible() {
+  if (V.p >= V.va && V.p <= V.vb) return;
+  const span = V.vb - V.va;
+  const [a, b] = clampView(V.p - span * .5, V.p + span * .5);
+  V.va = a; V.vb = b; invalidate('ink');
+}
+function setP(p, snap) {
+  p = Math.max(0, Math.min(N, p));
+  if (snap || V.file >= 0) p = Math.round(p);
+  if (p === V.p) return;
+  V.p = p;
+  ensureVisible();
+  invalidate('film over rib sub');
+  if (V.file >= 0) renderPage();
+}
+
+// ---------------------------------------------------------------- hit testing
+function hit(x, y) {
+  const p = pFromScreen(x);
+  const j = Math.max(1, Math.min(N, Math.ceil(p)));
+  if (y < TOP - 2 || y > BOT + 2) return -1;
+  // binary search the stack at boundary j
+  let lo = 0, hi = F - 1, best = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (YT[j * F + m] <= y) { best = m; lo = m + 1; } else hi = m - 1; }
+  // walk back over files with no thickness here
+  for (let q = best; q >= 0; q--) { const t = YT[j * F + q], h = hOf(j, q); if (h > 0) { return y <= t + Math.max(h, 1.2) + 0.6 ? q : -1; } }
+  return -1;
+}
+
+// ---------------------------------------------------------------- pointer: the whole film is the scrub bar
+let dragging = false, downX = 0, downY = 0, moved = false, pointers = new Map(), pinch = null;
+stage.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('#page, #key')) return;
+  stage.setPointerCapture(e.pointerId); stage.focus({ preventScroll: true, focusVisible: false });
+  pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { d: Math.abs(a.x - b.x) + 1, va: V.va, vb: V.vb, mid: (a.x + b.x) / 2 }; dragging = false; return; }
+  dragging = true; moved = false; downX = e.offsetX; downY = e.offsetY;
+  stopPlay();
+  setP(pFromScreen(e.offsetX));
+});
+stage.addEventListener('pointermove', (e) => {
+  if (e.target.closest('#page, #key') && !dragging) { tipEl.hidden = true; return; }
+  if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+  if (pinch && pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.abs(a.x - b.x) + 1, mid = (a.x + b.x) / 2;
+    const span = (pinch.vb - pinch.va) * pinch.d / d;
+    const pm = pinch.va + (pinch.mid - L) / (R - L) * (pinch.vb - pinch.va);
+    const va = pm - (mid - L) / (R - L) * span;
+    [V.va, V.vb] = clampView(va, va + span); invalidate('ink'); return;
+  }
+  if (dragging) {
+    if (Math.abs(e.offsetX - downX) + Math.abs(e.offsetY - downY) > 4) moved = true;
+    setP(pFromScreen(e.offsetX));
+    // edge scrolling while zoomed in
+    if (e.offsetX > R - 6 && V.vb < N) { const s = (V.vb - V.va) * .02; [V.va, V.vb] = clampView(V.va + s, V.vb + s); invalidate('ink'); }
+    if (e.offsetX < L + 6 && V.va > 0) { const s = (V.vb - V.va) * .02; [V.va, V.vb] = clampView(V.va - s, V.vb - s); invalidate('ink'); }
+    tipEl.hidden = true;
+    return;
+  }
+  hoverAt(e.offsetX, e.offsetY);
+});
+function endPointer(e) {
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinch = null;
+  if (!dragging) return;
+  dragging = false;
+  if (!moved) clickAt(e.offsetX, e.offsetY);
+  invalidate('over');
+}
+stage.addEventListener('pointerup', endPointer);
+stage.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); pinch = null; dragging = false; });
+stage.addEventListener('pointerleave', () => { if (!dragging) { V.hover = -1; tipEl.hidden = true; invalidate('over'); } });
+
+function hoverAt(x, y) {
+  const i = hit(x, y);
+  if (i !== V.hover) { V.hover = i; invalidate('over'); }
+  if (i < 0) { tipEl.hidden = true; return; }
+  const file = M.files[i], p = pFromScreen(x);
+  const j = Math.max(1, Math.min(N, Math.ceil(p)));
+  const b = S[(j - 1) * F + i] ** 2;
+  const nv = file.v.length;
+  tipEl.innerHTML = '<b>' + esc(file.p) + '</b><br>' + KINDS[file.k] + ' · ' + (b ? fmtBytes(Math.round(b)) + ' at ' + fmtDate(M.frames[j - 1].t) : 'not there at that moment') +
+    '<br>first written ' + fmtDate(M.frames[file.birth].t) + (nv > 1 ? ', written ' + nv + ' times, last ' + fmtDate(M.frames[file.last].t) : ', never changed after') +
+    '<br><span style="color:var(--ink-3)">' + (V.focus === file.g && V.fmix > .5 ? 'click to read it as it stood' : 'click to open ' + esc(M.groups[file.g].n)) + '</span>';
+  tipEl.hidden = false;
+  const tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+  let tx = x + 14, ty = y + 14;
+  if (tx + tw > W - 8) tx = x - tw - 14;
+  if (ty + th > H - 8) ty = y - th - 10;
+  tipEl.style.left = Math.max(4, tx) + 'px'; tipEl.style.top = Math.max(4, ty) + 'px';
+}
+function clickAt(x, y) {
+  const i = hit(x, y);
+  if (i < 0) return;
+  const g = FG[i];
+  if (V.focus === g && V.fmix > .5) openFile(i);
+  else { closePage(true); focusGroup(g); }
+}
+
+stage.addEventListener('wheel', (e) => {
+  if (e.target.closest('#page, #key')) return;
+  e.preventDefault();
+  const span = V.vb - V.va;
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+    const d = (e.shiftKey ? e.deltaY : e.deltaX) / (R - L) * span;
+    [V.va, V.vb] = clampView(V.va + d, V.vb + d);
+  } else {
+    const k = Math.exp(e.deltaY * (e.deltaMode ? 0.05 : 0.0018));
+    const pm = pFromScreen(e.offsetX), ns = Math.max(4, Math.min(N, span * k));
+    const a = pm - (pm - V.va) * ns / span;
+    [V.va, V.vb] = clampView(a, a + ns);
+  }
+  keyAuto(false); tipEl.hidden = true;
+  invalidate('ink sub');
+}, { passive: false });
+
+// the ribbon: point at a day to go there
+let ribDrag = false;
+function ribAt(e) {
+  if (!ribbonX) return;
+  const x = e.offsetX;
+  const t = M.t0 + (x - L) / ((W - 16) - L) * (M.t1 - M.t0);
+  let best = 0, bd = Infinity;
+  for (let f = 0; f < N; f++) { const d = Math.abs(M.frames[f].t - t); if (d < bd) { bd = d; best = f; } }
+  stopPlay();
+  V.p = best + 1; ensureVisible(); invalidate('film over rib sub'); if (V.file >= 0) renderPage();
+}
+cRib.addEventListener('pointerdown', (e) => { ribDrag = true; cRib.setPointerCapture(e.pointerId); ribAt(e); });
+cRib.addEventListener('pointermove', (e) => { if (ribDrag) ribAt(e); });
+cRib.addEventListener('pointerup', () => { ribDrag = false; });
+
+// ---------------------------------------------------------------- keyboard
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest && e.target.closest('input, textarea')) return;
+  const k = e.key;
+  if (k === 'ArrowRight' || k === 'ArrowLeft') {
+    e.preventDefault(); stopPlay();
+    const d = k === 'ArrowRight' ? 1 : -1;
+    if (V.file >= 0 && !e.shiftKey) stepVersion(d);
+    else setP(Math.round(V.p) + d * (e.shiftKey && V.file < 0 ? 10 : 1), true);
+  } else if (k === 'Home') { e.preventDefault(); setP(1, true); }
+  else if (k === 'End') { e.preventDefault(); setP(N, true); }
+  else if (k === ' ') { e.preventDefault(); V.playing ? stopPlay() : play(); }
+  else if (k === 'Escape' || k === 'Backspace') { e.preventDefault(); back(); }
+  else if (k === '+' || k === '=') { zoomBy(1 / 1.6); }
+  else if (k === '-' || k === '_') { zoomBy(1.6); }
+  else if (k === 'ArrowDown' || k === 'ArrowUp') { if (V.file >= 0) return; e.preventDefault(); chooseGroup(k === 'ArrowDown' ? 1 : -1); }
+  else if (k === 'Enter') {
+    if (V.file >= 0) return;
+    if (V.sel >= 0 && V.focus !== V.sel) { focusGroup(V.sel); }
+    else if (V.focus >= 0) { const j = Math.max(1, Math.round(V.p)); const fs = groupFiles[V.focus].filter((i) => st(j, i) > 0); if (fs.length) openFile(fs.reduce((a, b) => (S[(j - 1) * F + b] > S[(j - 1) * F + a] ? b : a))); }
+  } else if (k === 'k' || k === '?') toggleKey();
+});
+function zoomBy(z) { const span = V.vb - V.va, ns = Math.max(4, Math.min(N, span * z)); const [a, b] = clampView(V.p - (V.p - V.va) * ns / span, 0); [V.va, V.vb] = clampView(a, a + ns); invalidate('ink sub'); }
+function chooseGroup(d) {
+  const j = Math.max(1, Math.round(V.p));
+  const present = []; for (let g = 0; g < G; g++) if (!isNaN(GT[j * G + g])) present.push(g);
+  if (!present.length) return;
+  let k = present.indexOf(V.sel); k = k < 0 ? (d > 0 ? 0 : present.length - 1) : Math.max(0, Math.min(present.length - 1, k + d));
+  V.sel = present[k]; invalidate('over');
+}
+function back() {
+  if (V.file >= 0) { closePage(); return; }
+  if (V.focus >= 0 || V.va > 0 || V.vb < N) { goWhole(); return; }
+}
+
+// ---------------------------------------------------------------- play
+let playT = 0;
+function play() {
+  if (V.p >= N) V.p = 0;
+  V.playing = true; playT = performance.now();
+  const rate = 7; // frames per second
+  const tick = (now) => {
+    if (!V.playing) return;
+    const dt = (now - playT) / 1000; playT = now;
+    let p = V.p + (reduced.matches ? 0 : dt * rate);
+    if (reduced.matches) { if (!tick.acc) tick.acc = 0; tick.acc += dt; if (tick.acc > .45) { p = Math.floor(V.p) + 1; tick.acc = 0; } }
+    if (V.file >= 0) { if (Math.floor(p) !== Math.floor(V.p)) setP(Math.floor(p), true); else V.p = V.p; }
+    else { V.p = Math.min(N, p); if (V.p > V.vb) { const s = V.vb - V.va; [V.va, V.vb] = clampView(V.p - s * .1, V.p + s * .9); invalidate('ink'); } invalidate('film over rib sub'); }
+    if (V.p >= N) { stopPlay(); return; }
+    requestAnimationFrame(tick);
+  };
+  if (V.file >= 0) { V.p = Math.round(V.p); }
+  requestAnimationFrame(tick);
+}
+function stopPlay() { V.playing = false; }
+
+// ---------------------------------------------------------------- the page: a file as it stood
+const cache = new Map();
+function versionsOf(i) {
+  if (cache.has(i)) return cache.get(i);
+  const hist = TEXT && TEXT.t[i];
+  if (!hist) return null;
+  const out = [];
+  let lines = []; // {s, b}
+  for (const [f, total, ops] of hist) {
+    const hunks = []; let q = 0;
+    while (q < ops.length) { const s = ops[q], d = ops[q + 1], n = ops[q + 2]; hunks.push([s, d, ops.slice(q + 3, q + 3 + n)]); q += 3 + n; }
+    const prev = lines; const next = prev.slice(); const gone = [];
+    for (let h = hunks.length - 1; h >= 0; h--) {
+      const [s, d, ins] = hunks[h];
+      gone.push([s, prev.slice(s, s + d)]);
+      next.splice(s, d, ...ins.map((t) => ({ s: t, b: f })));
+    }
+    out.push({ f, total, lines: next, hunks, prev, first: out.length === 0 });
+    lines = next;
+  }
+  cache.set(i, out);
+  return out;
+}
+function versionIndexAt(i, j) {
+  const v = M.files[i].v; let k = -1;
+  for (let q = 0; q < v.length; q++) if (v[q][0] <= j - 1) k = q;
+  return k;
+}
+function openFile(i) {
+  const file = M.files[i];
+  stopPlay();
+  V.file = i;
+  let j = Math.max(1, Math.round(V.p));
+  if (versionIndexAt(i, j) < 0) j = file.birth + 1;
+  V.p = j; ensureVisible();
+  pageEl.hidden = false; tipEl.hidden = true; keyAuto(false);
+  if (W < 640) { geom(); invalidate('ink'); }
+  const gw = pageWidth();
+  renderPage(true);
+  animateTo({ gap: gw }, 420);
+  invalidate('film over rib sub');
+}
+function pageWidth() { return W < 640 ? Math.max(200, R - L - 28) : Math.min(720, Math.max(420, W * .5), R - L - 110); }
+function closePage(instant) {
+  if (V.file < 0) return;
+  V.file = -1; pageEl.hidden = true;
+  if (W < 640) { geom(); invalidate('ink'); }
+  if (instant) { V.gap = 0; invalidate('film over rib sub'); }
+  else animateTo({ gap: 0 }, 320);
+}
+function placePage() {
+  const x = xScreen(V.p);
+  pageEl.style.left = x + 'px'; pageEl.style.width = Math.max(0, V.gap) + 'px';
+}
+function stepVersion(d) {
+  const i = V.file, v = M.files[i].v;
+  let k = versionIndexAt(i, Math.round(V.p)) + d;
+  // no further version that way: step one frame instead, so the arrows never do nothing
+  if (k < 0 || k >= v.length) { setP(Math.round(V.p) + d, true); return; }
+  setP(v[k][0] + 1, true);
+}
+
+let lastRendered = '';
+function renderPage(force) {
+  const i = V.file; if (i < 0) return;
+  const file = M.files[i], j = Math.round(V.p);
+  const vk = versionIndexAt(i, j);
+  const key = i + ':' + vk;
+  if (!force && key === lastRendered) return;
+  lastRendered = key;
+  pageEl.className = ['words', 'code', 'out'][file.k];
+  const fr = vk >= 0 ? M.frames[file.v[vk][0]] : null;
+  const bytes = vk >= 0 ? file.v[vk][1] : 0;
+  const now = M.frames[j - 1];
+  let html = '<div class="ph"><div class="lab"><span>As it stood in frame ' + j + ' · ' + fmtDate(now.t) + '</span><button class="linkbtn" id="pclose">close · Esc</button></div>';
+  html += '<div class="path">' + esc(file.p) + '</div>';
+  html += versionStrip(i, vk);
+  if (fr) html += '<div class="said">“' + esc(fr.s) + '”</div>';
+  const vs = versionsOf(i);
+  let body = '';
+  let facts = KINDS[file.k] + ' · ' + (vk < 0 ? 'not yet written' : bytes < 0 ? 'deleted in this version' : fmtBytes(bytes)) + ' · version ' + (vk + 1) + ' of ' + file.v.length + ', written ' + (fr ? fmtDate(fr.t) + ', ' + fmtTime(fr.t) : '') + (vk >= 0 && file.v[vk][0] < j - 1 ? ' (unchanged since)' : '');
+  if (vk < 0) {
+    body = '<div class="note">Not written yet at this frame. It is first written in frame ' + (file.birth + 1) + ', ' + fmtDate(M.frames[file.birth].t) + '; press → to go there.</div>';
+  } else if (file.k === 0 && vs) {
+    const ver = vs[vk];
+    const born = ver.lines.filter((l) => l.b === ver.f).length;
+    let removed = 0; for (const h of ver.hunks) removed += h[1];
+    facts += ver.first ? ' · <span class="r">its first version</span>' : ' · <span class="r">' + born + (born === 1 ? ' line' : ' lines') + ' written here</span>' + (removed ? ', ' + removed + ' removed' : '');
+    body = linesHtml(ver, file);
+    if (ver.total > ver.lines.length) body += '<div class="note">The file goes on for ' + (ver.total - ver.lines.length) + ' more lines; this page carries only the first ' + ver.lines.length + ' lines of each version.</div>';
+    if (!ver.lines.length && bytes < 0) body = '<div class="note">This version removed the file.</div>';
+  } else if (file.k === 1 && vs) {
+    const ver = vs[vs.length - 1];
+    const lastv = file.v.length - 1;
+    body = '<div class="note top">' + (vk === lastv ? '' : 'For code, only the latest version is carried (from ' + fmtDate(M.frames[ver.f].t) + '). ') + 'Its first ' + ver.lines.length + ' of ' + ver.total + ' lines:</div>';
+    body += linesHtml({ lines: ver.lines.map((l) => ({ s: l.s, b: -1 })), hunks: [], prev: [], f: -2 }, file);
+  } else if (file.k === 2 && TEXT && TEXT.h[i]) {
+    const [tot, head] = TEXT.h[i];
+    body = '<div class="note top">Machine output: the opening ' + head.length + ' of its ' + tot + ' lines, from its latest version, are carried here.</div>';
+    body += linesHtml({ lines: head.map((s) => ({ s, b: -1 })), hunks: [], prev: [], f: -2 }, file);
+  } else if (!TEXT) {
+    body = '<div class="note">The text is still being unpacked…</div>';
+  } else {
+    body = '<div class="note">A picture or other binary file' + (bytes > 0 ? ' of ' + fmtBytes(bytes) : '') + '. Its contents are not carried in this page.</div>';
+  }
+  html += '<div class="facts">' + facts + '</div></div><div class="body">' + body + '</div>';
+  pageEl.innerHTML = html;
+  $('#pclose').onclick = () => closePage();
+  const svg = pageEl.querySelector('svg.vers');
+  if (svg) svg.addEventListener('click', (e) => {
+    const r = svg.getBoundingClientRect(), x = e.clientX - r.left;
+    const v = M.files[i].v; let best = 0, bd = 1e9;
+    v.forEach((vv, q) => { const d = Math.abs(vsx(vv[0], r.width) - x); if (d < bd) { bd = d; best = q; } });
+    setP(v[best][0] + 1, true);
+  });
+  // bring the first new line into view
+  const first = pageEl.querySelector('.ln.new, .ln.gone');
+  const bodyEl = pageEl.querySelector('.body');
+  if (first && bodyEl) bodyEl.scrollTop = Math.max(0, first.offsetTop - bodyEl.offsetTop - 60);
+  updateWhere();
+}
+function vsx(f, w) { return 6 + (f + .5) / N * (w - 12); }
+function versionStrip(i, vk) {
+  const w = Math.max(200, (V.gap || pageWidth()) - 36), v = M.files[i].v;
+  let s = '<svg class="vers" width="' + w + '" height="26" aria-label="This file’s versions along the whole film">';
+  s += '<line x1="6" x2="' + (w - 6) + '" y1="13" y2="13" stroke="var(--rule)" stroke-width="1"/>';
+  s += '<line x1="' + vsx(v[0][0], w) + '" x2="' + vsx(v[v.length - 1][0], w) + '" y1="13" y2="13" stroke="var(--ink-3)" stroke-width="1"/>';
+  v.forEach((vv, q) => { const x = vsx(vv[0], w); s += q === vk ? '<circle cx="' + x + '" cy="13" r="4.2" fill="var(--rec)"/>' : '<circle cx="' + x + '" cy="13" r="2.4" fill="' + (vv[1] < 0 ? 'none' : 'var(--ink-2)') + '" stroke="var(--ink-2)" stroke-width="1"/>'; });
+  s += '<text x="6" y="25.5" font-size="9.5" fill="var(--ink-3)" font-family="IBM Plex Sans Condensed">11 Sep</text><text x="' + (w - 6) + '" y="25.5" font-size="9.5" fill="var(--ink-3)" text-anchor="end" font-family="IBM Plex Sans Condensed">12 Nov</text>';
+  return s + '</svg>';
+}
+function linesHtml(ver, file) {
+  const out = [];
+  // removed lines are shown where they stood, struck through
+  const goneAt = new Map();
+  if (ver.hunks) { let shift = 0; for (const [s, d, ins] of ver.hunks) { if (d) goneAt.set(s + shift, ver.prev.slice(s, s + d)); shift += ins.length - d; } }
+  const ageW = 40;
+  const age = (b) => b < 0 ? '' : '<i style="left:2px;width:' + Math.max(1, (b + .5) / N * ageW).toFixed(1) + 'px"></i>';
+  for (let n = 0; n <= ver.lines.length; n++) {
+    if (goneAt.has(n)) {
+      const g = goneAt.get(n);
+      g.slice(0, 6).forEach((l) => out.push('<div class="ln gone"><span class="age"></span><span class="no"></span><span class="tx">' + esc(l.s) + '</span></div>'));
+      if (g.length > 6) out.push('<div class="ln gone"><span class="age"></span><span class="no"></span><span class="tx" style="text-decoration:none;font-style:italic">… and ' + (g.length - 6) + ' more lines removed here</span></div>');
+    }
+    if (n === ver.lines.length) break;
+    const l = ver.lines[n];
+    out.push('<div class="ln' + (l.b === ver.f ? (ver.first ? ' born' : ' new') : '') + '"><span class="age" title="' + (l.b >= 0 ? 'written in frame ' + (l.b + 1) + ', ' + fmtDate(M.frames[l.b].t) : '') + '">' + age(l.b) + '</span><span class="no">' + (n + 1) + '</span><span class="tx">' + esc(l.s) + '</span></div>');
+  }
+  return out.join('');
+}
+
+// ---------------------------------------------------------------- how to read: drawn from the film's own data
+function drawKey() {
+  // three real files, one of each kind, each drawn over twelve real frames from its birth, at a larger
+  // scale than the film: thickness from its real size, red strips from what each frame really wrote
+  const svg = $('#keysvg');
+  $('#k-n').textContent = N + ' (the last is the folder as it stands today, not a commit)';
+  // of comparable size (6 to 60 KB), the one written most often in its first twelve frames, preferring
+  // one with an edit that wrote less than half of it
+  const pick = (k) => {
+    let best = -1, bv = -1;
+    M.files.forEach((f, i) => {
+      if (f.k !== k || f.v.some((x) => x[1] < 0)) return;
+      const win = f.v.filter((x) => x[0] < f.birth + 12);
+      if (win.some((x) => x[1] < 6000 || x[1] > 60000)) return;
+      const n = win.length + (win.some((x) => x[2] < .5) ? 100 : 0);
+      if (n > bv) { bv = n; best = i; }
+    });
+    return best;
+  };
+  const ids = [pick(0), pick(1), pick(2)];
+  const cols = 12, cw = 10, x0 = 2;
+  let smax = 0; ids.forEach((i) => { if (i < 0) return; for (let f = M.files[i].birth; f < M.files[i].birth + cols && f < N; f++) smax = Math.max(smax, S[f * F + i]); });
+  const k = 18 / smax;
+  let s = '';
+  ids.forEach((i, r) => {
+    if (i < 0) return;
+    const file = M.files[i], cy = 12 + r * 27, f0 = file.birth - 1;
+    let top = '', bot = '', red = '';
+    for (let c = 0; c <= cols; c++) {
+      const j = f0 + c + 1, h = j > 0 && j <= N ? S[(j - 1) * F + i] * k : 0, x = x0 + c * cw;
+      top += (c ? 'L' : 'M') + x + ' ' + (cy - h / 2).toFixed(2);
+      bot = 'L' + x + ' ' + (cy + h / 2).toFixed(2) + bot;
+    }
+    for (let c = 0; c < cols; c++) {
+      const f = f0 + c + 1; if (f < 0 || f >= N || !WR[f * F + i]) continue;
+      const ha = f > 0 ? S[(f - 1) * F + i] * k : 0, hb = S[f * F + i] * k, sh = WF[f * F + i];
+      const ta = Math.max(.9, ha * sh) / 2, tb = Math.max(.9, hb * sh) / 2, x = x0 + c * cw;
+      red += '<path d="M' + x + ' ' + (cy - (ha ? ta : 0)) + 'L' + (x + cw) + ' ' + (cy - tb) + 'L' + (x + cw) + ' ' + (cy + tb) + 'L' + x + ' ' + (cy + (ha ? ta : 0)) + 'Z" fill="var(--rec)"/>';
+    }
+    s += '<path d="' + top + bot.replace(/^L/, 'L') + 'Z" fill="var(--tone-' + ['words', 'code', 'out'][r] + ')"/>' + red;
+    const lx = x0 + cols * cw + 6;
+    s += '<line x1="' + lx + '" x2="' + (lx + 10) + '" y1="' + cy + '" y2="' + cy + '" stroke="var(--ink-3)" stroke-width=".6"/>';
+    s += '<text x="' + (lx + 14) + '" y="' + (cy + 4) + '" font-size="11.5" fill="var(--ink-2)" font-family="IBM Plex Sans Condensed">' + ['words: ', 'code: ', 'output: '][r] + esc(file.name.length > 26 ? file.name.slice(0, 25) + '…' : file.name) + '</text>';
+  });
+  s += '<text x="' + x0 + '" y="' + (12 + 3 * 27 - 2) + '" font-size="10.5" fill="var(--rec-deep)" font-family="IBM Plex Sans Condensed"><tspan x="' + x0 + '" fill="var(--ink-3)">Three real files over their first twelve frames, enlarged.</tspan><tspan x="' + x0 + '" dy="13">Red: what each frame wrote. A new file is red right through;</tspan><tspan x="' + x0 + '" dy="12.5">an edit is a strip as thick as its share of the file.</tspan></text>';
+  svg.innerHTML = s;
+}
+let keyUser = null;
+function keyAuto(show) { if (show && keyUser === false) return; if (!show && keyEl.hidden) return; keyEl.hidden = !show; }
+function toggleKey(force) {
+  const show = force !== undefined ? force : keyEl.hidden;
+  keyEl.hidden = !show; keyUser = show; store('le-key', show ? '1' : '0');
+}
+$('#keybtn').onclick = () => toggleKey();
+$('#keyclose').onclick = () => toggleKey(false);
+
+// ---------------------------------------------------------------- size and theme
+// on a narrow screen an open page takes the label column too
+function geom() { RP = W < 640 ? (V.file >= 0 ? 8 : 96) : Math.max(150, Math.min(240, W * .16)); R = W - RP; }
+function resize() {
+  if (!M) return;
+  const r = stage.getBoundingClientRect();
+  W = r.width; H = r.height; DPR = Math.min(2, window.devicePixelRatio || 1);
+  for (const c of [cFilm, cOver]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+  L = Math.max(16, parseFloat(getComputedStyle($('header')).paddingLeft) || 16);
+  geom(); TOP = 30; BOT = H - 10;
+  GAP = W < 640 ? 1 : 1.5;
+  if (V.file >= 0) V.gap = pageWidth();
+  invalidate('ink film over rib sub');
+}
+new ResizeObserver(resize).observe(stage);
+const retheme = () => { readTokens(); invalidate('ink film over rib'); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+
+// ---------------------------------------------------------------- start
+(async function start() {
+  readTokens();
+  M = await gunzip('d-meta');
+  prepare();
+  V.va = 0; V.vb = N; V.p = N;
+  $('#loading').remove();
+  const k = store('le-key');
+  toggleKey(k === null ? window.innerWidth >= 900 : k === '1');
+  drawKey();
+  resize();
+  if (document.fonts) document.fonts.ready.then(() => invalidate('over rib'));
+  const q = new URLSearchParams(location.search);
+  TEXT = await gunzip('d-text');
+  if (V.file >= 0) renderPage(true);
+  // test hooks for screenshots: ?p=frame&focus=group-name&open=path
+  window.__LE = { V, M, rms: () => renderInk.ms, invalidate, focusGroup, openFile, setP, goWhole, find: (p) => M.files.findIndex((f) => f.p === p), group: (n) => M.groups.findIndex((g) => g.n === n) };
+  document.documentElement.dataset.ready = '1';
+})();
+})();
+</script>

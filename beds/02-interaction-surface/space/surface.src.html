@@ -1,0 +1,1242 @@
+<title>The Repository, Built</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+:root{
+  --paper:#f5f3ee; --sheet:#fcfbf8; --ink:#1c1e23; --ink-2:#4d5058; --ink-3:#83858b;
+  --rule:#cbc8c0; --rule-2:#e3e0d8; --ground:#ecE9e2;
+  --words:#2b6d73; --words-deep:#1d5359; --code:#b7812b; --code-deep:#86590f;
+  --data:#8e8c86; --pict:#c9c5bc; --mark:#c2412d;
+  --serif:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --label:"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#15171b; --sheet:#1c1f24; --ink:#e7e4de; --ink-2:#b4b1aa; --ink-3:#7f7d78;
+  --rule:#3d4046; --rule-2:#272a30; --ground:#1b1e22;
+  --words:#6fb2b5; --words-deep:#93cdd0; --code:#d9a24a; --code-deep:#efc27a;
+  --data:#6f6e6a; --pict:#44464b; --mark:#ef7a5f;
+  color-scheme: dark } }
+:root[data-theme="dark"]{
+  --paper:#15171b; --sheet:#1c1f24; --ink:#e7e4de; --ink-2:#b4b1aa; --ink-3:#7f7d78;
+  --rule:#3d4046; --rule-2:#272a30; --ground:#1b1e22;
+  --words:#6fb2b5; --words-deep:#93cdd0; --code:#d9a24a; --code-deep:#efc27a;
+  --data:#6f6e6a; --pict:#44464b; --mark:#ef7a5f;
+  color-scheme: dark }
+
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);overflow:hidden;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#app{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab}
+#gl.drag{cursor:grabbing} #gl.point{cursor:pointer}
+#layer{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#leaderpath{fill:none;stroke:var(--ink-3);stroke-width:.7}
+#leaderdots circle{fill:var(--ink)}
+.gutter{padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+
+/* ---------- where you are */
+#where{position:absolute;left:0;top:0;padding-top:14px;padding-bottom:4px;pointer-events:none;background:var(--paper);max-width:calc(100% - 340px);
+  font-family:var(--label);font-size:13px;line-height:1.35;color:var(--ink-2)}
+#where .title{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--ink);letter-spacing:.005em;
+  font-variation-settings:"opsz" 40;margin:0 0 2px}
+#crumbs{pointer-events:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;max-width:min(760px,100%)}
+#crumbs button{all:unset;cursor:pointer;color:var(--ink-2);padding:1px 0;border-bottom:1px solid transparent}
+#crumbs button:hover,#crumbs button:focus-visible{color:var(--ink);border-bottom-color:var(--ink-3)}
+#crumbs button.here{color:var(--ink);font-weight:600;cursor:default}
+#crumbs .sep{color:var(--ink-3);padding:0 5px}
+#gloss{margin-top:2px;color:var(--ink-3);font-size:12.5px;max-width:560px}
+
+/* ---------- how to read */
+#key{position:absolute;right:0;top:0;padding-top:12px;padding-bottom:8px;width:268px;pointer-events:auto;font-family:var(--label);background:var(--paper);
+  font-size:12px;line-height:1.38;color:var(--ink-2)}
+#key h2{all:unset;display:block;font-family:var(--serif);font-variant:all-small-caps;letter-spacing:.09em;
+  font-size:15px;color:var(--ink);margin-bottom:6px}
+#key .row{display:grid;grid-template-columns:52px 1fr;gap:9px;align-items:start;margin:0 0 8px}
+#key svg{display:block;overflow:visible}
+#key b{font-weight:600;color:var(--ink)}
+#key .moves{border-top:1px solid var(--rule);padding-top:6px;margin-top:4px;color:var(--ink-3)}
+#key .moves kbd{font-family:var(--label);font-size:11px;color:var(--ink-2);border:1px solid var(--rule);padding:0 3px}
+#keytoggle{all:unset;display:none;cursor:pointer;font-family:var(--serif);font-variant:all-small-caps;
+  letter-spacing:.09em;font-size:15px;color:var(--ink)}
+.views{display:flex;gap:10px;margin-top:6px}
+.views button{all:unset;cursor:pointer;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.views button:hover,.views button:focus-visible{color:var(--ink);border-bottom-color:var(--ink-2)}
+
+/* ---------- the little plan in the corner */
+#inset{position:absolute;right:0;bottom:0;padding-bottom:14px;padding-top:6px;background:var(--paper);pointer-events:auto;display:flex;gap:8px;align-items:flex-end}
+#inset canvas{display:block;cursor:pointer;touch-action:none}
+#clock{cursor:ns-resize!important;margin-left:auto}
+.clockcol{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-family:var(--label)}
+.cutlbl{font-size:11.5px;color:var(--ink);text-align:right;width:190px;line-height:1.3}
+.cutlbl span{color:var(--ink-3)}
+.grow{all:unset;cursor:pointer;font-size:11.5px;color:var(--ink-2);border-bottom:1px solid var(--rule)}
+.grow:hover,.grow:focus-visible{color:var(--ink);border-bottom-color:var(--ink-2)}
+#inset .cap{font-family:var(--label);font-size:11px;color:var(--ink-3);margin-top:3px;text-align:right}
+
+/* ---------- labels set in screen space (text is never slanted) */
+.lbl{position:absolute;left:0;top:0;white-space:nowrap;font-family:var(--label);font-size:12px;color:var(--ink-2);
+  transform-origin:0 0;line-height:1.2;text-shadow:0 0 2px var(--paper),0 0 2px var(--paper),0 0 3px var(--paper),0 0 5px var(--paper)}
+.lbl.dist{font-family:var(--serif);font-size:16px;color:var(--ink);font-variation-settings:"opsz" 24}
+.lbl.dist small{display:block;font-family:var(--label);font-size:11px;color:var(--ink-3)}
+.lbl.dist.big{font-size:21px}
+.lbl.pole{font-size:11px;color:var(--ink-3)}
+.lbl.pole.week{color:var(--ink-2)}
+.lbl.floor{font-size:11.5px;color:var(--ink-2)}
+.lbl.floor b{font-weight:600;color:var(--ink)}
+.lbl.tag{font-size:11.5px;color:var(--ink)}
+.lbl.tag i{font-style:normal;color:var(--ink-3)}
+.lbl.pillar{font-size:11.5px;color:var(--ink)}
+.lbl.pillar i{font-style:normal;color:var(--ink-3)}
+.lbl.hover{font-size:12px;color:var(--ink);background:var(--paper);padding:2px 5px 3px;border-left:2px solid var(--ink)}
+.lbl.hover i{font-style:normal;color:var(--ink-3)}
+.lbl.hover .t{font-family:var(--serif);font-size:14px;display:block;white-space:normal;width:300px;margin:1px 0 1px}
+.lbl.link{font-size:11px;color:var(--mark)}
+
+/* ---------- sheets: the files' own words, standing on their blocks */
+.sheet{position:absolute;left:0;top:0;width:600px;background:var(--sheet);border:1px solid var(--rule);
+  transform-origin:50% 100%;color:var(--ink);pointer-events:auto;cursor:pointer;overflow:hidden}
+.sheet .hd{padding:16px 22px 10px;border-bottom:1px solid var(--rule-2)}
+.sheet .path{font-family:var(--label);font-size:12px;color:var(--ink-3);word-break:break-all;line-height:1.3}
+.sheet .path b{color:var(--ink);font-weight:600}
+.sheet h3{margin:6px 0 4px;font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.15;
+  font-variation-settings:"opsz" 48}
+.sheet .facts{font-family:var(--label);font-size:12px;color:var(--ink-2)}
+.sheet .facts .k{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:0}
+.sheet .bd{padding:12px 22px 22px;font-size:16.5px;line-height:1.5;max-height:420px;overflow:hidden}
+.sheet.reading{cursor:auto;box-shadow:none;border-color:var(--ink-3);user-select:text;-webkit-user-select:text}
+.sheet.reading .bd{overflow-y:auto;max-height:var(--readh,520px);overscroll-behavior:contain}
+.sheet .bd h1,.sheet .bd h2,.sheet .bd h4{font-weight:500;font-size:19px;margin:16px 0 4px;line-height:1.25}
+.sheet .bd p{margin:0 0 9px}
+.sheet .bd ul{margin:0 0 9px;padding-left:20px}
+.sheet .bd pre,.sheet .bd .mono{font-family:var(--mono);font-size:12.5px;line-height:1.48;white-space:pre-wrap;
+  word-break:break-word;margin:0 0 9px;color:var(--ink)}
+.sheet .bd code{font-family:var(--mono);font-size:.82em}
+.sheet .bd .tex{white-space:pre-wrap;font-size:15.5px}
+.sheet .bd .tex .cm{color:var(--ink-3);font-family:var(--label);font-size:12.5px}
+.sheet .bd .cut{font-family:var(--label);font-size:12px;color:var(--ink-3);border-top:1px solid var(--rule-2);
+  padding-top:6px;margin-top:8px}
+.sheet .links{padding:8px 22px 12px;border-top:1px solid var(--rule-2);font-family:var(--label);font-size:12px;color:var(--ink-2)}
+.sheet .links button{all:unset;cursor:pointer;color:var(--mark);border-bottom:1px solid transparent;margin-right:9px}
+.sheet .links button:hover,.sheet .links button:focus-visible{border-bottom-color:var(--mark)}
+.sheet .nav{display:flex;justify-content:space-between;padding:7px 22px 9px;border-top:1px solid var(--rule-2);
+  font-family:var(--label);font-size:12px;color:var(--ink-3)}
+.sheet .nav button{all:unset;cursor:pointer;color:var(--ink-2)}
+.sheet .nav button:hover,.sheet .nav button:focus-visible{color:var(--ink);text-decoration:underline}
+.sheet.peek .bd{font-size:17px;max-height:300px}
+.sheet.peek .links,.sheet.peek .nav{display:none}
+.sheet.peek.far .bd{display:none}
+.sheet.peek.far .hd{padding:22px 26px 20px;border-bottom:0}
+.sheet.peek.far .path{font-size:22px}
+.sheet.peek.far h3{font-size:46px;line-height:1.08;margin:8px 0 10px}
+.sheet.peek.far .facts{font-size:20px}
+
+#loading{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:18px;color:var(--ink-3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width: 760px){
+  #key{width:auto;left:0;top:auto;bottom:0;padding-bottom:12px;right:auto;max-width:calc(100% - 150px);background:transparent}
+  #where{max-width:none;right:0}
+  #key .body{display:none}
+  #key.open .body{display:block;background:var(--paper);max-height:58vh;overflow:auto;padding-bottom:6px}
+  #key.open{right:0;max-width:none}
+  #keytoggle{display:inline-block;white-space:nowrap}
+  .cutlbl{display:none}
+  #key{max-width:calc(100% - 200px)}
+  #key h2{display:none}
+  #where .title{font-size:18px}
+  #gloss{display:none}
+  .lbl.dist{font-size:14px} .lbl.dist.big{font-size:17px}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
+</style>
+
+<div id="app">
+  <canvas id="gl" tabindex="0" aria-label="The whole repository drawn as a building. Use the arrow keys to turn, plus and minus to go nearer or further, Enter to read the file in the middle, Escape to step back out."></canvas>
+  <svg id="leaders" aria-hidden="true"><path id="leaderpath"/><g id="leaderdots"></g></svg>
+  <div id="layer"></div>
+  <div id="where" class="gutter">
+    <div class="title">The repository, built</div>
+    <nav id="crumbs" aria-label="Where you are"></nav>
+    <div id="gloss"></div>
+  </div>
+  <aside id="key" class="gutter" aria-label="How to read">
+    <button id="keytoggle" aria-expanded="false">how to read</button>
+    <h2>How to read</h2>
+    <div class="body" id="keybody"></div>
+  </aside>
+  <div id="inset" class="gutter" aria-label="The whole plan, with where you are looking">
+    <div class="clockcol"><div id="cutlbl" class="cutlbl"></div><button id="grow" class="grow">▶ watch it grow</button>
+      <canvas id="clock" width="40" height="190" tabindex="0" aria-label="Time, from 11 September at the bottom to 12 November at the top. Drag, or use the up and down arrows, to see the building as it stood on a given day."></canvas></div>
+    <div><canvas id="plan" width="200" height="190" aria-label="The plan: click a place to go there"></canvas>
+      <div class="cap" id="plancap">the plan, seen from above</div></div>
+  </div>
+  <div id="loading">unpacking the repository…</div>
+  <div class="sr" aria-live="polite" id="live"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako_inflate.min.js"></script>
+<script id="payload" type="application/octet-stream">/*__DATA__*/</script>
+<script>
+(async function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const app = $('#app'), layer = $('#layer');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ======================================================================= data */
+async function unpack(){
+  const b64 = $('#payload').textContent.trim();
+  const raw = atob(b64), bin = new Uint8Array(raw.length);
+  for (let k = 0; k < raw.length; k++) bin[k] = raw.charCodeAt(k);
+  let txt;
+  if (window.pako) txt = pako.ungzip(bin, {to:'string'});
+  else {
+  const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const reader = stream.getReader(), dec = new TextDecoder(), parts = [];
+  for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(dec.decode(value, {stream:true})); }
+  parts.push(dec.decode()); txt = parts.join('');
+  }
+  const cut = txt.indexOf('\u0001');
+  const meta = JSON.parse(txt.slice(0, cut));
+  meta.texts = txt.slice(cut + 1).split('\u0000');
+  return meta;
+}
+const D = await unpack();
+$('#loading').remove();
+
+const HS = 0.75;                 // height per hour: one day is 18 units, one storey
+const THICK = 4;                 // a file saved once is a tile this thick (about five hours)
+const CELL = 10;
+const KIND = {words:0, code:1, data:2, pict:3};
+const KNAME = ['writing, for people', 'a program', 'machine output or data', 'a picture or printed copy'];
+const T0 = D.T0 * 1000;
+const FD = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'Europe/Berlin'});
+const FW = new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'});
+const fmtDay = h => FD.format(new Date(T0 + h*3600e3));
+const fmtWhen = h => FW.format(new Date(T0 + h*3600e3));
+const fmtBytes = b => b < 1000 ? b + ' bytes' : b < 1e6 ? (b/1e3).toFixed(b<1e4?1:0) + ' KB' : (b/1e6).toFixed(b<1e7?1:0) + ' MB';
+const nf = n => n.toLocaleString('en-GB');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const F = D.files.map(([x,z,c,d,k,b,tt,ttl,cut,nc],i) => {
+  const p = D.paths[i];
+  const short = p.startsWith(D.archivePrefix) ? p.slice(D.archivePrefix.length) : p;
+  const y0 = tt[0]*HS, y1 = tt[tt.length-1]*HS + THICK;
+  const f = Math.max(0, Math.min(1, (Math.log10(Math.max(b,1)) - 2) / (Math.log10(5e7) - 2)));
+  return {i, x, z, c, d, k:KIND[k], b, tt, ttl, cut, nc, p, short, name:p.split('/').pop(), y0, y1,
+          s: CELL*(0.26 + 0.64*f), text: D.texts[i] || ''};
+});
+const DS = D.districts.map((d,i) => ({...d, i, kids:[], files:[], all:[]}));
+DS.forEach(d => { if (d.up >= 0) DS[d.up].kids.push(d.i); });
+F.forEach(f => { DS[f.d].files.push(f.i); for (let a = f.d; a >= 0; a = DS[a].up) DS[a].all.push(f.i); });
+DS.forEach(d => {
+  let lo=1e9, hi=-1e9, sx=0, sy=0, sz=0;
+  d.all.forEach(i => { const f=F[i]; lo=Math.min(lo,f.y0); hi=Math.max(hi,f.y1); sx+=f.x; sy+=f.y0; sz+=f.z; });
+  const n = Math.max(1, d.all.length);
+  d.ylo = lo; d.yhi = hi; d.cx = d.r[0]+d.r[2]/2; d.cz = d.r[1]+d.r[3]/2;
+  d.my = sy/n;              // the height of its mass: the mean day its files were born
+  const ys = d.all.map(i=>F[i].y0).sort((a,b)=>a-b); d.medy = ys[ys.length>>1] || 0;
+  // the floor of a folder: where the middle 80 per cent of its files were born
+  d.flo = ys[Math.floor(ys.length*0.1)] || 0; d.fhi = (ys[Math.min(ys.length-1, Math.ceil(ys.length*0.9))] || 0) + THICK;
+});
+const ROOT = DS[0], ARCH = DS[1];
+const GARDEN = DS.find(d => d.n === 'the garden');
+const W = ROOT.r[2], DEP = ROOT.r[3];
+const YMAX = Math.max(...F.map(f=>f.y1));
+const ARCH_TOP = Math.max(...ARCH.all.map(i=>F[i].y1));
+const nDays = Math.ceil(YMAX/ (24*HS)) + 1;
+// days are counted in the author's own time zone (Berlin), which changed from summer time on 25 October
+const DTF = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'});
+const WDF = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',weekday:'short'});
+const DAY0 = Date.UTC(2026,8,11);
+const dayOf = h => { const [y,m,d] = DTF.format(new Date(T0 + h*3600e3)).split('-').map(Number); return Math.round((Date.UTC(y,m-1,d) - DAY0)/86400e3); };
+const DSTART = [], DMON = [], DNAME = [];
+for (let d = 0; d < nDays + 1; d++) {
+  DSTART.push(dayOf(d*24 + 0.5) === d ? d*24 : d*24 + 1);     // hours from the start to that local midnight
+  DMON.push(WDF.format(new Date(T0 + (d*24+12)*3600e3)) === 'Mon');
+  DNAME.push(fmtDay(d*24 + 12));
+}
+const dayStart = d => DSTART[d], isMonday = d => DMON[d], dayName = d => DNAME[d];
+
+// links the lab book makes: shard -> note or program
+const LINKS_FROM = new Map(), LINKS_TO = new Map();
+D.links.forEach(([a,b,how]) => {
+  (LINKS_FROM.get(a) || LINKS_FROM.set(a,[]).get(a)).push(b);
+  (LINKS_TO.get(b) || LINKS_TO.set(b,[]).get(b)).push(a);
+});
+// born per day, commits per day
+const bornDay = new Array(nDays).fill(0), commitsDay = new Array(nDays).fill(0);
+F.forEach(f => bornDay[dayOf(f.tt[0])]++);
+D.commits.forEach(([h]) => commitsDay[dayOf(h)]++);
+const GARDEN_DAY = dayOf(Math.min(...F.filter(f => !f.p.startsWith(D.archivePrefix)).map(f => f.tt[0])));
+
+const GLOSS = {  // plain words for the top folders; the folders' own names are kept as they are
+  'deprecated-2026-11-12/':'the archive: seven weeks of a research notebook, set aside on 12 November 2026',
+  'deprecated-2026-11-12/notes/':'write-ups, one folder for each line of work',
+  'deprecated-2026-11-12/report/':'the lab book, written in LaTeX, cut into sections',
+  'deprecated-2026-11-12/db/':'four tables: the results claimed, the definitions, the notation, the sources',
+  'deprecated-2026-11-12/docs/':'one work log per day, and indexes',
+  'deprecated-2026-11-12/scripts/':'programs, mostly Python',
+  'deprecated-2026-11-12/outputs/':'what the programs printed',
+  'deprecated-2026-11-12/figures/':'pictures',
+  'deprecated-2026-11-12/viz/':'pictures you can turn and click',
+  'deprecated-2026-11-12/zst/':'a program in C (zeta)',
+  'deprecated-2026-11-12/ihz/':'a program in C (graphs)',
+  'deprecated-2026-11-12/refs/':'copies of the papers it cites, and how to fetch them',
+  'deprecated-2026-11-12/transcript/':'the conversation that started it',
+  'deprecated-2026-11-12/data/':'saved numbers',
+  'beds/':'new work since 12 November: one bed for each question',
+  'tools/':'small helper programs',
+};
+
+/* ======================================================================= theme */
+let C = {};
+function readTheme(){
+  const cs = getComputedStyle(document.documentElement);
+  ['paper','sheet','ink','ink-2','ink-3','rule','rule-2','ground','words','code','data','pict','mark'].forEach(k =>
+    C[k] = cs.getPropertyValue('--'+k).trim());
+}
+readTheme();
+const col = k => new THREE.Color(C[k]);
+const KCOL = () => [col('words'), col('code'), col('data'), col('pict')];
+
+/* ======================================================================= scene */
+const canvas = $('#gl');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 2, 20000);
+const amb = new THREE.AmbientLight(0xffffff, 0.64);
+const sun = new THREE.DirectionalLight(0xffffff, 0.40); sun.position.set(-0.45, 1, 0.62);
+scene.add(amb, sun);
+
+// --- blocks: one per file
+const boxGeo = new THREE.BoxGeometry(1,1,1); boxGeo.translate(0,0.5,0);
+const boxMat = new THREE.MeshLambertMaterial({color:0xffffff});
+const blocks = new THREE.InstancedMesh(boxGeo, boxMat, F.length);
+// everything outside the folder you are in turns to glass, so nearer folders never hide the one you came to see
+const ghostMat = new THREE.MeshLambertMaterial({color:0xffffff, transparent:true, opacity:0.13, depthWrite:false});
+const ghosts = new THREE.InstancedMesh(boxGeo, ghostMat, F.length); ghosts.renderOrder = 2;
+const m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+const solidIdx = [], ghostIdx = [];
+scene.add(blocks, ghosts);
+
+// --- each file's square on the ground: the plan
+const sqGeo = new THREE.PlaneGeometry(1,1); sqGeo.rotateX(-Math.PI/2);
+const sqMat = new THREE.MeshBasicMaterial({color:0xffffff});
+const squares = new THREE.InstancedMesh(sqGeo, sqMat, F.length);
+F.forEach(f => { m4.compose(v3.set(f.x, 0.02, f.z), q0, s3.set(f.s, 1, f.s)); squares.setMatrixAt(f.i, m4); });
+scene.add(squares);
+const groundGeo = new THREE.PlaneGeometry(1,1); groundGeo.rotateX(-Math.PI/2);
+const groundMat = new THREE.MeshBasicMaterial({color:0xffffff});
+const grounds = new THREE.InstancedMesh(groundGeo, groundMat, 2);
+[ARCH, GARDEN].forEach((d,j) => { m4.compose(v3.set(d.cx, 0, d.cz), q0, s3.set(d.r[2], 1, d.r[3])); grounds.setMatrixAt(j, m4); });
+scene.add(grounds);
+
+// --- hairlines that fade with distance (so far away the building reads as masses, near it reads as edges)
+function lineMaterial(op, near, far){
+  return new THREE.ShaderMaterial({
+    uniforms:{uColor:{value:new THREE.Color()}, uOpacity:{value:op}, uNear:{value:near}, uFar:{value:far}},
+    vertexShader:'varying float vD; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vD = -mv.z; gl_Position = projectionMatrix*mv; }',
+    fragmentShader:'uniform vec3 uColor; uniform float uOpacity; uniform float uNear; uniform float uFar; varying float vD; void main(){ float a = uOpacity*(1.0-smoothstep(uNear,uFar,vD)); if(a<0.003) discard; gl_FragColor = vec4(uColor,a); }',
+    transparent:true, depthWrite:false });
+}
+function segs(arr, mat){
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr,3));
+  const l = new THREE.LineSegments(g, mat); scene.add(l); return l;
+}
+function boxEdges(a, x0,y0,z0,x1,y1,z1){
+  const P=[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];
+  [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j]) => a.push(...P[i],...P[j]));
+}
+function rect(a, x0,z0,x1,z1,y){ a.push(x0,y,z0,x1,y,z0, x1,y,z0,x1,y,z1, x1,y,z1,x0,y,z1, x0,y,z1,x0,y,z0); }
+
+const edgeMat = lineMaterial(0.55, 120, 900), ringMat = lineMaterial(0.9, 300, 2600);
+const edges = segs([], edgeMat), rings = segs([], ringMat);
+let solidKey = null;
+let CUT = Infinity;               // the building as it stood at this height (time); Infinity: as it stands now
+function setSolid(d, files){     // d: the folder whose files are drawn solid (0: all of them); or a list of files
+  const key = (files ? 'f' + files.join(',') : d) + '@' + CUT;
+  if (solidKey === key) return; solidKey = key;
+  const inSet = new Uint8Array(F.length);
+  (files || DS[d].all).forEach(i => inSet[i] = 1);
+  solidIdx.length = 0; ghostIdx.length = 0;
+  const edgeArr = [], ringArr = [];
+  F.forEach(f => {
+    if (f.y0 > CUT) return;                           // not yet written on that day
+    const y1 = Math.min(f.y1, Math.max(CUT, f.y0 + THICK));
+    m4.compose(v3.set(f.x, f.y0, f.z), q0, s3.set(f.s, y1 - f.y0, f.s));
+    if (inSet[f.i]) {
+      blocks.setMatrixAt(solidIdx.length, m4); solidIdx.push(f.i);
+      const h = f.s/2; boxEdges(edgeArr, f.x-h, f.y0, f.z-h, f.x+h, y1, f.z+h);
+      const r = h + 0.5;   // a ring for every later change
+      f.tt.slice(1).forEach(t => { if (t*HS <= CUT) rect(ringArr, f.x-r, f.z-r, f.x+r, f.z+r, t*HS + THICK*0.5); });
+    } else { ghosts.setMatrixAt(ghostIdx.length, m4); ghostIdx.push(f.i); }
+  });
+  blocks.count = solidIdx.length; ghosts.count = ghostIdx.length;
+  blocks.instanceMatrix.needsUpdate = true; ghosts.instanceMatrix.needsUpdate = true;
+  edges.geometry.dispose(); edges.geometry = new THREE.BufferGeometry(); edges.geometry.setAttribute('position', new THREE.Float32BufferAttribute(edgeArr,3));
+  rings.geometry.dispose(); rings.geometry = new THREE.BufferGeometry(); rings.geometry.setAttribute('position', new THREE.Float32BufferAttribute(ringArr,3));
+  const ca = [];
+  if (CUT !== Infinity) { rect(ca, ARCH.r[0], ARCH.r[1], ARCH.r[0]+ARCH.r[2], ARCH.r[1]+ARCH.r[3], CUT); rect(ca, gx0, gz0, gx1, gz1, CUT); }
+  cutLines.geometry.dispose(); cutLines.geometry = new THREE.BufferGeometry(); cutLines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(ca,3));
+  colourBlocks(); dirty = true;
+}
+function colourBlocks(){
+  const kc = KCOL();
+  solidIdx.forEach((i,j) => blocks.setColorAt(j, kc[F[i].k]));
+  ghostIdx.forEach((i,j) => ghosts.setColorAt(j, kc[F[i].k]));
+  if (blocks.instanceColor) blocks.instanceColor.needsUpdate = true;
+  if (ghosts.instanceColor) ghosts.instanceColor.needsUpdate = true;
+}
+
+const planArr = [];
+DS.forEach(d => { if (d.d >= 1 && d.d <= 7) rect(planArr, d.r[0], d.r[1], d.r[0]+d.r[2], d.r[1]+d.r[3], 0.05 + 0.01*d.d); });
+const planMat = lineMaterial(0.9, 400, 9000);
+const plan = segs(planArr, planMat);
+
+// the vitrine: the volume the whole history fills, and the scale of days on its near corner
+const frameArr = [];
+boxEdges(frameArr, ARCH.r[0], 0, ARCH.r[1], ARCH.r[0]+ARCH.r[2], ARCH_TOP, ARCH.r[1]+ARCH.r[3]);
+const gx0=GARDEN.r[0], gz0=GARDEN.r[1], gx1=gx0+GARDEN.r[2], gz1=gz0+GARDEN.r[3];
+[[gx0,gz0],[gx1,gz0],[gx1,gz1],[gx0,gz1]].forEach(([x,z]) => frameArr.push(x,0,z,x,YMAX,z));
+const frameMat = lineMaterial(0.5, 1000, 30000);
+const frame = segs(frameArr, frameMat);
+
+const cutMat = lineMaterial(0.9, 1e5, 2e5);
+const cutLines = segs([], cutMat);
+// the pole: one tick a day on whichever vertical edge of the archive is nearest you
+const poleGroup = new THREE.Group(); scene.add(poleGroup);
+const poleArr = [];
+for (let d = 0; d < nDays; d++){
+  const y = dayStart(d)*HS, monday = isMonday(d);
+  const L = monday ? 16 : 7;
+  poleArr.push(0,y,0, -L*0.7071,y,L*0.7071);
+  if (bornDay[d]) { const B = 8 + Math.sqrt(bornDay[d])*4.2; poleArr.push(-L*0.7071,y+2,L*0.7071, -(L+B)*0.7071,y+2,(L+B)*0.7071); }
+}
+poleArr.push(0,0,0, 0,YMAX,0);
+const poleGeo = new THREE.BufferGeometry(); poleGeo.setAttribute('position', new THREE.Float32BufferAttribute(poleArr,3));
+const poleMat = lineMaterial(0.95, 1e5, 2e5);
+poleGroup.add(new THREE.LineSegments(poleGeo, poleMat));
+
+// a floor drawn at the hovered moment, and the drop from a hovered block to its square
+const hoverArr = new Float32Array(3*2*(4+1)), hoverGeo = new THREE.BufferGeometry();
+hoverGeo.setAttribute('position', new THREE.BufferAttribute(hoverArr,3));
+const hoverMat = lineMaterial(0.9, 1e5, 2e5);
+const hoverLines = new THREE.LineSegments(hoverGeo, hoverMat); hoverLines.visible = false; scene.add(hoverLines);
+// the selected block's outline
+const selGeo = new THREE.BufferGeometry(); const selMat = lineMaterial(1, 1e5, 2e5);
+const selLines = new THREE.LineSegments(selGeo, selMat); selLines.visible=false; scene.add(selLines);
+// links from the lab book, drawn as arcs
+const linkGeo = new THREE.BufferGeometry(); const linkMat = lineMaterial(0.85, 1e5, 2e5);
+const linkLines = new THREE.LineSegments(linkGeo, linkMat); linkLines.visible=false; scene.add(linkLines);
+
+function paint(){
+  readTheme();
+  renderer.setClearColor(col('paper'));
+  if (solidKey === null) setSolid(0); else colourBlocks();
+  const sq = col('rule-2'); F.forEach(f => squares.setColorAt(f.i, sq)); squares.instanceColor.needsUpdate = true;
+  const gr = col('ground'); grounds.setColorAt(0, gr); grounds.setColorAt(1, gr); grounds.instanceColor.needsUpdate = true;
+  edgeMat.uniforms.uColor.value = col('ink'); ringMat.uniforms.uColor.value = col('ink');
+  planMat.uniforms.uColor.value = col('rule'); frameMat.uniforms.uColor.value = col('ink-3');
+  poleMat.uniforms.uColor.value = col('ink-3'); hoverMat.uniforms.uColor.value = col('ink');
+  selMat.uniforms.uColor.value = col('ink'); cutMat.uniforms.uColor.value = col('mark'); linkMat.uniforms.uColor.value = col('mark');
+  const dark = new THREE.Color(C.paper).getHSL({}).l < 0.4;
+  amb.intensity = dark ? 0.70 : 0.64; sun.intensity = dark ? 0.34 : 0.40;
+  ghostMat.opacity = dark ? 0.06 : 0.13;
+  drawPlan(); buildKey(); dirty = true;
+}
+
+/* ======================================================================= camera */
+const view = {tx:0, ty:0, tz:0, dist:1000, yaw:-0.62, pitch:0.36};
+let anim = null, dirty = true, userMoved = false;
+function vfov(){ return camera.fov*Math.PI/180; }
+let VW = 1, VH = 1, SX = 0, SY = 0;   // window size; how far the picture's centre is moved to clear the text
+function fullH(){ return VH + 2*SY; }
+function applyView(){
+  const cp = Math.cos(view.pitch);
+  camera.position.set(view.tx + view.dist*Math.sin(view.yaw)*cp, view.ty + view.dist*Math.sin(view.pitch), view.tz + view.dist*Math.cos(view.yaw)*cp);
+  camera.lookAt(view.tx, view.ty, view.tz);
+  camera.near = Math.max(0.5, view.dist*0.02); camera.far = view.dist*8 + 6000;
+  camera.aspect = (VW + 2*SX)/(VH + 2*SY);
+  camera.setViewOffset(VW + 2*SX, VH + 2*SY, 2*SX, 0, VW, VH);
+  camera.updateProjectionMatrix(); camera.updateMatrixWorld(); syncProj();
+  edgeMat.uniforms.uNear.value = 60; edgeMat.uniforms.uFar.value = 700;
+}
+function fitDist(w, h){   // distance at which a w-by-h (world) thing fills the view, with room for the chrome
+  const vw = app.clientWidth, vh = app.clientHeight, t = Math.tan(vfov()/2);
+  const aspect = vw/vh;
+  return Math.max(h/(2*t*0.78), w/(2*t*aspect*0.78));
+}
+function flyTo(target, ms){
+  const from = {...view};
+  // turn the short way round
+  let dy = target.yaw - from.yaw; while (dy > Math.PI) dy -= 2*Math.PI; while (dy < -Math.PI) dy += 2*Math.PI;
+  target.yaw = from.yaw + dy;
+  if (reduced || ms === 0){ Object.assign(view, target); anim = null; dirty = true; return; }
+  // the flight pulls back a little on long hops so you see where you are going
+  const hop = Math.hypot(target.tx-from.tx, target.ty-from.ty, target.tz-from.tz);
+  const lift = Math.max(0, hop*0.9 - Math.max(from.dist, target.dist)) * 0.6;
+  anim = {from, to:target, t0:performance.now(), ms: ms || Math.min(1500, 650 + hop*0.5), lift};
+}
+function stepAnim(now){
+  if (!anim) return;
+  let u = Math.min(1, (now - anim.t0)/anim.ms);
+  const e = u<0.5 ? 4*u*u*u : 1 - Math.pow(-2*u+2,3)/2;
+  const a = anim.from, b = anim.to;
+  ['tx','ty','tz','yaw','pitch'].forEach(k => view[k] = a[k] + (b[k]-a[k])*e);
+  // distance interpolates in log, with a lift in the middle of long hops
+  view.dist = Math.exp(Math.log(a.dist) + (Math.log(b.dist)-Math.log(a.dist))*e) + anim.lift*Math.sin(Math.PI*e);
+  if (u >= 1) anim = null;
+  dirty = true;
+}
+
+/* ======================================================================= focus: always something with a name */
+let focus = {type:'d', i:0};      // what the camera is orbiting: a folder, or a file being read
+let here = 0;                     // the deepest folder in front of you (follows free zooming)
+function fitBox(x0,y0,z0,x1,y1,z1, yaw, pitch){
+  const t = {tx:(x0+x1)/2, ty:(y0+y1)/2, tz:(z0+z1)/2, yaw, pitch};
+  const save = {...view}; let lo = 5, hi = 40000;
+  const C8 = [[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]];
+  const top = VW < 760 ? 80 : 84, bottom = VW < 760 ? 64 : 22;
+  for (let k = 0; k < 26; k++) {
+    const mid = Math.sqrt(lo*hi); Object.assign(view, t, {dist:mid}); applyView();
+    const ok = C8.every(([x,y,z]) => { const p = proj(x,y,z); return p.ok && p.x > (VW < 760 ? 14 : 190) && p.x < VW - 14 && p.y > top && p.y < VH - bottom; });
+    if (ok) hi = mid; else lo = mid;
+  }
+  Object.assign(view, save); applyView();
+  return {...t, dist: hi};
+}
+function districtView(d){
+  if (d.i === 0) return fitBox(0, 0, 0, W, YMAX, DEP, -0.62, 0.36);
+  const pitch = view.pitch > 1.2 ? view.pitch : 0.78;
+  return fitBox(d.r[0], d.flo, d.r[1], d.r[0]+d.r[2], Math.max(d.fhi, d.flo + 12), d.r[1]+d.r[3], view.yaw, pitch);
+}
+function goDistrict(i, ms){
+  closeReading();
+  focus = {type:'d', i}; here = i; flyTo(districtView(DS[i]), ms); updateCrumbs();
+  say('Now looking at ' + (i===0 ? 'the whole repository' : DS[i].path || DS[i].n) + ', ' + nf(DS[i].all.length) + ' files.');
+}
+const SHEET_W = 44;     // world width of a standing sheet
+function sheetPx(){ return Math.min(600, app.clientWidth - 32); }
+function goFile(i, ms){
+  const f = F[i];
+  focus = {type:'f', i}; here = f.d;
+  const px = sheetPx(), vh = fullH();
+  const hpx = Math.min(VH*0.80, 760);
+  const t = Math.tan(vfov()/2);
+  const dist = SHEET_W*vh/(2*px*t);   // so the sheet is drawn at exactly its own size: crisp type
+  const sheetH = SHEET_W*hpx/px;
+  // centre the sheet a little below the middle of the window, under the line saying where you are
+  const ty = f.y1 + 1.2 + sheetH/2 + (SHEET_W/px)*(-12);
+  flyTo({tx:f.x, ty, tz:f.z, dist, yaw:view.yaw, pitch:0.06}, ms);
+  openReading(i, hpx);
+  updateCrumbs();
+  say('Reading ' + f.short + '.');
+}
+function goUp(){
+  if (focus.type === 'f') return goDistrict(F[focus.i].d);
+  const d = DS[here];
+  goDistrict(d.up >= 0 ? d.up : 0);
+}
+function updateHereFromView(){
+  if (focus.type === 'f') return;
+  // the deepest folder that contains the point you are orbiting and is at least a third of the view across
+  const viewW = 2*view.dist*Math.tan(vfov()/2)*(app.clientWidth/app.clientHeight);
+  let best = 0;
+  DS.forEach(d => {
+    if (d.i === 0) return;
+    const inside = view.tx >= d.r[0] && view.tx <= d.r[0]+d.r[2] && view.tz >= d.r[1] && view.tz <= d.r[1]+d.r[3];
+    if (inside && Math.max(d.r[2], d.r[3], d.yhi - d.ylo) >= viewW*0.33 && d.d > DS[best].d) best = d.i;
+  });
+  if (Math.max(ROOT.r[2], ROOT.r[3]) < viewW*0.75) best = 0;
+  if (best !== here){ here = best; focus = {type:'d', i:best}; updateCrumbs(); }
+}
+
+/* ======================================================================= where you are */
+function chain(i){ const c=[]; for (let a=i; a>=0; a=DS[a].up) c.unshift(a); return c; }
+function updateCrumbs(){
+  chromeBoxes = null;
+  const el = $('#crumbs'); el.innerHTML = '';
+  const ch = chain(here);
+  const add = (label, fn, isHere) => {
+    if (el.childNodes.length) { const s=document.createElement('span'); s.className='sep'; s.textContent='›'; el.append(s); }
+    const b = document.createElement('button'); b.textContent = label; if (isHere) b.className='here';
+    b.onclick = fn; el.append(b);
+  };
+  ch.forEach((i,j) => {
+    const d = DS[i];
+    const label = i===0 ? 'the whole repository' : d.d===1 ? d.n : d.n;
+    add(label + (j===ch.length-1 && focus.type!=='f' ? '  · ' + nf(d.all.length) + ' files' : ''), () => goDistrict(i), j===ch.length-1 && focus.type!=='f');
+  });
+  if (focus.type === 'f') add(F[focus.i].name, () => {}, true);
+  const g = GLOSS[DS[here].path] || (here===0 ? 'Far away, the whole history at once. Drag to turn it; scroll to go in; click anything to go there.' :
+            DS[here].d===1 ? GLOSS[DS[here].path] || '' : '');
+  $('#gloss').textContent = focus.type==='f' ? '' : (g || '');
+}
+
+/* ======================================================================= labels in screen space */
+const pool = []; let poolUsed = 0;
+// labels are measured once (by their text) and only placed labels touch the page: no layout per trial position
+const meas = document.createElement('div'); meas.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden';
+layer.append(meas);
+const sizeCache = new Map();
+function measure(cls, html){
+  const k = cls + '\u0001' + html; let z = sizeCache.get(k);
+  if (!z) { meas.className = 'lbl ' + cls; meas.innerHTML = html; z = [meas.offsetWidth, meas.offsetHeight]; sizeCache.set(k, z); }
+  return z;
+}
+function emit(cls, html, r){
+  let e = pool[poolUsed];
+  if (!e){ e = document.createElement('div'); layer.append(e); pool.push(e); }
+  poolUsed++;
+  if (e._c !== cls) { e.className = 'lbl ' + cls; e._c = cls; }
+  if (e._h !== html) { e.innerHTML = html; e._h = html; }
+  if (e._d) { e.style.display = ''; e._d = false; }
+  const t = `translate(${r.x}px,${r.y}px)`; if (e._t !== t) { e.style.transform = t; e._t = t; }
+  r.e = e;
+}
+const PM = new THREE.Matrix4(); let pm = PM.elements, CP = new THREE.Vector3(), PPU_K = 1;
+function syncProj(){ PM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); pm = PM.elements; CP.copy(camera.position); PPU_K = fullH()/(2*Math.tan(vfov()/2)); }
+function proj(x,y,z){
+  const w = pm[3]*x + pm[7]*y + pm[11]*z + pm[15];
+  const X = (pm[0]*x + pm[4]*y + pm[8]*z + pm[12])/w, Y = (pm[1]*x + pm[5]*y + pm[9]*z + pm[13])/w, Z = (pm[2]*x + pm[6]*y + pm[10]*z + pm[14])/w;
+  return {x:(X+1)/2*VW, y:(1-Y)/2*VH, z:Z, ok: w > 0 && Z < 1 && Z > -1};
+}
+function pxPerUnitAt(x,y,z){ const dx = x-CP.x, dy = y-CP.y, dz = z-CP.z; return PPU_K/Math.sqrt(dx*dx+dy*dy+dz*dz); }
+let boxesTaken = [];
+function free(b, m=3){ return !boxesTaken.some(o => b.x < o.x+o.w+m && o.x < b.x+b.w+m && b.y < o.y+o.h+m && o.y < b.y+b.h+m); }
+function place(cls, html, x, y, ax=0, ay=0, must, clear){
+  const [w, h] = measure(cls, html);
+  const r = {x: Math.round(x - w*ax), y: Math.round(y - h*ay), w, h};
+  if (!must && (r.x < 2 || r.y < 2 || r.x + w > VW - 2 || r.y + h > VH - 2 || !free(r) || (clear && overMarks(r)))) return null;
+  boxesTaken.push(r); emit(cls, html, r); return r;
+}
+let leaderD = '', leaderDots = '';
+const MC = 12; let mask = null, mw = 0, mh = 0;
+function buildMask(){
+  mw = Math.ceil(VW/MC); mh = Math.ceil(VH/MC); mask = new Uint8Array(mw*mh);
+  const mark = (x,y,r) => { const r0 = Math.max(0, Math.floor((y-r)/MC)), r1 = Math.min(mh-1, Math.floor((y+r)/MC));
+    const c0 = Math.max(0, Math.floor((x-r)/MC)), c1 = Math.min(mw-1, Math.floor((x+r)/MC));
+    for (let a = r0; a <= r1; a++) for (let b = c0; b <= c1; b++) mask[a*mw+b] = 1; };
+  for (const i of solidIdx) {
+    const f = F[i], p = proj(f.x, f.y0, f.z); if (!p.ok) continue;
+    const r = Math.max(2, f.s*pxPerUnitAt(f.x, f.y0, f.z)*0.6);
+    if (f.y1 - f.y0 > 12) { const q = proj(f.x, f.y1, f.z); const n = Math.ceil(Math.hypot(q.x-p.x, q.y-p.y)/MC) + 1;
+      for (let k = 0; k <= n; k++) mark(p.x + (q.x-p.x)*k/n, p.y + (q.y-p.y)*k/n, r); }
+    else mark(p.x, p.y, r);
+  }
+}
+function overMarks(b){
+  if (!mask) return false;
+  const r0 = Math.max(0, Math.floor(b.y/MC)), r1 = Math.min(mh-1, Math.floor((b.y+b.h)/MC));
+  const c0 = Math.max(0, Math.floor(b.x/MC)), c1 = Math.min(mw-1, Math.floor((b.x+b.w)/MC));
+  let n = 0; for (let a = r0; a <= r1; a++) for (let c = c0; c <= c1; c++) n += mask[a*mw+c];
+  return n > 1;
+}
+// a label that cannot sit on its mark moves outward until it finds room, and a hairline leads back to the mark
+function callout(cls, html, ax, ay, cx, cy){
+  let ox = ax - cx, oy = ay - cy; const n = Math.hypot(ox, oy) || 1; ox /= n; oy /= n;
+  const dirs = [];
+  for (let k = 0; k < 12; k++) { const a = k*Math.PI/6; dirs.push([Math.cos(a), Math.sin(a)]); }
+  dirs.sort((u,v) => (v[0]*ox + v[1]*oy) - (u[0]*ox + u[1]*oy));
+  for (const r of [0, 34, 60, 90, 125, 165, 210, 260]) {
+    for (const [dx,dy] of (r ? dirs.slice(0, r > 100 ? 12 : 7) : [[0,-1]])) {
+      const x = ax + dx*r, y = ay + dy*r - (r ? 0 : 6);
+      // anchor the label by the side that faces its mark
+      const hx = r ? (dx < -0.3 ? 1 : dx > 0.3 ? 0 : 0.5) : 0.5, hy = r ? (dy < -0.3 ? 1 : dy > 0.3 ? 0 : 0.5) : 1;
+      const got = place(cls, html, x, y, hx, hy, false, true);
+      if (got) {
+        if (r) { leaderD += `M${ax.toFixed(1)} ${ay.toFixed(1)}L${(got.x + got.w*hx).toFixed(1)} ${(got.y + got.h*hy).toFixed(1)}`; }
+        leaderDots += `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="1.6"/>`;
+        return got;
+      }
+    }
+  }
+  return null;
+}
+let chromeBoxes = null;
+function reserveChrome(){
+  if (!chromeBoxes) {
+    chromeBoxes = [];
+    const add = el => { if (!el || !el.offsetParent) return; const r = el.getBoundingClientRect(); chromeBoxes.push({x:r.left, y:r.top, w:r.width, h:r.height}); };
+    add($('#where .title')); add($('#crumbs')); add($('#gloss')); add($('#key')); add($('#inset'));
+  }
+  boxesTaken.push(...chromeBoxes);
+  if (reading && reading.box) boxesTaken.push(reading.box);
+}
+
+function drawLabels(){
+  poolUsed = 0; boxesTaken = []; reserveChrome(); leaderD = ''; leaderDots = '';
+  if (focus.type !== 'f') buildMask(); else mask = null;
+  const vw = app.clientWidth, vh = app.clientHeight;
+  // hover first: it must always show
+  if (hover >= 0 && !(reading && reading.i === hover)) {
+    const f = F[hover], p = proj(f.x, f.y1, f.z);
+    if (p.ok) {
+      const t = f.ttl ? `<span class="t">${esc(f.ttl)}</span>` : '';
+      const ch = f.tt.length > 1 ? ` · changed ${f.tt.length-1} time${f.tt.length>2?'s':''}, last ${fmtDay(f.tt[f.tt.length-1])}` : '';
+      place('hover', `<b>${esc(f.name)}</b>${t}<i>${f.ttl ? '' : ' · '}${fmtWhen(f.tt[0])}${ch} · ${fmtBytes(f.b)} · ${KNAME[f.k]}</i>`, p.x+14, p.y-14, 0, 1, true);
+    }
+  }
+  if (focus.type === 'f' && reading) drawLinkLabels();
+  // the pole: days, and the floors where many files were born
+  const pc = poleCorner;
+  const ppuPole = pxPerUnitAt(pc[0], YMAX/2, pc[1]);
+  const dayPx = 24*HS*ppuPole;
+  const floorDays = [...Array(nDays).keys()].filter(d => bornDay[d] >= 40 || d === GARDEN_DAY).sort((a,b) => bornDay[b] - bornDay[a]);
+  for (const d of floorDays) {
+    const y = dayStart(d)*HS;
+    const off = 8 + Math.sqrt(bornDay[d])*4.2 + 18;
+    const p = proj(pc[0] + poleOut[0]*off, y+2, pc[1] + poleOut[1]*off);
+    if (p.ok) place('floor', `<b>${dayName(d)}</b> · ${nf(bornDay[d])} file${bornDay[d]>1?'s':''} first saved${d===GARDEN_DAY?' (the garden)':''}`, p.x + poleSide*4, p.y, poleSide<0?1:0, 0.5);
+  }
+  // the tallest columns: the files that were kept alive
+  if (focus.type !== 'f' && CUT === Infinity) pillars.forEach(f => {
+    const ppu = pxPerUnitAt(f.x, f.y1, f.z); if (ppu*CELL < 1.2) return;
+    const p = proj(f.x, f.y1, f.z); if (!p.ok) return;
+    callout('pillar', `${esc(f.name)} <i>· changed ${f.tt.length-1} times, until ${fmtDay(f.tt[f.tt.length-1])}</i>`, p.x, p.y, p.x, p.y + 50);
+  });
+  // folder names: the children of where you are, and their children if there is room
+  const cand = [];
+  const hereD = DS[here];
+  const consider = i => {
+    const d = DS[i]; if (!d.all.length || d.ylo > CUT) return;
+    const ppu = pxPerUnitAt(d.cx, d.my, d.cz);
+    const size = Math.max(d.r[2], d.r[3]) * ppu;
+    if (size < (d.d <= 2 && here <= 1 ? 8 : 46) || size > Math.max(vw,vh)*1.6) return;
+    if (here <= 1 && d.d >= 3 && d.all.length < 100) return;   // far away, name only the parts that carry the mass
+    cand.push({d, size});
+  };
+  const visit = (i, depth) => { DS[i].kids.forEach(k => { consider(k); if (depth < 2) visit(k, depth+1); }); };
+  visit(here === 0 ? 0 : here, 0);
+  if (here !== 0) { consider(here); }
+  if (here === 0 || DS[here].d <= 1) { consider(ARCH.i); consider(GARDEN.i); }
+  cand.sort((a,b) => (a.d.d - b.d.d) || (b.size - a.size));
+  cand.slice(0, 40).forEach(({d,size}) => {
+    // set the name at the front edge of the folder, at the height where most of its files were born
+    const plinth = d.d === 1;
+    const p = plinth ? proj(d.cx, 0, d.r[1] + d.r[3]) : proj(d.cx, d.medy + 6, d.r[1] + d.r[3]);
+    if (!p.ok) return;
+    const big = d.d <= 2 && here <= 1;
+    const name = d.d === 1 ? d.n : d.n + '/';
+    const gloss = (here <= 1 && d.d === 2 && GLOSS[d.path]) ? esc(GLOSS[d.path]) + '<br>' : '';
+    const span = `${nf(d.all.length)} file${d.all.length>1?'s':''} · ${fmtDay(d.ylo/HS)}${dayOf((d.yhi-THICK)/HS) > dayOf(d.ylo/HS) ? ' to ' + fmtDay((d.yhi-THICK)/HS) : ''}`;
+    if (plinth) place('dist' + (big ? ' big' : ''), `${esc(name)}<small>${gloss}${span}</small>`, p.x, p.y + 8, 0.5, 0);
+    else { const m = proj(d.cx, d.medy, d.cz), c = proj(ROOT.r[2]/2, YMAX*0.3, ROOT.r[3]/2);
+      if (m.ok) callout('dist' + (big ? ' big' : ''), `${esc(name)}<small>${gloss}${span}</small>`, m.x, m.y, here === 0 || here === 1 ? c.x : VW/2 - SX, here <= 1 ? c.y : VH/2 + SY); }
+  });
+  for (let d = 0; d < nDays; d++) {
+    const y = dayStart(d)*HS, monday = isMonday(d);
+    if (!(monday || d === 0 || (dayPx > 15 && (bornDay[d] || commitsDay[d])))) continue;
+    const p = proj(pc[0] + poleOut[0]*20, y, pc[1] + poleOut[1]*20);
+    if (p.ok) place('pole' + (monday||d===0 ? ' week' : ''), (monday ? 'Mon ' : '') + dayName(d), p.x + poleSide*3, p.y, poleSide<0?1:0, 0.5);
+  }
+  // file names, near the middle of the view, once a square is big enough to be pointed at
+  if (focus.type !== 'f') drawTagsAndPeeks();
+  for (let k = poolUsed; k < pool.length; k++) if (!pool[k]._d) { pool[k].style.display = 'none'; pool[k]._d = true; }
+  $('#leaderpath').setAttribute('d', leaderD); $('#leaderdots').innerHTML = leaderDots;
+}
+const pillars = F.filter(f => f.tt.length >= 12).sort((a,b) => b.tt.length - a.tt.length).slice(0, 6);
+let poleCorner = [0, 0], poleOut = [-0.7071, 0.7071], poleSide = -1;
+function updatePole(){
+  // put the scale of days on the archive's vertical edge nearest to you
+  const x0 = ARCH.r[0], z0 = ARCH.r[1], x1 = x0+ARCH.r[2], z1 = z0+ARCH.r[3];
+  const corners = [[x0,z0,-1,-1],[x1,z0,1,-1],[x1,z1,1,1],[x0,z1,-1,1]];
+  let best = corners[0], bd = 1e18;
+  corners.forEach(c => { const p = proj(c[0], ARCH_TOP*0.5, c[1]); if (p.x < bd){bd=p.x; best=c;} });
+  poleCorner = [best[0], best[1]]; poleOut = [best[2]*0.7071, best[3]*0.7071];
+  poleGroup.position.set(best[0], 0, best[1]);
+  poleGroup.rotation.y = Math.atan2(-best[2], best[3]) ;   // outward diagonal of that corner
+  const p = proj(best[0], 0, best[1]), q = proj(best[0]+poleOut[0]*30, 0, best[1]+poleOut[1]*30);
+  poleSide = q.x < p.x ? -1 : 1;
+}
+
+/* ======================================================================= sheets: the files' own words */
+const peekPool = []; let peeks = new Map();
+function kindSwatch(k){ return `<span class="k" style="background:var(--${['words','code','data','pict'][k]})"></span>`; }
+function facts(f){
+  const ch = f.tt.length > 1 ? `changed ${f.tt.length-1} time${f.tt.length>2?'s':''} after, last on ${fmtWhen(f.tt[f.tt.length-1])}` : 'never changed after';
+  return `${kindSwatch(f.k)}${KNAME[f.k]} · ${fmtBytes(f.b)} · first saved ${fmtWhen(f.tt[0])} · ${ch}`;
+}
+function render(f, full){
+  let t = f.text;
+  if (!full) t = t.slice(0, 1600);
+  if (!t) {
+    const why = f.p.endsWith('.html') ? 'This is a page printed from the note beside it; its words are in that note.' :
+                f.k === 3 ? 'A picture. Its pixels are not carried in this prototype.' : 'This file is not text (raw numbers or a binary file); nothing to read here.';
+    return `<p class="mono" style="font-family:var(--label);color:var(--ink-3)">${why}</p>`;
+  }
+  let html;
+  if (/\.(md|txt)$/.test(f.p) && f.k === 0) html = md(t);
+  else if (/\.tex$/.test(f.p)) html = '<div class="tex">' + esc(t).replace(/(^|\n)(%[^\n]*)/g, '$1<span class="cm">$2</span>') + '</div>';
+  else html = '<pre>' + esc(t) + '</pre>';
+  if (full && f.cut) html += `<div class="cut">The file goes on: this page carries its first ${fmtBytes(new Blob([t]).size)} of ${fmtBytes(f.cut)}.</div>`;
+  else if (full && f.text && f.b > new Blob([f.text]).size * 1.02 && !f.cut) html += `<div class="cut">This page carries the first ${fmtBytes(new Blob([f.text]).size)} of ${fmtBytes(f.b)}.</div>`;
+  return html;
+}
+function md(t){
+  const out = []; let inCode = false, buf = [], list = false;
+  const inline = s => esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+                       .replace(/\[([^\]]+)\]\([^)]+\)/g,'<u>$1</u>');
+  const flush = () => { if (buf.length){ out.push('<p>' + inline(buf.join(' ')) + '</p>'); buf = []; } };
+  const endList = () => { if (list){ out.push('</ul>'); list = false; } };
+  t.split('\n').forEach(line => {
+    if (/^```/.test(line)) { flush(); endList(); out.push(inCode ? '</pre>' : '<pre>'); inCode = !inCode; return; }
+    if (inCode) { out.push(esc(line) + '\n'); return; }
+    const h = line.match(/^(#{1,6})\s+(.*)/);
+    if (h) { flush(); endList(); out.push(`<h${h[1].length<=2?2:4}>${inline(h[2])}</h${h[1].length<=2?2:4}>`); return; }
+    if (/^\s*\|/.test(line)) { flush(); endList(); out.push('<pre>' + esc(line) + '</pre>'); return; }
+    const li = line.match(/^\s*(?:[-*]|\d+\.)\s+(.*)/);
+    if (li) { flush(); if (!list){ out.push('<ul>'); list = true; } out.push('<li>' + inline(li[1]) + '</li>'); return; }
+    if (!line.trim()) { flush(); endList(); return; }
+    if (list && /^\s{2,}/.test(line)) { out[out.length-1] = out[out.length-1].replace(/<\/li>$/, ' ' + inline(line.trim()) + '</li>'); return; }
+    buf.push(line.trim());
+  });
+  flush(); endList(); if (inCode) out.push('</pre>');
+  return out.join('');
+}
+function sheetHead(f){
+  const parts = f.short.split('/');
+  const path = parts.slice(0,-1).join('/') + (parts.length>1?'/':'') + `<b>${esc(parts[parts.length-1])}</b>`;
+  return `<div class="hd"><div class="path">${path}</div>${f.ttl ? `<h3>${esc(f.ttl)}</h3>` : ''}<div class="facts">${facts(f)}</div></div>`;
+}
+function drawTagsAndPeeks(){
+  const vw = app.clientWidth, vh = app.clientHeight, cx = VW/2 - SX, cy = VH/2 + SY;
+  // candidate files: on screen, near the middle, big enough
+  const cands = [];
+  const ppuT = pxPerUnitAt(view.tx, view.ty, view.tz);
+  if (ppuT*CELL < 9) { hidePeeks(new Set()); return; }
+  const scope = DS[here].all.length < 2600 ? DS[here].all : F.map(f=>f.i);
+  for (const i of scope) {
+    const f = F[i]; if (f.y0 > CUT) continue; const p = proj(f.x, Math.min(f.y1, Math.max(CUT, f.y0+THICK)), f.z);
+    if (!p.ok || p.x < -50 || p.x > vw+50 || p.y < -50 || p.y > vh+50) continue;
+    const ppu = pxPerUnitAt(f.x, f.y1, f.z);
+    cands.push({f, p, ppu, d: Math.hypot(p.x-cx, (p.y-cy)*1.3)});
+  }
+  cands.sort((a,b) => a.d - b.d);
+  const keep = new Set();
+  // first the sheets, for the few blocks nearest the middle; then names for the rest
+  let nPeek = 0, nTag = 0;
+  for (const c of cands.slice(0, 40)) {
+    if (nPeek >= 6) break;
+    const scale = Math.min(1, SHEET_W*c.ppu/600);   // a sheet grows as you near it, up to its own size
+    if (scale < 0.34) continue;
+    const far = scale < 0.62;                        // far off, a sheet shows only its title, set large
+    const el = peekEl(c.f, far);
+    const w = 600*scale, h = el._hh*scale;
+    const box = {x:c.p.x - w/2, y:c.p.y - h - 4*scale, w, h};
+    if (box.y < 0 || !free(box, 6)) continue;
+    boxesTaken.push(box); showPeek(el, c.p, scale); keep.add(c.f.i); nPeek++;
+  }
+  for (const c of cands) {
+    if (nTag >= 40) break;
+    if (keep.has(c.f.i) || c.ppu*CELL < 11) continue;
+    const nm = c.f.name.length > 34 ? c.f.name.slice(0,31) + '…' : c.f.name;
+    if (place('tag', esc(nm), c.p.x, c.p.y - 3, 0.5, 1)) nTag++;
+  }
+  hidePeeks(keep);
+}
+function peekEl(f, far){
+  let el = peeks.get(f.i);
+  if (!el) {
+    el = peekPool.pop() || document.createElement('div');
+    el.className = 'sheet peek';
+    el.innerHTML = sheetHead(f) + `<div class="bd">${render(f, false)}</div>`;
+    el.onclick = ev => { ev.stopPropagation(); goFile(f.i); };
+    el._far = null; el._hhs = {}; el.style.transform = 'translate(-9999px,0)';
+    layer.append(el); peeks.set(f.i, el);
+  }
+  if (el._far !== far) { el.classList.toggle('far', far); el._far = far; }
+  if (!el._hhs[far]) el._hhs[far] = el.offsetHeight;
+  el._hh = el._hhs[far];
+  return el;
+}
+function showPeek(el, p, scale){
+  el.style.transform = `translate(${p.x - 300}px, ${p.y - el._hh*scale - 4*scale}px) scale(${scale})`;
+  el.style.transformOrigin = '0 0';
+  el.style.zIndex = String(1000 - Math.round(p.z*900));
+}
+function hidePeeks(keep){
+  for (const [i, el] of peeks) if (!keep.has(i)) { el.remove(); peeks.delete(i); peekPool.push(el); }
+}
+
+/* --- the sheet you are reading */
+let reading = null;
+function openReading(i, hpx){
+  closeReading();
+  hidePeeks(new Set());
+  const f = F[i];
+  const el = document.createElement('div');
+  el.className = 'sheet reading';
+  const out = (LINKS_FROM.get(i) || []), inn = (LINKS_TO.get(i) || []);
+  let links = '';
+  if (out.length) links += `<div class="links">This section of the lab book points to ${out.length} file${out.length>1?'s':''} (red arcs): ` +
+     out.map(j => `<button data-go="${j}">${esc(F[j].name)}</button>`).join('') + '</div>';
+  if (inn.length) links += `<div class="links">The lab book points here from ${inn.length} section${inn.length>1?'s':''} (red arcs): ` +
+     inn.map(j => `<button data-go="${j}">${esc(F[j].ttl || F[j].name)}</button>`).join('') + '</div>';
+  if (f.nc) links = `<div class="links">${f.nc} of the ${nf(D.nClaims)} results in the claims table are stated in this section.</div>` + links;
+  const sib = DS[f.d].files.slice().sort((a,b)=>F[a].tt[0]-F[b].tt[0] || (F[a].p<F[b].p?-1:1));
+  const k = sib.indexOf(i);
+  const prev = sib[k-1], next = sib[k+1];
+  el.innerHTML = sheetHead(f) + `<div class="bd" tabindex="0">${render(f, true)}</div>` + links +
+    `<div class="nav"><button data-go="${prev ?? ''}" ${prev===undefined?'disabled style="visibility:hidden"':''}>‹ ${prev!==undefined?esc(F[prev].name):''}</button>` +
+    `<button data-up="1">back out to ${esc(DS[f.d].n)}/ (Esc)</button>` +
+    `<button data-go="${next ?? ''}" ${next===undefined?'disabled style="visibility:hidden"':''}>${next!==undefined?esc(F[next].name):''} ›</button></div>`;
+  el.style.width = sheetPx() + 'px';
+  layer.append(el);
+  const fixed = el.offsetHeight - el.querySelector('.bd').offsetHeight;
+  el.style.setProperty('--readh', Math.max(160, hpx - fixed) + 'px');
+  el.addEventListener('click', ev => {
+    const g = ev.target.closest('[data-go]'), u = ev.target.closest('[data-up]');
+    if (g && g.dataset.go !== '') { ev.stopPropagation(); goFile(+g.dataset.go); }
+    else if (u) { ev.stopPropagation(); goUp(); }
+  });
+  el.addEventListener('wheel', ev => ev.stopPropagation(), {passive:true});
+  el.addEventListener('pointerdown', ev => ev.stopPropagation());
+  reading = {i, el};
+  // the selected block, outlined in ink; the lab book's arcs in red
+  const a = []; const h = f.s/2 + 0.8; boxEdges(a, f.x-h, f.y0-0.4, f.z-h, f.x+h, f.y1+0.4, f.z+h);
+  selGeo.setAttribute('position', new THREE.Float32BufferAttribute(a,3)); selLines.visible = true;
+  const L = [];
+  [...out, ...inn].forEach(j => arc(L, f, F[j]));
+  linkGeo.setAttribute('position', new THREE.Float32BufferAttribute(L,3)); linkLines.visible = L.length > 0;
+  dirty = true;
+}
+function arc(L, a, b){
+  const ax=a.x, ay=a.y1, az=a.z, bx=b.x, by=b.y1, bz=b.z;
+  const span = Math.hypot(bx-ax, bz-az), lift = 30 + span*0.35;
+  let px=ax, py=ay, pz=az;
+  for (let k=1;k<=32;k++){ const u=k/32; const x=ax+(bx-ax)*u, z=az+(bz-az)*u, y=ay+(by-ay)*u + lift*4*u*(1-u);
+    L.push(px,py,pz,x,y,z); px=x;py=y;pz=z; }
+}
+function drawLinkLabels(){
+  const f = F[reading.i];
+  [...(LINKS_FROM.get(reading.i)||[]), ...(LINKS_TO.get(reading.i)||[])].forEach(j => {
+    const g = F[j], p = proj(g.x, g.y1, g.z); if (!p.ok) return;
+    place('link', esc(g.name), p.x, p.y - 2, 0.5, 1);
+  });
+}
+function closeReading(){
+  if (!reading) return;
+  reading.el.remove(); reading = null; selLines.visible = false; linkLines.visible = false; dirty = true;
+}
+function placeReading(){
+  if (!reading) return;
+  const f = F[reading.i], p = proj(f.x, f.y1 + 1.2, f.z);
+  const scale = SHEET_W*pxPerUnitAt(f.x, f.y1, f.z)/sheetPx();
+  const el = reading.el;
+  const s = Math.abs(scale - 1) < 0.015 ? 1 : scale;   // at rest the sheet is at its own size, so the type is crisp
+  if (!reading.h) reading.h = el.offsetHeight;
+  const X = Math.round(p.x - sheetPx()/2), Y = Math.round(p.y - reading.h);
+  el.style.transform = `translate(${X}px, ${Y}px) scale(${s})`;
+  reading.box = {x: p.x - sheetPx()*s/2, y: p.y - reading.h*s, w: sheetPx()*s, h: reading.h*s};
+  el.style.zIndex = '2000';
+  el.style.display = p.ok && s > 0.05 ? '' : 'none';
+}
+
+/* ======================================================================= the plan and the clock in the corner */
+const planC = $('#plan'), clockC = $('#clock');
+let planScale = 1, planOff = [0,0];
+function sizeInset(){
+  const small = app.clientWidth < 760;
+  const pw = small ? 120 : 200, ph = Math.round(pw*DEP/W) + 4;
+  [planC, clockC].forEach(c => { c.style.height = ph + 'px'; c.height = ph*2; });
+  planC.style.width = pw + 'px'; planC.width = pw*2;
+  clockC.style.width = (small ? 28 : 40) + 'px'; clockC.width = (small?28:40)*2;
+  planScale = (pw*2 - 8)/W; planOff = [4, 4];
+  $('#plancap').style.display = small ? 'none' : '';
+}
+let planBase = null;
+function drawPlan(){
+  sizeInset();
+  const c = document.createElement('canvas'); c.width = planC.width; c.height = planC.height;
+  const g = c.getContext('2d'), s = planScale;
+  g.fillStyle = C.ground;
+  [ARCH, GARDEN].forEach(d => g.fillRect(planOff[0]+d.r[0]*s, planOff[1]+d.r[1]*s, d.r[2]*s, d.r[3]*s));
+  const kc = [C.words, C.code, C.data, C.pict];
+  F.forEach(f => { g.fillStyle = kc[f.k]; const w = Math.max(1, f.s*s); g.fillRect(planOff[0]+f.x*s - w/2, planOff[1]+f.z*s - w/2, w, w); });
+  g.strokeStyle = C['ink-3']; g.lineWidth = 1;
+  DS.forEach(d => { if (d.d === 2 || d.d === 1) g.strokeRect(planOff[0]+d.r[0]*s+.5, planOff[1]+d.r[1]*s+.5, d.r[2]*s, d.r[3]*s); });
+  planBase = c;
+}
+function drawInset(){
+  if (!planBase) return;
+  const g = planC.getContext('2d'), s = planScale;
+  g.clearRect(0,0,planC.width,planC.height); g.drawImage(planBase, 0, 0);
+  // the folder you are in
+  const d = DS[here];
+  if (here) { g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(planOff[0]+d.r[0]*s, planOff[1]+d.r[1]*s, d.r[2]*s, d.r[3]*s); }
+  // what you can see: the view's footprint on the ground plane at the height you are looking at
+  const vw = app.clientWidth, vh = app.clientHeight, pts = [];
+  const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0,1,0), -view.ty), hit = new THREE.Vector3();
+  [[0,0],[1,0],[1,1],[0,1]].forEach(([u,v]) => {
+    ray.setFromCamera({x:u*2-1, y:1-v*2}, camera);
+    if (ray.ray.intersectPlane(plane, hit) && hit.distanceTo(camera.position) < view.dist*6) pts.push([hit.x, hit.z]);
+    else { const dir = ray.ray.direction; pts.push([camera.position.x + dir.x*view.dist*6, camera.position.z + dir.z*view.dist*6]); }
+  });
+  g.save(); g.beginPath(); g.rect(0,0,planC.width,planC.height); g.clip();
+  g.fillStyle = C.ink; g.globalAlpha = 0.08; g.beginPath();
+  pts.forEach(([x,z],k) => { const X = planOff[0]+x*s, Y = planOff[1]+z*s; k ? g.lineTo(X,Y) : g.moveTo(X,Y); });
+  g.closePath(); g.fill(); g.globalAlpha = 1; g.strokeStyle = C.ink; g.lineWidth = 1.5; g.stroke();
+  // you: a dot and the direction you face
+  const cx = planOff[0]+camera.position.x*s, cz = planOff[1]+camera.position.z*s;
+  const tx = planOff[0]+view.tx*s, tz = planOff[1]+view.tz*s;
+  g.fillStyle = C.mark; g.beginPath(); g.arc(tx, tz, 4, 0, 7); g.fill();
+  g.restore();
+  // the clock: one tick per day, files first saved that day as a bar, the band you are looking at
+  const k = clockC.getContext('2d'), H = clockC.height, Wc = clockC.width;
+  k.clearRect(0,0,Wc,H);
+  const yToPx = y => H - 6 - (y/YMAX)*(H-12);
+  k.strokeStyle = C['ink-3']; k.lineWidth = 1; k.beginPath(); k.moveTo(Wc-6.5, yToPx(0)); k.lineTo(Wc-6.5, yToPx(YMAX)); k.stroke();
+  const maxB = Math.max(...bornDay);
+  for (let dd = 0; dd < nDays; dd++){
+    const y = yToPx(dd*24*HS);
+    k.fillStyle = C['ink-3']; k.fillRect(Wc-10, Math.round(y), 4, 1);
+    if (bornDay[dd]) { const b = Math.max(2, Math.sqrt(bornDay[dd]/maxB)*(Wc-16)); k.fillStyle = C.ink; k.fillRect(Wc-12-b, Math.round(y)-1, b, 2.5); }
+  }
+  const halfH = view.dist*Math.tan(vfov()/2)*VH/fullH();
+  const lo = yToPx(Math.max(0, view.ty - halfH)), hi = yToPx(Math.min(YMAX, view.ty + halfH));
+  k.fillStyle = C.ink; k.globalAlpha = 0.08; k.fillRect(0, hi, Wc, lo-hi); k.globalAlpha = 1;
+  if (CUT !== Infinity) { k.fillStyle = C.paper; k.globalAlpha = 0.7; k.fillRect(0, 0, Wc, yToPx(CUT)); k.globalAlpha = 1;
+    k.fillStyle = C.mark; k.fillRect(0, yToPx(CUT)-1, Wc, 2.5); }
+}
+function planToWorld(ev){
+  const r = planC.getBoundingClientRect();
+  const x = ((ev.clientX - r.left)*2 - planOff[0])/planScale, z = ((ev.clientY - r.top)*2 - planOff[1])/planScale;
+  return [x,z];
+}
+planC.addEventListener('click', ev => {
+  const [x,z] = planToWorld(ev);
+  let best = 0;
+  DS.forEach(d => { if (d.d <= 3 && x>=d.r[0] && x<=d.r[0]+d.r[2] && z>=d.r[1] && z<=d.r[1]+d.r[3] && d.d > DS[best].d) best = d.i; });
+  goDistrict(best);
+});
+let clockDrag = false, playing = null;
+function clockY(ev){
+  const r = clockC.getBoundingClientRect(), H = r.height;
+  return Math.max(0, Math.min(YMAX, (H - 3 - (ev.clientY - r.top))/(H - 6)*YMAX));
+}
+function setCut(y){
+  // snap to the end of a day, so the building stands as it did that evening
+  if (y === Infinity || y >= YMAX - 1) { CUT = Infinity; }
+  else { const d = Math.max(0, Math.min(nDays-1, dayOf(y/HS))); CUT = (DSTART[d+1] ?? (d+1)*24)*HS - 0.01; }
+  const lbl = $('#cutlbl');
+  if (CUT === Infinity) lbl.innerHTML = 'the building as it stands now<br><span>drag the strip below to see it on an earlier day</span>';
+  else { const d = dayOf(CUT/HS); const n = F.filter(f => f.y0 <= CUT).length;
+    lbl.innerHTML = `as it stood on the evening of ${dayName(d)}, ${nf(n)} files<br><span>drag to the top for now</span>`; }
+  dirty = true; say(lbl.textContent);
+}
+clockC.addEventListener('pointerdown', ev => { stopPlay(); clockDrag = true; clockC.setPointerCapture(ev.pointerId); setCut(clockY(ev)); });
+clockC.addEventListener('pointermove', ev => { if (clockDrag) setCut(clockY(ev)); });
+clockC.addEventListener('pointerup', () => clockDrag = false);
+clockC.addEventListener('keydown', ev => {
+  const d = CUT === Infinity ? nDays : dayOf(CUT/HS);
+  if (ev.key === 'ArrowDown') { setCut(dayStart(Math.max(0, d-1))*HS + 1); ev.preventDefault(); ev.stopPropagation(); }
+  if (ev.key === 'ArrowUp') { setCut(d+1 >= nDays ? Infinity : dayStart(d+1)*HS + 1); ev.preventDefault(); ev.stopPropagation(); }
+});
+function stopPlay(){ if (playing) { cancelAnimationFrame(playing.raf); clearInterval(playing.iv); playing = null; $('#grow').textContent = '▶ watch it grow'; } }
+$('#grow').onclick = () => {
+  if (playing) return stopPlay();
+  $('#grow').textContent = '❚❚ stop';
+  const archiveDays = dayOf(ARCH_TOP/HS) + 1;
+  if (reduced) {   // no gliding: a day at a time
+    let d = 0; playing = {iv: setInterval(() => { setCut(dayStart(d)*HS + 1); d++; if (d > archiveDays) { stopPlay(); setCut(Infinity); } }, 350)};
+    return;
+  }
+  const t0 = performance.now(), ms = 9000;
+  const step = now => { const u = (now - t0)/ms; if (u >= 1) { stopPlay(); setCut(Infinity); return; }
+    setCut(u*(ARCH_TOP + 24*HS)); playing.raf = requestAnimationFrame(step); };
+  playing = {raf: requestAnimationFrame(step)};
+};
+
+/* ======================================================================= the key, drawn from the data */
+function buildKey(){
+  const H = F.find(f => f.p.endsWith('HANDOFF.md') && f.p.startsWith(D.archivePrefix)) || pillars[0];
+  const once = F.filter(f => f.tt.length === 1 && f.k === 0)[0];
+  const sizes = [100, 1e3, 1e4, 1e5, 1e6, 1e7];
+  const sq = b => { const f = Math.max(0, Math.min(1, (Math.log10(b)-2)/(Math.log10(5e7)-2))); return 18*(0.26+0.64*f); };
+  let sz = '<svg width="52" height="22" viewBox="0 0 52 22">';
+  let x = 0; sizes.slice(0,4).forEach(b => { const s = sq(b)*0.6; sz += `<rect x="${x}" y="${20-s}" width="${s}" height="${s}" fill="none" stroke="${C.ink}" stroke-width=".8"/>`; x += s + 3; });
+  sz += '</svg>';
+  // the pillar glyph: HANDOFF.md, with a ring at each of its changes
+  const ph = 66, ys = t => ph - (t/(H.tt[H.tt.length-1]))*(ph-4) ;
+  let pg = `<svg width="52" height="${ph+4}" viewBox="0 0 52 ${ph+4}"><rect x="20" y="${ys(H.tt[H.tt.length-1])}" width="10" height="${ph-ys(H.tt[H.tt.length-1])}" fill="${C.words}"/>`;
+  H.tt.slice(1).forEach(t => pg += `<line x1="17" x2="33" y1="${ys(t).toFixed(1)}" y2="${ys(t).toFixed(1)}" stroke="${C.ink}" stroke-width=".5"/>`);
+  pg += `<rect x="3" y="${ph-2}" width="10" height="2.5" fill="${C.words}"/></svg>`;
+  const sw = k => `<span style="display:inline-block;width:10px;height:10px;background:var(--${k});vertical-align:-1px;margin-right:4px"></span>`;
+  $('#keybody').innerHTML = `
+  <div class="row"><svg width="52" height="30" viewBox="0 0 52 30"><path d="M2 22 L26 28 L50 22 L26 16 Z" fill="${C.ground}" stroke="${C.rule}"/><rect x="21" y="19" width="5" height="3" fill="${C['ink-3']}"/><rect x="28" y="21" width="5" height="3" fill="${C['ink-3']}"/></svg>
+    <div><b>The ground is the map.</b> Every file owns one square of it; a folder is a block of squares with a street round it.</div></div>
+  <div class="row">${pg}<div><b>Up is time.</b> The ground is 11 September 2026; each day lifts one storey. A file is a block that starts the moment it was first saved and runs up to its last change, with a ring for every change between. A file saved once is a thin tile. The tall one drawn here is <b>${esc(H.name)}</b>: saved first on ${fmtDay(H.tt[0])}, then changed ${H.tt.length-1} times until ${fmtDay(H.tt[H.tt.length-1])}.</div></div>
+  <div class="row">${sz}<div><b>Wider is bigger.</b> Each step in width is ten times the bytes: 100 bytes, 1 KB, 10 KB, 100 KB, and on up to the largest, ${fmtBytes(Math.max(...F.map(f=>f.b)))}.</div></div>
+  <div class="row"><div style="line-height:1.7">${sw('words')}<br>${sw('code')}<br>${sw('data')}<br>${sw('pict')}</div>
+    <div><b>Colour says who a file is for.</b><br>writing, for people to read<br>programs, for the computer<br>what the computer wrote back<br>pictures and printed copies</div></div>
+  <div class="moves"><kbd>drag</kbd> turn · <kbd>scroll</kbd> or pinch: go nearer · <kbd>click</kbd> a block to read it, a folder to go to it · <kbd>Esc</kbd> step back out · <kbd>Home</kbd> the whole
+    <div class="views"><button id="vplan">look straight down: the map</button><button id="vside">look across: the time</button></div></div>`;
+  $('#vplan').onclick = () => { closeReading(); here = 0; focus = {type:'d', i:0}; updateCrumbs(); flyTo(fitBox(0, 0, 0, W, YMAX, DEP, 0, 1.53)); };
+  $('#vside').onclick = () => { closeReading(); here = 0; focus = {type:'d', i:0}; updateCrumbs(); flyTo(fitBox(0, 0, 0, W, YMAX, DEP, 0, 0.0)); };
+}
+$('#keytoggle').onclick = () => { chromeBoxes = null; dirty = true; const k = $('#key'); k.classList.toggle('open'); $('#keytoggle').setAttribute('aria-expanded', k.classList.contains('open')); };
+
+/* ======================================================================= pointing */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+let hover = -1;
+function pick(cx, cy){
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((cx - r.left)/r.width)*2-1, -((cy - r.top)/r.height)*2+1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObject(blocks, false)[0];
+  if (hit) return {file: solidIdx[hit.instanceId], point: hit.point};
+  const gh = ray.intersectObject(ghosts, false)[0];
+  if (gh) return {ghost: ghostIdx[gh.instanceId], point: gh.point};
+  const g = ray.intersectObject(grounds, false)[0];
+  if (g) return {ground: g.point, point: g.point};
+  const pl = new THREE.Plane(new THREE.Vector3(0,1,0), -view.ty), h = new THREE.Vector3();
+  if (ray.ray.intersectPlane(pl, h)) return {point: h};
+  return null;
+}
+function districtAt(x, z, maxDepth=99){
+  let best = 0;
+  DS.forEach(d => { if (d.d <= maxDepth && x>=d.r[0] && x<=d.r[0]+d.r[2] && z>=d.r[1] && z<=d.r[1]+d.r[3] && d.d > DS[best].d) best = d.i; });
+  return best;
+}
+function setHover(i){
+  if (i === hover) return;
+  hover = i; dirty = true;
+  canvas.classList.toggle('point', i >= 0);
+  if (i < 0) { hoverLines.visible = false; return; }
+  const f = F[i], y = f.y0 + 0.2;
+  // a hairline floor at that moment, the width of the archive, and a drop from the block to its square
+  const x0 = ARCH.r[0], z0 = ARCH.r[1], x1 = x0+ARCH.r[2], z1 = z0+ARCH.r[3];
+  const a = [x0,y,z0,x1,y,z0, x1,y,z0,x1,y,z1, x1,y,z1,x0,y,z1, x0,y,z1,x0,y,z0, f.x,0,f.z,f.x,f.y0,f.z];
+  if (view.dist < 900) a.fill(0, 0, 24);   // close up, only the drop to the ground; far off, also the floor of that moment
+  hoverArr.set(a); hoverGeo.attributes.position.needsUpdate = true; hoverGeo.computeBoundingSphere(); hoverLines.visible = true;
+}
+
+const pointers = new Map(); let dragMoved = 0, lastPinch = null, panMode = false;
+canvas.addEventListener('pointerdown', ev => {
+  canvas.setPointerCapture(ev.pointerId); canvas.focus({preventScroll:true});
+  pointers.set(ev.pointerId, {x:ev.clientX, y:ev.clientY});
+  dragMoved = 0; panMode = ev.button === 2 || ev.shiftKey || ev.ctrlKey; anim = null;
+  canvas.classList.add('drag');
+});
+canvas.addEventListener('contextmenu', ev => ev.preventDefault());
+canvas.addEventListener('pointermove', ev => {
+  const p = pointers.get(ev.pointerId);
+  if (!p) { // hover
+    const h = pick(ev.clientX, ev.clientY); setHover(h && h.file !== undefined ? h.file : -1); return;
+  }
+  const dx = ev.clientX - p.x, dy = ev.clientY - p.y; p.x = ev.clientX; p.y = ev.clientY;
+  dragMoved += Math.abs(dx) + Math.abs(dy);
+  if (pointers.size === 2) {
+    const [a,b] = [...pointers.values()];
+    const d = Math.hypot(a.x-b.x, a.y-b.y), mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
+    if (lastPinch) { zoomAt(lastPinch.d/d, mx, my); pan(mx - lastPinch.mx, my - lastPinch.my); }
+    lastPinch = {d, mx, my}; return;
+  }
+  if (panMode) pan(dx, dy);
+  else { view.yaw -= dx*0.0055; view.pitch = Math.max(0.0, Math.min(1.53, view.pitch + dy*0.0045)); dirty = true; }
+  if (focus.type === 'f' && dragMoved > 6) { closeReading(); focus = {type:'d', i:here}; updateCrumbs(); }
+});
+function endPointer(ev){
+  const was = pointers.get(ev.pointerId); pointers.delete(ev.pointerId); lastPinch = null;
+  canvas.classList.remove('drag');
+  if (was && dragMoved < 6 && pointers.size === 0) {
+    const h = pick(ev.clientX, ev.clientY);
+    if (h && h.file !== undefined) goFile(h.file);
+    else if (h && h.ghost !== undefined) goDistrict(F[h.ghost].d);
+    else if (h && h.ground) {
+      // go one level deeper than where you are, towards the place you clicked
+      const target = districtAt(h.ground.x, h.ground.z);
+      const ch = chain(target); const next = ch[Math.min(ch.length-1, chain(here).length)] ?? target;
+      goDistrict(next);
+    }
+    else goUp();
+  }
+}
+canvas.addEventListener('pointerup', endPointer); canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('pointerleave', () => setHover(-1));
+function pan(dx, dy){
+  const ppu = pxPerUnitAt(view.tx, view.ty, view.tz);
+  const rx = Math.cos(view.yaw), rz = -Math.sin(view.yaw);   // screen right, on the ground
+  const fx = -Math.sin(view.yaw), fz = -Math.cos(view.yaw);  // away from you, on the ground
+  if (view.pitch < 0.5) { view.tx -= (dx*rx)/ppu; view.tz -= (dx*rz)/ppu; view.ty = Math.max(0, Math.min(YMAX, view.ty + dy/ppu)); }
+  else { view.tx -= (dx*rx - dy*fx/Math.sin(view.pitch))/ppu; view.tz -= (dx*rz - dy*fz/Math.sin(view.pitch))/ppu; }
+  if (focus.type === 'f') { closeReading(); focus = {type:'d', i:here}; updateCrumbs(); }
+  dirty = true; userMoved = true;
+}
+function zoomAt(k, cx, cy){
+  const nd = Math.max(25, Math.min(9000, view.dist*k));
+  const h = pick(cx, cy);
+  if (h && h.point && k < 1) {   // go towards what is under the pointer
+    const u = 1 - nd/view.dist;
+    view.tx += (h.point.x - view.tx)*u; view.ty += (h.point.y - view.ty)*u; view.tz += (h.point.z - view.tz)*u;
+  } else if (k > 1) { // drift back towards the middle of the whole as you leave
+    const u = Math.min(1, (nd - view.dist)/Math.max(nd, 1))*0.5;
+    view.tx += (ROOT.r[2]/2 - view.tx)*u*0.3; view.tz += (ROOT.r[3]/2 - view.tz)*u*0.3; view.ty += (YMAX*0.42 - view.ty)*u*0.3;
+  }
+  view.dist = nd; anim = null; userMoved = true;
+  if (focus.type === 'f') { closeReading(); focus = {type:'d', i:here}; }
+  dirty = true;
+}
+canvas.addEventListener('wheel', ev => { ev.preventDefault(); zoomAt(Math.exp(ev.deltaY*(ev.deltaMode?0.05:0.0016)), ev.clientX, ev.clientY); }, {passive:false});
+layer.addEventListener('wheel', ev => { ev.preventDefault(); zoomAt(Math.exp(ev.deltaY*(ev.deltaMode?0.05:0.0016)), ev.clientX, ev.clientY); }, {passive:false});
+
+window.addEventListener('keydown', ev => {
+  if (ev.target.closest && ev.target.closest('.sheet .bd') && /^(ArrowUp|ArrowDown|PageUp|PageDown| )$/.test(ev.key)) return;
+  const k = ev.key;
+  if (k === 'Escape' || k === 'Backspace') { goUp(); ev.preventDefault(); }
+  else if (k === 'Home' || k === '0') goDistrict(0);
+  else if (k === 'ArrowLeft') { view.yaw += 0.12; dirty = true; ev.preventDefault(); }
+  else if (k === 'ArrowRight') { view.yaw -= 0.12; dirty = true; ev.preventDefault(); }
+  else if (k === 'ArrowUp' && focus.type !== 'f') { view.pitch = Math.min(1.53, view.pitch + 0.08); dirty = true; ev.preventDefault(); }
+  else if (k === 'ArrowDown' && focus.type !== 'f') { view.pitch = Math.max(0.03, view.pitch - 0.08); dirty = true; ev.preventDefault(); }
+  else if (k === '+' || k === '=') zoomAt(0.8, VW/2 - SX, VH/2 + SY);
+  else if (k === '-' || k === '_') zoomAt(1.25, VW/2 - SX, VH/2 + SY);
+  else if (k === 'Enter') {
+    const h = pick(VW/2 - SX, VH/2 + SY);
+    if (hover >= 0) goFile(hover); else if (h && h.file !== undefined) goFile(h.file);
+    else { const i = districtAt(view.tx, view.tz); const ch = chain(i); goDistrict(ch[Math.min(ch.length-1, chain(here).length)] ?? i); }
+  }
+  else if ((k === ']' || k === '[') && focus.type === 'f') {
+    const f = F[focus.i]; const sib = DS[f.d].files.slice().sort((a,b)=>F[a].tt[0]-F[b].tt[0] || (F[a].p<F[b].p?-1:1));
+    const j = sib.indexOf(focus.i) + (k === ']' ? 1 : -1); if (sib[j] !== undefined) goFile(sib[j]);
+  }
+});
+function say(s){ $('#live').textContent = s; }
+
+/* ======================================================================= loop */
+function resize(){
+  const w = app.clientWidth, h = app.clientHeight;
+  VW = w; VH = h; SX = w >= 760 ? 150 : 0; SY = w >= 760 ? 34 : 30;
+  renderer.setSize(w, h, false);
+  sizeInset(); drawPlan(); chromeBoxes = null; dirty = true;
+}
+let lastHere = -1;
+function tick(now){
+  stepAnim(now);
+  if (dirty) {
+    dirty = !!anim;
+    applyView(); updatePole();
+    if (!anim && userMoved) { updateHereFromView(); userMoved = false; }
+    if (focus.type === 'f') setSolid(0, [focus.i, ...(LINKS_FROM.get(focus.i)||[]), ...(LINKS_TO.get(focus.i)||[])]); else setSolid(here);
+    renderer.render(scene, camera);
+    drawLabels(); placeReading(); drawInset();
+  }
+  requestAnimationFrame(tick);
+}
+new ResizeObserver(resize).observe(app);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+new MutationObserver(paint).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+resize(); paint(); setCut(Infinity);
+Object.assign(view, districtView(ROOT)); updateCrumbs();
+document.fonts && document.fonts.ready.then(() => { sizeCache.clear(); chromeBoxes = null; peeks.forEach(e => e._hhs = {}); dirty = true; });
+requestAnimationFrame(tick);
+window.__surface = {drawLabels, buildMask, drawTagsAndPeeks: () => drawTagsAndPeeks(), proj, pxPerUnitAt, goFile, goDistrict, view, F, DS, flyTo, setHover: i => setHover(i), dirtyNow: () => dirty = true};
+})();
+</script>

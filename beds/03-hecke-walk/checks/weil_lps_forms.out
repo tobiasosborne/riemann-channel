@@ -1,0 +1,13 @@
+PASS finite Steinberg character projector: 4.999999999999996
+PASS Steinberg projection 20.a: 1.2739347580147955e-15
+PASS same N=5 sign=1 subspace at all 19 primes, curve 20.a: rank=2 residual=1.42e-12; first five [6, 6, 2, -6, 6]
+PASS Steinberg projection 40.a: 1.5406808445050382e-15
+PASS same N=5 sign=1 subspace at all 19 primes, curve 40.a: rank=3 residual=1.59e-12; first five [-2, -6, -2, -6, 6]
+PASS Steinberg projection 200.b: 1.7134154245241319e-15
+PASS same N=5 sign=1 subspace at all 19 primes, curve 200.b: rank=3 residual=1.97e-13; first five [2, 2, -10, 6, 6]
+PASS same N=5 sign=-1 subspace at all 19 primes, curve 200.b: rank=3 residual=3.73e-13; first five [2, 2, -10, 6, 6]
+PASS four twisted full power sums minus powers plus degree correction: residual=3.76e-16, omitted nonsplit square difference=0.346233+0.119762j
+PASS GKLS tilted mode: R=24.604974, decay=24.866501, residual=1.03e-14
+PASS critical square background, sqrt(x)=200: square=-3.189252, prime background=2.918631
+PASS critical square background, sqrt(x)=1000: square=-4.840340, prime background=4.456546
+PASS critical square background, sqrt(x)=4000: square=-6.218450, prime background=5.817469

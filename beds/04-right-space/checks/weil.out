@@ -1,0 +1,56 @@
+PASS reflected convolution x=4.0 u=0.5 residual=0
+PASS reflected convolution x=4.0 u=1.0 residual=1.1e-16
+PASS reflected convolution x=4.0 u=2.0 residual=1.1e-16
+PASS reflected convolution x=4.0 u=4.0 residual=0
+PASS reflected convolution x=4.0 u=8.0 residual=0
+PASS one-sided completion Mellin 3.510833468576701e-16
+PASS reflected convolution x=31.5 u=0.5 residual=2.2e-16
+PASS reflected convolution x=31.5 u=1.0 residual=1.1e-16
+PASS reflected convolution x=31.5 u=2.0 residual=1.1e-16
+PASS reflected convolution x=31.5 u=31.5 residual=5.6e-17
+PASS reflected convolution x=31.5 u=63.0 residual=0
+PASS one-sided completion Mellin 4.002966042486721e-16
+PASS reflected convolution x=256.0 u=0.5 residual=0
+PASS reflected convolution x=256.0 u=1.0 residual=0
+PASS reflected convolution x=256.0 u=2.0 residual=0
+PASS reflected convolution x=256.0 u=256.0 residual=6.9e-18
+PASS reflected convolution x=256.0 u=512.0 residual=0
+PASS one-sided completion Mellin 4.965068306494546e-16
+PASS root scan and missing mass q=1 roots=29 first=14.13472514173 B=0.0461914179 uncovered=0.01199088
+PASS explicit formula q=1 x=4.0 prime=0.264837819 centered=0.455759123 tail_error=0.00060511201 budget=0.0059954404
+PASS square and coefficient bound q=1 W_partial=0.043651728 scaled coefficient=-0.000901057
+PASS explicit formula q=1 x=31.5 prime=1.930145546 centered=0.057373665 tail_error=0.00017333565 budget=0.0021364651
+PASS square and coefficient bound q=1 W_partial=0.037565550 scaled coefficient=-0.006396217
+PASS explicit formula q=1 x=256.0 prime=3.974657395 centered=0.006695615 tail_error=1.9590971e-05 budget=0.00074943005
+PASS square and coefficient bound q=1 W_partial=0.035262115 scaled coefficient=-0.007423859
+PASS explicit formula q=1 x=1000.0 prime=5.332070527 centered=0.001530913 tail_error=2.3761807e-05 budget=0.00037918495
+PASS square and coefficient bound q=1 W_partial=0.034896188 scaled coefficient=-0.010458455
+PASS root scan and missing mass q=7 roots=59 first=4.47573828373 B=0.2552359783 uncovered=0.01822749
+PASS explicit formula q=7 x=4.0 prime=0.081735771 centered=0.097371461 tail_error=0.00052631544 budget=0.009113743
+PASS square and coefficient bound q=7 W_partial=0.264070624 scaled coefficient=0.032189992
+PASS explicit formula q=7 x=31.5 prime=-0.013631270 centered=0.002004420 tail_error=8.929414e-05 budget=0.003247667
+PASS square and coefficient bound q=7 W_partial=0.268133791 scaled coefficient=-0.066230759
+PASS explicit formula q=7 x=256.0 prime=-0.004320405 centered=0.011315285 tail_error=7.5055094e-05 budget=0.0011392179
+PASS square and coefficient bound q=7 W_partial=0.218981923 scaled coefficient=0.151619069
+PASS explicit formula q=7 x=1000.0 prime=-0.014252088 centered=0.001383602 tail_error=7.1526436e-06 budget=0.00057640372
+PASS square and coefficient bound q=7 W_partial=0.235398696 scaled coefficient=0.029200554
+PASS signed R, not a positive functional x=4.0 R=0.358387662 R_from_zeros=0.358466458 budget=0.015109183 signed square=-0.220418896
+PASS signed R, not a positive functional x=31.5 R=0.055369245 R_from_zeros=0.055106615 budget=0.0053841322 signed square=-0.230568242
+PASS signed R, not a positive functional x=256.0 R=-0.004619670 R_from_zeros=-0.004525024 budget=0.0018886479 signed square=-0.183719808
+PASS signed R, not a positive functional x=1000.0 R=0.000147311 R_from_zeros=0.000130702 budget=0.00095558866 signed square=-0.200502507
+PASS imprimitive missing powers (4.0, -0.17328679513998632j, (-0-0.17328679513998632j))
+PASS one-sided factorization (0.2, 0.8)
+PASS one-sided factorization (0.8, 0.19999999999999996)
+PASS one-sided factorization (1.4, 0.0)
+PASS even trivial-zero finite part (4.0, 0.17157359027913585)
+PASS imprimitive missing powers (31.5, (0.12996509635498976-0.25993019270997947j), (0.12996509635498973-0.25993019270997947j))
+PASS one-sided factorization (0.2, 0.8)
+PASS one-sided factorization (0.8, 0.19999999999999996)
+PASS one-sided factorization (1.4, 0.0)
+PASS even trivial-zero finite part (31.5, 0.0873011919308313)
+PASS imprimitive missing powers (256.0, (0.1380879148771766-0.27617582975435306j), (0.1380879148771766-0.2761758297543532j))
+PASS one-sided factorization (0.2, 0.8)
+PASS one-sided factorization (0.8, 0.19999999999999996)
+PASS one-sided factorization (1.4, 0.0)
+PASS even trivial-zero finite part (256.0, 0.018926474392412667)
+PASS fixed-space star norm prime slack=9.8431316054 known offset=9.5439993260 truncated squared distances=0.2684692968 omitted budget=0.06252316

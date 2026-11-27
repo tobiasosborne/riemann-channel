@@ -1,0 +1,892 @@
+<title>Section through the repository</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap');
+:root{
+  --paper:#fbfaf6; --paper-2:#f2f0e9; --ink:#1c1d21; --ink-2:#4e5057; --ink-3:#86888e;
+  --rule:#cfcfcc; --rule-2:#e5e4df;
+  --comp:#2f4c8c; --comp-deep:#253d73;
+  --writing:#bdb5a5; --code:#7186bb; --output:#cdd5e7;
+  --thread:#c4452a; --thread-deep:#a3361e; --thread-tint:#f7e1d8;
+  --fade:0.16; --overprint:multiply;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#14161a; --paper-2:#1b1e23; --ink:#ebe7df; --ink-2:#b8b5ad; --ink-3:#7f7e79;
+  --rule:#3b3e44; --rule-2:#272a30;
+  --comp:#93ade6; --comp-deep:#adc2f0;
+  --writing:#6e675b; --code:#4d6297; --output:#323c54;
+  --thread:#f0866a; --thread-deep:#f5a088; --thread-tint:#3f2620;
+  --fade:0.2; --overprint:screen;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#14161a; --paper-2:#1b1e23; --ink:#ebe7df; --ink-2:#b8b5ad; --ink-3:#7f7e79;
+  --rule:#3b3e44; --rule-2:#272a30;
+  --comp:#93ade6; --comp-deep:#adc2f0;
+  --writing:#6e675b; --code:#4d6297; --output:#323c54;
+  --thread:#f0866a; --thread-deep:#f5a088; --thread-tint:#3f2620;
+  --fade:0.2; --overprint:screen;
+  color-scheme:dark }
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 'Source Serif 4',Georgia,serif;overflow:hidden}
+#app{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:100%}
+#stage{position:relative;min-width:0;min-height:0;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab}
+#cv:active{cursor:grabbing}
+#cv:focus-visible{box-shadow:inset 0 0 0 2px var(--rule)}
+#head{position:absolute;top:0;left:0;right:0;padding:10px max(16px,env(safe-area-inset-left,0px)) 7px;background:color-mix(in srgb, var(--paper) 88%, transparent);
+  font:500 12.5px/1.3 'IBM Plex Sans Condensed',sans-serif;color:var(--ink-2);pointer-events:none;display:flex;gap:6px;flex-wrap:wrap;align-items:baseline}
+#head button{pointer-events:auto}
+.crumb{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.crumb:hover{color:var(--ink)}
+.crumb.here{color:var(--ink);text-decoration:none;cursor:default}
+.sep{color:var(--ink-3)}
+#mini{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:14px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;display:none}
+#hint{position:absolute;right:16px;bottom:12px;font:400 11.5px/1.3 'IBM Plex Sans Condensed',sans-serif;color:var(--ink-3);pointer-events:none;text-align:right}
+#margin{overflow:auto;border-left:1px solid var(--rule);padding:22px max(16px,env(safe-area-inset-right,0px)) 40px 22px;background:var(--paper)}
+#margin h1{font:400 26px/1.15 'Source Serif 4',serif;font-variation-settings:'opsz' 48;margin:0 0 10px;letter-spacing:-0.005em}
+#margin h2{font:600 11.5px/1.3 'IBM Plex Sans Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);margin:22px 0 8px;font-variant:all-small-caps;font-size:14px;text-transform:none;letter-spacing:.07em}
+#margin p{margin:0 0 10px}
+.lede{font-size:16px;line-height:1.5}
+.small{font-size:13px;color:var(--ink-2)}
+.lab{font:400 12.5px/1.35 'IBM Plex Sans Condensed',sans-serif;color:var(--ink-2)}
+.mono{font:400 12px/1.5 'IBM Plex Mono',monospace}
+.idline{font:400 12px/1.4 'IBM Plex Mono',monospace;color:var(--ink-2);word-break:break-all}
+.statement{font-size:18px;line-height:1.45;font-variation-settings:'opsz' 20;margin:8px 0 6px}
+.tex{font-size:14.5px;line-height:1.5;color:var(--ink);border-top:1px solid var(--rule-2);padding-top:10px;margin-top:12px;overflow-wrap:anywhere}
+.tex .env{font:600 12.5px/1.3 'IBM Plex Sans Condensed',sans-serif;color:var(--ink-2);display:block;margin:8px 0 4px}
+.tex code,.small code{font:400 12px 'IBM Plex Mono',monospace;color:var(--ink-2)}
+.tex math{font-size:1.04em}
+.tex math[display="block"]{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:4px 0}
+pre.file{white-space:pre-wrap;overflow-wrap:anywhere;font:400 11.5px/1.5 'IBM Plex Mono',monospace;color:var(--ink);background:var(--paper-2);padding:10px 12px;margin:8px 0;max-height:none}
+pre.file.prose{font:400 14px/1.5 'Source Serif 4',serif}
+.cut{font:italic 400 12.5px/1.4 'Source Serif 4',serif;color:var(--ink-3)}
+ul.walk{list-style:none;padding:0;margin:0}
+ul.walk li{margin:0}
+ul.walk button{display:grid;grid-template-columns:18px 1fr;gap:6px;align-items:start;width:100%;text-align:left;background:none;border:0;padding:4px 2px;color:var(--ink);font:inherit;font-size:13.5px;line-height:1.35;cursor:pointer;border-top:1px solid var(--rule-2)}
+ul.walk button:hover,ul.walk button:focus-visible{background:var(--paper-2);outline:none}
+ul.walk .meta{display:block;font:400 11px/1.3 'IBM Plex Mono',monospace;color:var(--ink-3);word-break:break-all}
+.more{font:400 12.5px 'IBM Plex Sans Condensed',sans-serif;color:var(--ink-3);padding:4px 2px}
+.key{display:grid;grid-template-columns:44px 1fr;gap:7px 10px;align-items:center;font-size:13.5px;line-height:1.35}
+.key svg{display:block}
+.nums{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13.5px}
+.nums b{font:500 13.5px 'IBM Plex Sans Condensed',sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.rule{border-top:1px solid var(--rule);margin:16px 0}
+.kbd{font:500 11.5px 'IBM Plex Mono',monospace;border:1px solid var(--rule);padding:0 4px;color:var(--ink-2)}
+.thr{color:var(--thread-deep)}
+.btnrow{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 0}
+.textbtn{background:none;border:0;padding:0;font:500 12.5px 'IBM Plex Sans Condensed',sans-serif;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px;cursor:pointer}
+.textbtn:hover{color:var(--ink)}
+@media (max-width:820px){
+  #app{grid-template-columns:100%;grid-template-rows:minmax(0,58%) minmax(0,42%)}
+  #margin{border-left:0;border-top:1px solid var(--rule);padding:16px max(16px,env(safe-area-inset-right,0px)) 30px max(16px,env(safe-area-inset-left,0px))}
+  #margin h1{font-size:21px}
+  #hint{display:none}
+}
+</style>
+
+<div id="app">
+  <div id="stage">
+    <canvas id="cv" tabindex="0" aria-label="A section through the repository. Arrow keys walk the dependencies of the selected result; Escape returns to the whole."></canvas>
+    <div id="head"></div>
+    <canvas id="mini" width="10" height="10" aria-label="Where you are in the whole; click to go there"></canvas>
+    <div id="hint">drag to move · scroll or pinch to zoom · click a brick · <span class="kbd">Esc</span> back to the whole</div>
+  </div>
+  <aside id="margin" aria-live="polite"></aside>
+</div>
+
+<script id="data" type="application/json">/*DATA*/null</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+(function(){
+'use strict';
+const D = JSON.parse(document.getElementById('data').textContent);
+const N = D.nodes, C = D.cols;
+const BW = D.brick[0], BH = D.brick[1];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ------------------------------------------------------------------ adjacency
+const downR = N.map(()=>[]), upR = N.map(()=>[]);       // results: rests on / rested on by
+const outF = N.map(()=>[]), inF = N.map(()=>[]);        // files: mentions / mentioned by; results→files
+for (const [a,b,k] of D.links){
+  if (k===0){ downR[a].push(b); upR[b].push(a); }
+  else { outF[a].push(b); inF[b].push(a); }
+}
+const colNodes = C.map(()=>[]);
+N.forEach((n,i)=>colNodes[n.c].push(i));
+C.forEach((c,ci)=>{ c.i = ci; });
+
+// ------------------------------------------------------------------ tokens (the canvas reads the page's colours)
+let T = {};
+function readTokens(){
+  const cs = getComputedStyle(document.documentElement);
+  for (const k of ['paper','paper-2','ink','ink-2','ink-3','rule','rule-2','comp','writing','code','output','thread','thread-tint'])
+    T[k] = cs.getPropertyValue('--'+k).trim();
+  T.fade = parseFloat(cs.getPropertyValue('--fade')) || 0.16;
+  T.over = cs.getPropertyValue('--overprint').trim() || 'multiply';
+  mini.dirty = true;
+}
+
+// ------------------------------------------------------------------ wrapping the long section into lines
+// Python laid the section out as one long line (columns side by side). Here it is broken into
+// several lines, like lines of text, chosen to fill the window; each line has its own ground.
+const SKY = 5.5, UNDER = 3.2, LINEGAP = 2.2;   // world units kept for labels above and below
+let lines = [], world = {w:0,h:0};
+function wrap(cw, ch){
+  const total = C.reduce((s,c)=>s+c.w+1.2,0);
+  let best=null;
+  for (let n=1;n<=16;n++){
+    const target = total/n*1.04;
+    const L = []; let cur=null;
+    C.forEach((c,ci)=>{
+      const gap = cur && cur.cols.length ? (c.k!=='sec'||C[ci-1].k!=='sec'?3:1.2) : 0;
+      if (!cur || (cur.w + gap + c.w > target && cur.cols.length)){ cur={cols:[],w:0,top:0,bot:0}; L.push(cur); }
+      const g = cur.cols.length ? gap : 0;
+      cur.cols.push({ci, dx:cur.w+g}); cur.w += g + c.w;
+      cur.top = Math.min(cur.top, c.top); cur.bot = Math.max(cur.bot, c.bot);
+    });
+    const W = Math.max(...L.map(l=>l.w));
+    const H = L.reduce((s,l)=>s+(-l.top+SKY)+(l.bot+UNDER),0) + LINEGAP*(L.length-1);
+    const k = Math.min(cw/W, ch/H);
+    if (!best || k>best.k*1.0001) best={k,L,W,H};
+  }
+  lines = best.L; world = {w:best.W, h:best.H};
+  let y=0;
+  lines.forEach((l,li)=>{
+    l.y0 = y; l.ground = y + (-l.top+SKY); y = l.ground + l.bot + UNDER + LINEGAP;
+    for (const {ci,dx} of l.cols){ const c=C[ci]; c.line=li; c.sx=dx; c.gy=l.ground; }
+  });
+  for (const n of N){ const c=C[n.c]; n.X = n.x - c.x + c.sx; n.Y = n.y + c.gy; }
+  buildGrid();
+}
+
+// spatial index for pointing
+let grid=new Map(), GS=6;
+function buildGrid(){
+  grid = new Map();
+  N.forEach((n,i)=>{
+    const x0=Math.floor(n.X/GS), x1=Math.floor((n.X+n.w)/GS), y0=Math.floor(n.Y/GS), y1=Math.floor((n.Y+n.h)/GS);
+    for(let gx=x0;gx<=x1;gx++) for(let gy=y0;gy<=y1;gy++){ const k=gx+','+gy; if(!grid.has(k)) grid.set(k,[]); grid.get(k).push(i); }
+  });
+}
+function pick(wx, wy, slop){
+  let best=-1, bd=1e9;
+  const r = Math.ceil(slop/GS)+0;
+  const gx=Math.floor(wx/GS), gy=Math.floor(wy/GS);
+  for(let dx=-r-0;dx<=r;dx++) for(let dy=-r;dy<=r;dy++){
+    const cell = grid.get((gx+dx)+','+(gy+dy)); if(!cell) continue;
+    for (const i of cell){ const n=N[i];
+      const ddx = Math.max(n.X-wx,0,wx-(n.X+n.w)), ddy=Math.max(n.Y-wy,0,wy-(n.Y+n.h));
+      const d = Math.hypot(ddx,ddy); if (d<bd){bd=d;best=i;}
+    }
+  }
+  return bd<=slop ? best : -1;
+}
+function columnAt(wx, wy){
+  for (const c of C){ const l=lines[c.line];
+    if (wx>=c.sx-0.6 && wx<=c.sx+c.w+0.6 && wy>=l.y0 && wy<=l.ground+l.bot+UNDER) return c.i; }
+  return -1;
+}
+
+// ------------------------------------------------------------------ canvas and camera
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const mini = document.getElementById('mini'), mctx = mini.getContext('2d');
+const stage = document.getElementById('stage');
+const head = document.getElementById('head');
+let W=0,H=0,DPR=1, fitK=1;
+let tf = d3.zoomIdentity;
+const zoom = d3.zoom().scaleExtent([0.5, 600]).on('zoom', e=>{ tf=e.transform; requestDraw(); updateHead(); });
+const sel = d3.select(cv).call(zoom).on('dblclick.zoom', null);
+
+function fitTransform(){
+  const pad = Math.max(14, Math.min(W,H)*0.03), top = (head.offsetHeight||30) + 8;
+  const k = Math.min((W-2*pad)/world.w, (H-pad-top)/world.h);
+  fitK = k;
+  return d3.zoomIdentity.translate((W-world.w*k)/2, top + (H-top-pad-world.h*k)/2).scale(k);
+}
+function resize(first){
+  const r = stage.getBoundingClientRect();
+  DPR = Math.min(2, window.devicePixelRatio||1);
+  W = Math.max(50, r.width); H = Math.max(50, r.height);
+  cv.width = Math.round(W*DPR); cv.height = Math.round(H*DPR);
+  const keepSel = selected;
+  wrap(W-28, H-50);
+  zoom.scaleExtent([fitTransform().k*0.6, 600]);
+  zoom.translateExtent([[-world.w*0.25, -world.h*0.25],[world.w*1.25, world.h*1.25]]);
+  sel.call(zoom.transform, fitTransform());
+  mini.dirty = true;
+  if (keepSel>=0) setSelected(keepSel, false);
+  requestDraw();
+}
+
+let raf=0;
+function requestDraw(){ if(!raf) raf=requestAnimationFrame(()=>{raf=0; draw();}); }
+
+// ------------------------------------------------------------------ state: the one thread being followed
+let marked=-1, selected=-1, hover=-1, thread=null, hoverThread=null, came=null;
+function computeThread(i){
+  if (i<0) return null;
+  const n=N[i], on=new Set([i]), edges=[], down=new Set(), up=new Set(), files=new Set();
+  if (n.t==='r'){
+    const st=[i];                                      // everything beneath
+    while(st.length){ const a=st.pop(); for(const b of downR[a]){ edges.push([a,b,0]); if(!down.has(b)){down.add(b); st.push(b);} } }
+    const su=[i];                                      // everything above
+    while(su.length){ const a=su.pop(); for(const b of upR[a]){ edges.push([b,a,0]); if(!up.has(b)){up.add(b); su.push(b);} } }
+    for (const f of outF[i]){ files.add(f); edges.push([i,f,2]);
+      for (const g of outF[f]) if(N[g].t==='f'){ files.add(g); edges.push([f,g,1]); } }
+  } else {
+    for (const g of outF[i]){ files.add(g); edges.push([i,g,1]); }
+    for (const g of inF[i]){ (N[g].t==='r'?up:files).add(g); edges.push([g,i,N[g].t==='r'?2:1]); }
+  }
+  for (const s of [down,up,files]) for (const x of s) on.add(x);
+  return {i,on,edges,down,up,files};
+}
+function setSelected(i, fly){
+  selected=i; thread=computeThread(i); renderMargin(); updateHead(); requestDraw();
+  if (fly && i>=0) flyTo(i);
+}
+
+// ------------------------------------------------------------------ camera moves
+function flyToRect(x0,y0,x1,y1, maxK){
+  const pad=40, top=40;
+  let k = Math.min((W-2*pad)/Math.max(x1-x0,0.01), (H-pad-top)/Math.max(y1-y0,0.01));
+  k = Math.min(k, maxK||600);
+  const t = d3.zoomIdentity.translate(W/2 - k*(x0+x1)/2, top/2 + H/2 - k*(y0+y1)/2).scale(k);
+  sel.transition().duration(reduce?0:750).ease(d3.easeCubicInOut).call(zoom.transform, t);
+}
+function readingK(){ return Math.min(Math.max(220, W*0.5), 460)/BW; }
+function flyTo(i){
+  const n=N[i];
+  // keep the reader oriented: if the thread is small, show the whole thread; if already close, read
+  const k = readingK();
+  const cx=n.X+n.w/2, cy=n.Y+n.h/2;
+  const vw=W/k, vh=H/k;
+  flyToRect(cx-vw/2, cy-vh/2, cx+vw/2, cy+vh/2, k);
+}
+function flyThread(i){
+  const th=computeThread(i); let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for (const j of th.on){ const n=N[j]; x0=Math.min(x0,n.X); y0=Math.min(y0,n.Y); x1=Math.max(x1,n.X+n.w); y1=Math.max(y1,n.Y+n.h); }
+  flyToRect(x0-2,y0-2,x1+2,y1+2, readingK()*0.45);
+}
+function flyCol(ci){
+  const c=C[ci], l=lines[c.line];
+  flyToRect(c.sx-1, c.gy+c.top-3, c.sx+c.w+1, c.gy+Math.max(c.bot,2)+2);
+}
+function flyWhole(){ sel.transition().duration(reduce?0:650).ease(d3.easeCubicInOut).call(zoom.transform, fitTransform()); }
+
+// ------------------------------------------------------------------ drawing
+const FILLS = ['writing','code','output'];
+let HAIR = /hair/.test(location.hash);
+// a file's tone: how many steps of mention lie between it and the lab book (paler = further; never reached = palest)
+const TONE = [1,1,0.86,0.72,0.6,0.52,0.52,0.52,0.52,0.42];
+function brickStyle(n){
+  // proved: solid ink · computed: solid blue · given: open outline · unfinished: half tone · false: struck
+  switch(n.fill){
+    case 'solid': return {fill:T.ink};
+    case 'computed': return {fill:T.comp};
+    case 'given': return {fill:T.paper, stroke:T.ink};
+    case 'open': return {fill:T['ink-3'], stroke:null};
+    case 'false': return {fill:T.paper, stroke:T.ink, strike:true};
+  }
+  return {fill:T.ink};
+}
+function sx(x){ return tf.applyX(x); } function sy(y){ return tf.applyY(y); }
+
+function draw(){
+  const k=tf.k;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.fillStyle=T.paper; ctx.fillRect(0,0,W,H);
+  const vx0=tf.invertX(0)-4, vx1=tf.invertX(W)+4, vy0=tf.invertY(0)-4, vy1=tf.invertY(H)+4;
+  const active = hoverThread || thread;
+  const dim = !!active;
+  const z = k/fitK;   // how far in we are, relative to the whole
+
+  // ground lines, section ticks, layer hairlines
+  ctx.lineWidth=1;
+  for (const l of lines){
+    if (l.ground < vy0-60 || l.y0 > vy1+60) continue;
+    for (const {ci} of l.cols){
+      const c=C[ci]; if (c.sx > vx1 || c.sx+c.w < vx0) continue;
+      const gy=sy(c.gy);
+      ctx.strokeStyle = c.k==='sec' ? T.ink : T['ink-3'];
+      ctx.lineWidth = c.k==='sec' ? Math.max(1, Math.min(2.2, k*0.09)) : 1;
+      if (c.k!=='sec') ctx.setLineDash([2,3]);
+      ctx.beginPath(); ctx.moveTo(sx(c.sx), gy); ctx.lineTo(sx(c.sx+c.w), gy); ctx.stroke();
+      ctx.setLineDash([]);
+      // end ticks of each section
+      ctx.strokeStyle=T['ink-3']; ctx.lineWidth=1;
+      const tk=Math.min(5, Math.max(2, k*0.35));
+      ctx.beginPath(); ctx.moveTo(sx(c.sx), gy-tk); ctx.lineTo(sx(c.sx), gy+tk); ctx.moveTo(sx(c.sx+c.w), gy-tk); ctx.lineTo(sx(c.sx+c.w), gy+tk); ctx.stroke();
+      // layer boundaries under ground, as faint hairlines (written notes / code / raw output)
+      if (z>2.2){
+        ctx.strokeStyle=T['rule-2'];
+        for (const [L,a,b] of c.layers){ if (a<0.5) continue;
+          const yy=sy(c.gy+a-0.25); ctx.beginPath(); ctx.moveTo(sx(c.sx), yy); ctx.lineTo(sx(c.sx+c.w), yy); ctx.stroke(); }
+      }
+    }
+  }
+
+  // the thread runs behind every mark, so a slip being read is never crossed out
+  if (active) drawThread(active, hoverThread && hoverThread!==thread);
+
+  // files (below ground)
+  for (let i=0;i<N.length;i++){
+    const n=N[i]; if (n.t!=='f') continue;
+    if (n.X>vx1||n.X+n.w<vx0||n.Y>vy1||n.Y+n.h<vy0) continue;
+    const on = !dim || active.on.has(i);
+    ctx.globalAlpha = on ? TONE[C[n.c].k==='loose' ? 9 : Math.min(n.hop,9)] : T.fade;
+    ctx.fillStyle = T[FILLS[n.L]];
+    const x=sx(n.X), y=sy(n.Y), w=Math.max(0.6,n.w*k), h=Math.max(0.6,n.h*k);
+    if (n.w*k > 90 && h>40){
+      ctx.fillStyle=T.paper; ctx.fillRect(x,y,w,h);
+      ctx.fillStyle=T[FILLS[n.L]]; ctx.fillRect(x,y,w,Math.max(3,Math.min(7,h*0.04)));
+      ctx.strokeStyle=T[FILLS[n.L]]; ctx.lineWidth=1; ctx.strokeRect(x+0.5,y+0.5,w-1,h-1);
+    } else ctx.fillRect(x,y,w,h);
+    if (dim && active.on.has(i) && i!==active.i){ ctx.strokeStyle=T.thread; ctx.lineWidth=Math.max(1,Math.min(2,k*0.08)); ctx.strokeRect(x+0.5,y+0.5,w-1,h-1); }
+    if (n.w*k>40 && h>11) fileLabel(n,x,y,w,h, n.w*k > 90 && h>40);
+  }
+  ctx.globalAlpha=1;
+
+
+  // results (above ground)
+  const showStatement = BW*k > 150;
+  for (let i=0;i<N.length;i++){
+    const n=N[i]; if (n.t!=='r') continue;
+    if (n.X>vx1||n.X+n.w<vx0||n.Y>vy1||n.Y+n.h<vy0) continue;
+    const on = !dim || active.on.has(i);
+    ctx.globalAlpha = on ? 1 : T.fade;
+    const s=brickStyle(n);
+    const x=sx(n.X), y=sy(n.Y), w=Math.max(0.8,n.w*k), h=Math.max(0.6,n.h*k);
+    const lw = Math.max(0.75, Math.min(1.6, k*0.07));
+    if (BW*k > 46){            // close enough to read: bricks become paper slips with an ink edge
+      ctx.fillStyle = T.paper; ctx.fillRect(x,y,w,h);
+      ctx.fillStyle = s.fill===T.paper ? T.paper : s.fill;
+      ctx.fillRect(x, y, Math.max(3, Math.min(6, w*0.03)), h);       // the status bar down the left
+      ctx.strokeStyle = n.fill==='open'?T['ink-3']:T.ink; ctx.lineWidth=1;
+      if (n.fill==='given'||n.fill==='false') ctx.setLineDash([3,2]);
+      ctx.strokeRect(x+0.5,y+0.5,w-1,h-1); ctx.setLineDash([]);
+      brickLabel(n,x,y,w,h,showStatement);
+    } else {
+      ctx.fillStyle=s.fill; ctx.fillRect(x,y,w,h);
+      if (s.stroke){ ctx.strokeStyle=s.stroke; ctx.lineWidth=lw; ctx.strokeRect(x+lw/2,y+lw/2,w-lw,h-lw); }
+    }
+    if (s.strike){ ctx.strokeStyle=T.ink; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(x,y+h); ctx.lineTo(x+w,y); ctx.stroke(); }
+    if (dim && active.on.has(i)){
+      ctx.strokeStyle=T.thread; ctx.lineWidth = i===active.i ? Math.max(2, Math.min(3, k*0.16)) : Math.max(1.2, Math.min(2.2,k*0.1));
+      ctx.strokeRect(x-1,y-1,w+2,h+2);
+    }
+  }
+  ctx.globalAlpha=1;
+
+  // every reliance between two results, faint, where both ends are on the same line of the drawing
+  const hairA = HAIR ? 0.4 : Math.max(0, Math.min(0.55, (z-2.2)*0.25));
+  if (hairA>0){
+    ctx.save(); ctx.globalCompositeOperation=T.over; ctx.strokeStyle=T['ink-2']; ctx.globalAlpha = dim? hairA*0.15 : hairA; ctx.lineWidth=Math.min(1.2, 0.5+k*0.02);
+    ctx.beginPath();
+    for (const [a,b,kk] of D.links){ if (kk) continue; const A=N[a], B=N[b]; if (A.c!==B.c) continue;
+      const x1=sx(A.X+A.w/2), y1=sy(A.Y+A.h), x2=sx(B.X+B.w/2), y2=sy(B.Y);
+      if (Math.max(x1,x2)<0||Math.min(x1,x2)>W) continue;
+      if (A.c===B.c){ ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); }
+      else { const lift = Math.min(60, Math.abs(x2-x1)*0.18)+ (y1-y2); const top=Math.min(y1,y2)-lift; ctx.moveTo(x1,sy(A.Y)); ctx.bezierCurveTo(x1,top, x2,top, x2,sy(B.Y)); }
+    }
+    ctx.stroke(); ctx.restore();
+  }
+
+  labels(z, vx0, vx1, vy0, vy1);
+  if (marked>=0){ const n=N[marked]; const x=sx(n.X), y=sy(n.Y), w=Math.max(2,n.w*tf.k), h=Math.max(2,n.h*tf.k);
+    ctx.strokeStyle=T.thread; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(x+w/2, y+h/2, Math.max(w,h)/2+7, 0, Math.PI*2); ctx.stroke(); }
+  drawMini();
+}
+
+function drawThread(th, light){
+  const k=tf.k;
+  ctx.save();
+  ctx.globalCompositeOperation = T.over;
+  ctx.strokeStyle = T.thread;
+  const many = Math.max(1, Math.sqrt(th.edges.length/8));
+  ctx.lineWidth = light ? 1 : Math.max(0.9, Math.min(2, k*0.06)/many);
+  ctx.globalAlpha = light ? 0.7 : 0.85;
+  ctx.beginPath();
+  for (const [a,b] of th.edges){
+    const A=N[a], B=N[b];
+    // from the bottom of the thing that rests to the top of what it rests on
+    let x1=sx(A.X+A.w/2), y1=sy(A.Y+A.h), x2=sx(B.X+B.w/2), y2=sy(B.Y);
+    if (B.Y+B.h <= A.Y + 0.01 || (A.t==='f' && B.t==='f' && B.Y < A.Y)){ y1=sy(A.Y); y2=sy(B.Y+B.h); }
+    const dy = (y2-y1)*0.5 || 20;
+    ctx.moveTo(x1,y1); ctx.bezierCurveTo(x1,y1+dy, x2,y2-dy, x2,y2);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function ellipsize(s, maxw){
+  if (ctx.measureText(s).width<=maxw) return s;
+  let lo=0, hi=s.length;
+  while(lo<hi){ const m=(lo+hi+1)>>1; if (ctx.measureText(s.slice(0,m)+'…').width<=maxw) lo=m; else hi=m-1; }
+  return lo>0 ? s.slice(0,lo)+'…' : '';
+}
+function wrapText(s, maxw, maxLines){
+  const words = s.split(/\s+/), out=[]; let cur='';
+  for (const w of words){
+    const t = cur ? cur+' '+w : w;
+    if (ctx.measureText(t).width <= maxw) cur=t;
+    else { if (cur) out.push(cur); cur=w; if (out.length>=maxLines) break; }
+  }
+  if (out.length<maxLines && cur) out.push(cur);
+  if (out.length===maxLines && words.join(' ').length > out.join(' ').length) out[maxLines-1] = ellipsize(out[maxLines-1]+' …', maxw);
+  return out;
+}
+function brickLabel(n,x,y,w,h,full){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+  const pad = Math.max(8, w*0.045)+3;
+  ctx.fillStyle=T['ink-2']; ctx.textBaseline='top';
+  const fs = Math.min(12, Math.max(8.5, w*0.06));
+  ctx.font = `400 ${fs}px "IBM Plex Mono", monospace`;
+  ctx.fillText(ellipsize(n.id, w-pad-6), x+pad, y+Math.max(3,h*0.08));
+  if (full){
+    const fz = Math.max(11, Math.min(16.5, w/24));
+    ctx.font = `400 ${fz}px "Source Serif 4", Georgia, serif`;
+    ctx.fillStyle=T.ink;
+    const top = y+Math.max(3,h*0.08)+fs+6;
+    const maxLines = Math.max(1, Math.floor((y+h-top-6)/(fz*1.32)));
+    const L = wrapText(n.s, w-pad-10, maxLines);
+    L.forEach((t,j)=>ctx.fillText(t, x+pad, top+j*fz*1.32));
+  }
+  ctx.restore();
+}
+function fileLabel(n,x,y,w,h,full){
+  ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+  ctx.textBaseline='top';
+  const dark = n.L===1 || (n.L===2 && T.over==='screen') || (n.L===0 && T.over==='screen');
+  ctx.fillStyle = (n.L===1 && !full) ? T.paper : T.ink;
+  if (T.over==='screen') ctx.fillStyle = T.ink;
+  const fs = Math.min(12, Math.max(8.5, w*0.055));
+  ctx.font = `500 ${fs}px "IBM Plex Sans Condensed", sans-serif`;
+  const name = n.p.split('/').pop();
+  ctx.fillText(ellipsize(name, w-10), x+5, y+(full?8:3));
+  if (full && n.txt){
+    const fz = Math.max(8, Math.min(11, w/34));
+    ctx.font = `400 ${fz}px "IBM Plex Mono", monospace`;
+    ctx.globalAlpha = 0.85;
+    const lines = n.txt.split('\n'); const maxL = Math.floor((h-fs-10)/(fz*1.35));
+    for (let j=0;j<Math.min(maxL-1,lines.length);j++) ctx.fillText(ellipsize(lines[j].replace(/\t/g,'  '), w-10), x+5, y+fs+13+j*fz*1.35);
+  }
+  ctx.restore();
+}
+
+function labels(z, vx0, vx1, vy0, vy1){
+  const k=tf.k;
+  ctx.textBaseline='alphabetic';
+  // chapter titles above each line, with a hairline bracket over their sections
+  for (const l of lines){
+    const ly = sy(l.ground + l.top) ;
+    if (sy(l.ground) < -40 || sy(l.y0) > H+40) continue;
+    // group consecutive columns by chapter
+    const groups=[];
+    for (const {ci} of l.cols){
+      const c=C[ci];
+      const ch = c.k==='sec' ? D.chap.findIndex(h=>ci>=h.a && ci<=h.b) : -1;
+      const key = c.k==='sec' ? 'ch'+ch : c.k==='loose' ? 'loose' : c.k;
+      const g = groups[groups.length-1];
+      if (g && g.key===key){ g.b=ci; } else groups.push({key, a:ci, b:ci, ch});
+    }
+    for (const g of groups){
+      const A=C[g.a], B=C[g.b];
+      const x0=sx(A.sx), x1=sx(B.sx+B.w);
+      if (x1<0||x0>W) continue;
+      const top = Math.min(...l.cols.filter(o=>o.ci>=g.a&&o.ci<=g.b).map(o=>C[o.ci].top));
+      const yb = sy(l.ground + top) - Math.max(5, Math.min(14, k*0.9));
+      let text;
+      if (g.key.startsWith('ch')){ const h=D.chap[g.ch]; text = h.num+'  '+h.title; }
+      else if (g.key==='book') text='bookkeeping';
+      else if (g.key==='loose') text='files nothing in the lab book reaches, by folder';
+      else text='the garden: new work';
+      ctx.strokeStyle=T['ink-3']; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(x0+0.5, yb+4); ctx.lineTo(x0+0.5, yb); ctx.lineTo(x1-0.5, yb); ctx.lineTo(x1-0.5,yb+4); ctx.stroke();
+      const fs = Math.max(10.5, Math.min(14, 10+z*0.6));
+      ctx.font = `500 ${fs}px "IBM Plex Sans Condensed", sans-serif`;
+      ctx.fillStyle = g.key.startsWith('ch') ? T['ink'] : T['ink-2'];
+      const gi = groups.indexOf(g), nx = gi<groups.length-1 ? sx(C[groups[gi+1].a].sx)-8 : sx(l.w)+0;
+      const vis0=Math.max(x0,4), vis1=Math.min(Math.max(x1, nx), W-4);
+      let t = ctx.measureText(text).width <= vis1-vis0 ? text : (g.key.startsWith('ch') && ctx.measureText(D.chap[g.ch].num+'  '+D.chap[g.ch].title.slice(0,14)).width < vis1-vis0 ? ellipsize(text, vis1-vis0) : '');
+      if (!t && g.key.startsWith('ch') && ctx.measureText(D.chap[g.ch].num).width < vis1-vis0) t = D.chap[g.ch].num;
+      if (t) ctx.fillText(t, vis0, yb-4);
+    }
+    // section labels under the ground line
+    for (const {ci} of l.cols){
+      const c=C[ci]; const x0=sx(c.sx), w=c.w*k; if (x0>W||x0+w<0) continue;
+      const y = sy(c.gy) + Math.min(Math.max(12.5, k*1.55), Math.max(8, k*1.6));
+      if (c.k==='sec'){
+        if (w<14) continue;
+        const big = Math.min(26, Math.max(11.5, k*0.95));
+        ctx.font = w>140 ? (big>14 ? `400 ${big}px "Source Serif 4", Georgia, serif` : `500 11.5px "IBM Plex Sans Condensed", sans-serif`) : `500 ${Math.min(10, Math.max(8, k*2.4))}px "IBM Plex Sans Condensed", sans-serif`;
+        ctx.fillStyle=T['ink-2'];
+        const t = w>140 ? c.sub+'  '+c.label.replace(/--/g,'–') : c.sub;
+        const tt = w>140 ? ellipsize(t, w-2) : (ctx.measureText(t).width <= w-2 ? t : ''); if (!tt) continue;
+        ctx.fillText(tt, x0+1, y);
+      } else if (c.k==='loose' && w>26){
+        ctx.font = `400 ${w>90?11:9.5}px "IBM Plex Sans Condensed", sans-serif`;
+        ctx.fillStyle=T['ink-3'];
+        const t = ellipsize(c.label.replace(/^notes\//,''), w-2);
+        if (t) ctx.fillText(t, x0+1, y);
+      }
+    }
+  }
+}
+
+// ------------------------------------------------------------------ the whole, always in view (when zoomed in)
+function drawMini(){
+  const z = tf.k/fitK;
+  if (z < 1.7){ mini.style.display='none'; return; }
+  let mw = Math.min(220, W*0.36), mh = mw*world.h/world.w;
+  if (mh > H*0.24){ mh = H*0.24; mw = mh*world.w/world.h; }
+  if (mini.dirty || mini.width!==Math.round(mw*DPR)){
+    mini.width=Math.round(mw*DPR); mini.height=Math.round(mh*DPR);
+    mini.style.width=mw+'px'; mini.style.height=mh+'px';
+    const s = mw/world.w;
+    mctx.setTransform(DPR,0,0,DPR,0,0);
+    mctx.fillStyle=T.paper; mctx.fillRect(0,0,mw,mh);
+    for (const n of N){
+      mctx.fillStyle = n.t==='r' ? (n.fill==='computed'?T.comp: n.fill==='open'?T['ink-3']: T.ink) : T[FILLS[n.L]];
+      mctx.fillRect(n.X*s, n.Y*s, Math.max(0.5,n.w*s), Math.max(0.5,n.h*s));
+    }
+    for (const c of C){ if(c.k!=='sec') continue; mctx.fillStyle=T.ink; mctx.fillRect(c.sx*s, c.gy*s, c.w*s, 0.8); }
+    mini.base = mctx.getImageData(0,0,mini.width,mini.height);
+    mini.dirty=false; mini.s=s;
+  } else mctx.putImageData(mini.base,0,0);
+  mini.style.display='block';
+  const s=mini.s;
+  mctx.setTransform(DPR,0,0,DPR,0,0);
+  mctx.strokeStyle=T.thread; mctx.lineWidth=1.5;
+  const x0=tf.invertX(0)*s, y0=tf.invertY(0)*s, x1=tf.invertX(W)*s, y1=tf.invertY(H)*s;
+  const vw=Math.max(8,x1-x0), vh=Math.max(6,y1-y0), cx=(x0+x1)/2, cy=(y0+y1)/2;
+  mctx.strokeRect(cx-vw/2, cy-vh/2, vw, vh);
+  if (vw<14){ mctx.lineWidth=1; mctx.beginPath(); mctx.moveTo(cx-12,cy); mctx.lineTo(cx-vw/2,cy); mctx.moveTo(cx+vw/2,cy); mctx.lineTo(cx+12,cy); mctx.moveTo(cx,cy-10); mctx.lineTo(cx,cy-vh/2); mctx.moveTo(cx,cy+vh/2); mctx.lineTo(cx,cy+10); mctx.stroke(); }
+  if (thread){ const n=N[thread.i]; mctx.fillStyle=T.thread; mctx.fillRect(n.X*s-1.5, n.Y*s-1.5, 3+n.w*s, 3+n.h*s); }
+}
+mini.addEventListener('click', e=>{
+  const r=mini.getBoundingClientRect(); const s=mini.s;
+  const wx=(e.clientX-r.left)/s, wy=(e.clientY-r.top)/s;
+  const k=tf.k;
+  sel.transition().duration(reduce?0:500).call(zoom.transform, d3.zoomIdentity.translate(W/2-wx*k, H/2-wy*k).scale(k));
+});
+
+// ------------------------------------------------------------------ where you are (the running head)
+function updateHead(){
+  const z=tf.k/fitK;
+  const parts=[];
+  parts.push({t: (z<1.15 && selected<0) ? `the whole repository: ${D.counts.results} stated results above ground, ${D.counts.files.toLocaleString()} files below` : 'the whole repository', act:()=>{ setSelected(-1); flyWhole(); }, here: z<1.15 && selected<0});
+  let ci=-1;
+  if (selected>=0) ci=N[selected].c;
+  else if (z>=1.15) ci=columnAt(tf.invertX(W/2), tf.invertY(H/2));
+  if (ci>=0){
+    const c=C[ci];
+    if (c.k==='sec'){
+      const h=D.chap.find(h=>ci>=h.a&&ci<=h.b);
+      if (h && !c.label.replace(/--/g,'–').startsWith(h.title)) parts.push({t:h.num+' '+h.title, act:()=>flyToRect(C[h.a].sx-1, C[h.a].gy-12, C[h.b].sx+C[h.b].w+1, C[h.a].gy+16)});
+      parts.push({t:c.sub+' '+c.label.replace(/--/g,'–'), act:()=>{ flyCol(ci); }, here: selected<0});
+    } else parts.push({t:c.k==='loose'? 'not reached from the lab book: '+c.label : c.label, act:()=>flyCol(ci), here:selected<0});
+  }
+  if (selected>=0){ const n=N[selected]; parts.push({t: n.t==='r'? n.id : n.p.split('/').pop(), here:true}); }
+  if (W < 560 && parts.length>2){ parts.splice(1, parts.length-2); parts[0].t='whole'; }
+  else if (W < 560 && parts[0].t.length>30) parts[0].t='the whole repository';
+  const key = parts.map(p=>p.t+(p.here?'*':'')).join('|');
+  if (head.dataset.k===key) return; head.dataset.k=key;
+  head.textContent='';
+  parts.forEach((p,j)=>{
+    if (j){ const s=document.createElement('span'); s.className='sep'; s.textContent='›'; head.appendChild(s); }
+    const b=document.createElement('button'); b.className='crumb'+(p.here?' here':''); b.textContent=(p.t.length>70 && j)? p.t.slice(0,68)+'…' : p.t;
+    if (!p.here && p.act) b.onclick=p.act; else b.tabIndex=-1;
+    head.appendChild(b);
+  });
+}
+
+// ------------------------------------------------------------------ pointing and clicking
+function eventWorld(e){ const r=cv.getBoundingClientRect(); return [tf.invertX(e.clientX-r.left), tf.invertY(e.clientY-r.top)]; }
+let downAt=null;
+cv.addEventListener('pointerdown', e=>{ downAt=[e.clientX,e.clientY,e.timeStamp]; });
+cv.addEventListener('pointermove', e=>{
+  if (e.pointerType!=='mouse' || e.buttons) return;
+  const [wx,wy]=eventWorld(e);
+  const i = pick(wx,wy, 4/tf.k);
+  if (i!==hover){ hover=i; hoverThread = (i>=0 && i!==selected) ? computeThread(i) : null; requestDraw(); }
+  cv.style.cursor = i>=0 ? 'pointer' : '';
+});
+cv.addEventListener('pointerleave', ()=>{ hover=-1; hoverThread=null; requestDraw(); });
+cv.addEventListener('click', e=>{
+  if (downAt && Math.hypot(e.clientX-downAt[0], e.clientY-downAt[1])>5) return;
+  const [wx,wy]=eventWorld(e);
+  const i = pick(wx,wy, (e.pointerType==='touch'?12:5)/tf.k);
+  hoverThread=null; came=null;
+  if (i<0){
+    if (selected>=0) setSelected(-1);
+    else { const ci=columnAt(wx,wy); if (ci>=0 && tf.k/fitK<2.5) flyCol(ci); }
+    return;
+  }
+  if (i===selected){ flyTo(i); return; }
+  setSelected(i, false);
+  if (tf.k/fitK > 2.5) flyTo(i);
+});
+cv.addEventListener('dblclick', e=>{ const [wx,wy]=eventWorld(e); const i=pick(wx,wy,5/tf.k); if (i>=0){ setSelected(i,false); flyTo(i);} });
+
+// keyboard: walk the thread
+function sameRow(i, dir){
+  const n=N[i]; const peers=colNodes[n.c].filter(j=>N[j].t===n.t && Math.abs(N[j].Y-n.Y)<0.01).sort((a,b)=>N[a].X-N[b].X);
+  const p=peers.indexOf(i)+dir; return peers[p]!==undefined ? peers[p] : -1;
+}
+window.addEventListener('keydown', e=>{
+  const k=e.key;
+  if (e.target && e.target.tagName==='BUTTON' && (k==='Enter'||k===' ')) return;
+  if (e.metaKey||e.ctrlKey||e.altKey) return;
+  if (k==='Escape'){ came=null; setSelected(-1); flyWhole(); e.preventDefault(); return; }
+  if (k==='+'||k==='='){ sel.transition().duration(reduce?0:250).call(zoom.scaleBy, 1.6); return; }
+  if (k==='-'||k==='_'){ sel.transition().duration(reduce?0:250).call(zoom.scaleBy, 1/1.6); return; }
+  if (selected<0){
+    if (k.startsWith('Arrow')||k==='Enter'){ // start somewhere: the result with most resting on it
+      let best=-1; N.forEach((n,i)=>{ if(n.t==='r' && (best<0 || n.nabove>N[best].nabove)) best=i; });
+      setSelected(best,false); flyTo(best); e.preventDefault(); }
+    return;
+  }
+  const n=N[selected];
+  let to=-1;
+  if (k==='ArrowDown'){ const L = n.t==='r' ? (downR[selected].length? downR[selected] : outF[selected]) : outF[selected]; if (L.length){ came={list:L, at:0}; to=L[0]; } }
+  else if (k==='ArrowUp'){ const L = n.t==='r' ? upR[selected] : inF[selected]; if (L.length){ came={list:L, at:0}; to=L[0]; } }
+  else if (k==='ArrowRight'||k==='ArrowLeft'){
+    const d = k==='ArrowRight'?1:-1;
+    if (came && came.list.length>1){ came.at=(came.at+d+came.list.length)%came.list.length; to=came.list[came.at]; }
+    else to = sameRow(selected, d);
+  }
+  else if (k==='Enter'){ flyTo(selected); e.preventDefault(); return; }
+  else if (k===' '){ flyThread(selected); e.preventDefault(); return; }
+  if (to>=0){ e.preventDefault(); setSelected(to,false); flyTo(to); }
+});
+
+// ------------------------------------------------------------------ the margin: reading
+const M = document.getElementById('margin');
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtBytes(b){ return b<1e3? b+' bytes' : b<1e6? (b/1e3).toFixed(b<1e4?1:0)+' KB' : (b/1e6).toFixed(1)+' MB'; }
+function glyph(n){
+  if (n.t==='f'){ const c=T[FILLS[n.L]]; return `<svg width="14" height="10"><rect x="0.5" y="1.5" width="13" height="7" fill="${c}"/></svg>`; }
+  const s=brickStyle(n);
+  return `<svg width="14" height="10"><rect x="${s.stroke?1:0.5}" y="${s.stroke?2:1.5}" width="${s.stroke?12:13}" height="${s.stroke?6:7}" fill="${s.fill}" ${s.stroke?`stroke="${s.stroke}" stroke-width="1.2"`:''}/>${s.strike?`<line x1="1" y1="8" x2="13" y2="2" stroke="${T.ink}" stroke-width="1.2"/>`:''}</svg>`;
+}
+const LAYERW = ['written note','code','raw output'];
+function itemRow(j, why){
+  const n=N[j];
+  const title = n.t==='r' ? esc(n.s.length>130? n.s.slice(0,128)+'…' : n.s) : esc(n.p);
+  const meta = n.t==='r' ? esc(n.id)+' · '+esc(n.stw) : (why? esc(why)+' · ' : '')+LAYERW[n.L]+' · '+fmtBytes(n.sz);
+  return `<li><button data-go="${j}">${glyph(n)}<span>${title}<span class="meta">${meta}</span></span></button></li>`;
+}
+function list(arr, limit, why){
+  if (!arr.length) return '<p class="small">nothing</p>';
+  const a=arr.slice(0,limit).map(j=>itemRow(j, why && why(j))).join('');
+  return `<ul class="walk">${a}</ul>` + (arr.length>limit? `<div class="more">and ${arr.length-limit} more</div>` : '');
+}
+function texToHtml(t){
+  // the lab book's LaTeX, turned into readable text; mathematics is typeset where KaTeX can
+  let s = t;
+  const maths=[];
+  s = s.replace(/\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|\\begin\{(equation\*?|align\*?|gather\*?|multline\*?)\}([\s\S]*?)\\end\{\3\}|\$([^$]+?)\$|\\\(([\s\S]*?)\\\)/g,
+    (m,a,b,env,c,d,e)=>{ const disp = a!==undefined||b!==undefined||env!==undefined;
+      let src = a??b??d??e??c; if (env && /align|gather|multline/.test(env)) src='\\begin{aligned}'+src.replace(/\\label\{[^}]*\}/g,'')+'\\end{aligned}';
+      maths.push([src.replace(/\\label\{[^}]*\}|\\nonumber|\\notag/g,''),disp]); return '\u0000'+(maths.length-1)+'\u0001'; });
+  s = esc(s);
+  s = s.replace(/\\begin\{(theorem|lemma|proposition|corollary|conjecture|definition|assumption|observation|citedfact|numerical)\}(\[([^\]]*)\])?/g,
+        (m,env,_o,opt)=>`<span class="env">${({citedfact:'Cited fact',numerical:'Numerical result'})[env]||env[0].toUpperCase()+env.slice(1)}${opt? ' — '+opt : ''}</span>`)
+       .replace(/\\begin\{proof\}(\[[^\]]*\])?/g,'<span class="env">Proof</span>')
+       .replace(/\\end\{proof\}/g,' ∎')
+       .replace(/\\label\{[^}]*\}|\\claimstatus\{[^}]*\}\{[^}]*\}|\\sloppy|\\noindent|\\medskip|\\smallskip|\\par\b/g,'')
+       .replace(/\\(emph|textit)\{([^{}]*)\}/g,'<em>$2</em>')
+       .replace(/\\textbf\{([^{}]*)\}/g,'<b>$1</b>')
+       .replace(/\\(texttt|path|url)\{([^{}]*)\}/g,'<code>$2</code>')
+       .replace(/\\[cC]ref\{([^}]*)\}|\\ref\{([^}]*)\}|\\eqref\{([^}]*)\}/g,(m,a,b,c)=>'<code>'+(a||b||c).split(',').join(', ')+'</code>')
+       .replace(/\\cite(\[[^\]]*\])?\{([^}]*)\}/g,'[<code>$2</code>]')
+       .replace(/\\begin\{(itemize|enumerate)\}|\\end\{(itemize|enumerate)\}/g,'')
+       .replace(/\\item(\[[^\]]*\])?/g,'<br>• ')
+       .replace(/\\end\{[a-z*]+\}/g,'')
+       .replace(/``|''/g,'"').replace(/---/g,'—').replace(/--/g,'–').replace(/~/g,' ')
+       .replace(/\\\\/g,'<br>').replace(/\\([%&_#$])/g,'$1')
+       .replace(/\n\s*\n/g,'<br><br>')
+       .replace(/(<\/span>)(\s|<br>)+/g,'$1');
+  s = s.replace(/\u0000(\d+)\u0001/g,(m,j)=>{
+    const [src,disp]=maths[+j];
+    if (window.katex){ try{ return katex.renderToString(src,{displayMode:disp,output:'mathml',throwOnError:false,macros:Object.assign({},D.macros),strict:'ignore'}); }catch(e){} }
+    return '<code>'+esc(src)+'</code>';
+  });
+  return s;
+}
+// a clean drawing of one thread: the same rule as the section (height = longest chain beneath),
+// but only the results on this thread, so the lines can be followed one by one
+function detailSvg(i){
+  const th=thread; const ids=[...th.down, i, ...th.up].filter(j=>N[j].t==='r');
+  if (ids.length<2) return '';
+  const rows=new Map(); for (const j of ids){ const r=N[j].hgt; if(!rows.has(r)) rows.set(r,[]); rows.get(r).push(j); }
+  const hs=[...rows.keys()].sort((a,b)=>a-b), maxH=hs[hs.length-1];
+  const Wd = Math.max(260, Math.min(360, (M.clientWidth||380)-40));
+  const pos=new Map();
+  const place=()=>{ for (const r of hs){ const L=rows.get(r); L.forEach((j,q)=>pos.set(j,(q+0.5)/L.length)); } };
+  place();
+  const inSet=new Set(ids);
+  for (let sw=0;sw<6;sw++){
+    for (const r of (sw%2? [...hs].reverse(): hs)){
+      const L=rows.get(r);
+      L.sort((a,b)=>{ const f=j=>{ const nb=[...downR[j],...upR[j]].filter(x=>inSet.has(x)); return nb.length? nb.reduce((s,x)=>s+pos.get(x),0)/nb.length : pos.get(j); }; return f(a)-f(b); });
+      L.forEach((j,q)=>pos.set(j,(q+0.5)/L.length));
+    }
+  }
+  const RH=40, top=18, bw=22, bh=11;
+  const Hd = top + (maxH+1)*RH + 26;
+  const X=j=>12+pos.get(j)*(Wd-24), Y=j=>top+(maxH-N[j].hgt)*RH;
+  let e='', b='', t='';
+  for (const a of ids) for (const d of downR[a]) if (inSet.has(d)){
+    const x1=X(a), y1=Y(a)+bh, x2=X(d), y2=Y(d); const my=(y1+y2)/2;
+    const hot = a===i||d===i;
+    e += `<path d="M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}" fill="none" stroke="${hot?T.thread:T['ink-3']}" stroke-width="${hot?1.4:1}"/>`;
+  }
+  for (const j of ids){
+    const n=N[j], st=brickStyle(n), x=X(j)-bw/2, y=Y(j);
+    const me = j===i;
+    b += `<g data-go="${j}" class="dnode" style="cursor:pointer"><title>${esc(n.id)} — ${esc(n.s.slice(0,140))}</title>`+
+      `<rect x="${x-4}" y="${y-4}" width="${bw+8}" height="${bh+16}" fill="transparent"/>`+
+      `<rect x="${x+(st.stroke?0.6:0)}" y="${y+(st.stroke?0.6:0)}" width="${bw-(st.stroke?1.2:0)}" height="${bh-(st.stroke?1.2:0)}" fill="${st.fill}" ${st.stroke?`stroke="${st.stroke}" stroke-width="1.2"`:''}/>`+
+      (st.strike?`<line x1="${x}" y1="${y+bh}" x2="${x+bw}" y2="${y}" stroke="${T.ink}" stroke-width="1.2"/>`:'')+
+      (me?`<rect x="${x-2.5}" y="${y-2.5}" width="${bw+5}" height="${bh+5}" fill="none" stroke="${T.thread}" stroke-width="2"/>`:'')+
+      `<text x="${x+bw/2}" y="${y+bh+10}" text-anchor="middle" font-family="IBM Plex Sans Condensed, sans-serif" font-size="9.5" fill="${me?T.ink:T['ink-3']}" stroke="${T.paper}" stroke-width="3" paint-order="stroke">${esc(C[n.c].sub||'')}</text></g>`;
+  }
+  const gy = top+maxH*RH+bh+16;
+  t += `<line x1="0" y1="${gy}" x2="${Wd}" y2="${gy}" stroke="${T.ink}" stroke-width="1.2"/>`;
+  t += `<text x="${Wd}" y="${gy+13}" text-anchor="end" font-family="IBM Plex Sans Condensed, sans-serif" font-size="10" fill="${T['ink-3']}">the ground: resting on no other result</text>`;
+  return `<h2>Its thread, drawn alone</h2><p class="small" style="margin:-2px 0 6px">${ids.length} results. Height is the same rule as the section: how long a chain lies beneath. Under each, the lab-book section it lives in. Click one to move to it.</p>`+
+    `<svg width="${Wd}" height="${Hd}" viewBox="0 0 ${Wd} ${Hd}" style="display:block;overflow:visible">${e}${t}${b}</svg>`;
+}
+function renderMargin(){
+  const i=selected;
+  if (i<0){ M.innerHTML = keyHtml(); bindMargin(); return; }
+  const n=N[i], c=C[n.c];
+  let h='';
+  if (n.t==='r'){
+    const th=thread;
+    h += `<div class="idline">${esc(n.id)}</div>`;
+    h += `<p class="lab" style="margin:4px 0 0">${glyph(n)} ${esc(n.kind)} · ${esc(n.stw)} · written by ${esc(n.au)}</p>`;
+    h += `<p class="statement">${esc(n.s)}</p>`;
+    h += `<p class="small">${n.hgt===0 ? 'It rests on no other stated result: it lies on the ground.' : `It stands <b>${n.hgt}</b> high: the longest chain of results beneath it has ${n.hgt} ${n.hgt===1?'step':'steps'}; ${th.down.size} ${th.down.size===1?'result':'results'} lie beneath it in all.`}
+      ${th.up.size? ` <b>${th.up.size}</b> ${th.up.size===1?'result rests':'results rest'} on it, directly or through others.` : ' Nothing rests on it.'}</p>`;
+    h += detailSvg(i);
+    h += `<div class="btnrow"><button class="textbtn" data-act="thread">see its whole thread</button><button class="textbtn" data-act="read">read it up close</button><button class="textbtn" data-act="col">its section of the lab book</button></div>`;
+    h += `<h2>It rests on <span class="small">(walk down: <span class="kbd">↓</span>)</span></h2>` + list(downR[i], 40);
+    h += `<h2>Resting on it <span class="small">(walk up: <span class="kbd">↑</span>)</span></h2>` + list(upR[i], 40);
+    const fl = outF[i];
+    if (fl.length) h += `<h2>Where it is written out</h2>` + list(fl, 12);
+    h += `<h2>In the lab book · ${esc(c.sub)}</h2><p class="small">${esc(c.label.replace(/--/g,'–'))}</p>`;
+    if (n.tex) h += `<div class="tex">${texToHtml(n.tex)}</div>`;
+    else h += `<p class="cut">The lab book's text for this result was not found by its label.</p>`;
+  } else {
+    h += `<div class="idline">${esc(n.p)}</div>`;
+    h += `<p class="lab" style="margin:4px 0 0">${glyph(n)} ${LAYERW[n.L]} · ${fmtBytes(n.sz)}${n.ln!=null && !n.bin? ' · '+n.ln.toLocaleString()+' lines':''}</p>`;
+    let where;
+    if (c.k==='sec') where = n.hop===0 ? `This is the text of lab-book section ${esc(c.sub)}.` : `It sits under lab-book section <b>${esc(c.sub)}</b>, ${n.hop===1?'which names it directly (or it names the section).':`${n.hop} steps of mention away from it.`}`;
+    else if (c.k==='book') where = 'Part of the project’s own bookkeeping.';
+    else if (c.k==='garden') where = 'New work in the garden, not part of the archive.';
+    else where = 'Nothing in the lab book leads to this file, however many steps of mention you follow.';
+    h += `<p class="small" style="margin-top:8px">${where}</p>`;
+    h += `<div class="btnrow"><button class="textbtn" data-act="read">read it up close</button><button class="textbtn" data-act="col">${c.k==='sec'?'its section of the lab book':'its group'}</button></div>`;
+    if (c.k==='sec' && n.hop===0){
+      h += `<h2>${esc(c.label.replace(/--/g,'–'))}</h2><p>${esc(c.summary||'')}</p>`;
+      h += `<h2>Its results</h2>` + list(colNodes[n.c].filter(j=>N[j].t==='r'), 60);
+    }
+    const res = inF[i].filter(j=>N[j].t==='r');
+    if (res.length) h += `<h2>Results written out or checked here</h2>` + list(res, 30);
+    h += `<h2>It mentions</h2>` + list(outF[i], 25);
+    h += `<h2>Mentioned by</h2>` + list(inF[i].filter(j=>N[j].t==='f'), 25);
+    if (!(c.k==='sec' && n.hop===0)){
+      if (n.bin) h += `<h2>Contents</h2><p class="cut">Not text (a picture or binary data); not carried in this page.</p>`;
+      else if (n.txt){
+        h += `<h2>Contents${n.cut?' — the beginning':''}</h2><pre class="file${n.L===0?' prose':''}">${esc(n.txt)}</pre>`;
+        if (n.cut) h += `<p class="cut">The rest of this file (${fmtBytes(n.sz)} in all) is not carried in the page.</p>`;
+      }
+    }
+  }
+  M.innerHTML=h; M.scrollTop=0; bindMargin();
+}
+function bindMargin(){
+  M.querySelectorAll('[data-go]').forEach(b=>{
+    b.onclick=()=>{ const j=+b.dataset.go; came=null; setSelected(j,false); flyTo(j); };
+    b.onmouseenter=()=>{ hover=+b.dataset.go; hoverThread=null; marked=hover; requestDraw(); };
+    b.onmouseleave=()=>{ marked=-1; requestDraw(); };
+  });
+  M.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{
+    const a=b.dataset.act;
+    if (a==='thread') flyThread(selected);
+    else if (a==='read') flyTo(selected);
+    else if (a==='col') flyCol(N[selected].c);
+    else if (a==='whole'){ setSelected(-1); flyWhole(); }
+    else if (a==='start'){ let best=-1; N.forEach((n,i)=>{ if(n.t==='r' && (best<0 || n.nabove>N[best].nabove)) best=i; }); setSelected(best,false); flyThread(best); }
+  });
+}
+function keySvg(kind){
+  const w=40,h=14;
+  const r = (f,s,extra='')=>`<rect x="${s?1:0.5}" y="${s?3:2.5}" width="${s?38:39}" height="${s?9:10}" fill="${f}" ${s?`stroke="${s}" stroke-width="1.3"`:''}/>${extra}`;
+  const m = {
+    solid: r(T.ink), comp: r(T.comp), given: r(T.paper,T.ink), open: r(T['ink-3']),
+    false: r(T.paper,T.ink,`<line x1="1" y1="12" x2="39" y2="3" stroke="${T.ink}" stroke-width="1.3"/>`),
+    writing: r(T.writing), code: r(T.code), output: r(T.output),
+    thread: `<path d="M4 1 C4 8, 36 6, 36 13" fill="none" stroke="${T.thread}" stroke-width="1.6"/>`
+  }[kind];
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${m}</svg>`;
+}
+function keyHtml(){
+  const c=D.counts, st=c.status;
+  return `
+  <h1>A section through the repository</h1>
+  <p class="lede">Cut open like a building on an engineer’s drawing. The black ground lines are the <b>lab book</b>, ${c.sections} sections end to end in the book’s own order, wrapped into lines like a page of text.</p>
+  <p><b>Above the ground</b> stand the ${c.results} stated results, one brick each. A brick sits as high as the longest chain of other results beneath it: a result that rests on nothing lies on the ground; one that rests on a result that rests on another stands two up. So the tall stacks are long chains of reasoning, and the flat stretches are results that stand alone.</p>
+  <p><b>Below the ground</b> lie the files, each one under the lab-book section it feeds: first the written notes, then the code, then the raw output. On the far right are the files that nothing in the lab book leads to.</p>
+  <h2>How to read the marks</h2>
+  <div class="key">
+    ${keySvg('solid')}<span>a result proved here (${st.proved})</span>
+    ${keySvg('comp')}<span>a result found by computation (${st.numerical})</span>
+    ${keySvg('given')}<span>taken as given: from the literature (${st.cited}) or assumed (${st.assumed})</span>
+    ${keySvg('open')}<span>not finished: argued in outline (${st.sketched}), open (${st.open}) or guessed (${st.conjectured})</span>
+    ${keySvg('false')}<span>shown to be false (${st.refuted})</span>
+  </div>
+  <div class="rule"></div>
+  <div class="key">
+    ${keySvg('writing')}<span>a written note (${c.layer[0]} files)</span>
+    ${keySvg('code')}<span>code (${c.layer[1]})</span>
+    ${keySvg('output')}<span>raw output: numbers, tables, logs, pictures (${c.layer[2]})</span>
+  </div>
+  <p class="small" style="margin-top:8px">Every brick has the same size. A file’s block is taller the bigger the file: a third of a brick more for every tenfold in size.</p>
+  <div class="rule"></div>
+  <div class="key">${keySvg('thread')}<span>the <span class="thr">thread</span> of the thing you point at: down to everything it rests on, up to everything resting on it, and into the files it is written out in. Everything else fades.</span></div>
+  <h2>What the drawing shows at a glance</h2>
+  <div class="nums">
+    <b>${c.results}</b><span>stated results, ${c.deps} times one rests on another</span>
+    <b>${c.alone}</b><span>stand entirely alone: nothing beneath, nothing on top</span>
+    <b>${c.tallest}</b><span>the longest chain beneath any one result</span>
+    <b>${c.reached.toLocaleString()}</b><span>files the lab book leads to, by following mentions down</span>
+    <b>${c.loose.toLocaleString()}</b><span>files it never leads to</span>
+    <b>${c.mentions.toLocaleString()}</b><span>places where one file names another</span>
+  </div>
+  <h2>Moving</h2>
+  <p class="small">Drag to move, scroll or pinch to zoom; bricks grow names and then their own words as you approach. Click anything to follow its thread; click again to read it up close. With a brick chosen, <span class="kbd">↓</span> walks down to what it rests on, <span class="kbd">↑</span> up to what rests on it, <span class="kbd">←</span><span class="kbd">→</span> to its neighbours, <span class="kbd">space</span> shows its whole thread. <span class="kbd">Esc</span> always returns here.</p>
+  <div class="btnrow"><button class="textbtn" data-act="start">start at the result most rests on</button></div>
+  <p class="small" style="margin-top:18px">Read from the repository at ${esc(c.head)}: ${c.tracked.toLocaleString()} tracked files plus ${c.garden} new ones in the garden. The archive is shown as it is, not judged.</p>`;
+}
+
+// ------------------------------------------------------------------ theme following
+readTokens();
+const mq = matchMedia('(prefers-color-scheme: dark)');
+const onTheme = ()=>{ readTokens(); renderMargin(); requestDraw(); };
+mq.addEventListener ? mq.addEventListener('change', onTheme) : mq.addListener(onTheme);
+new MutationObserver(onTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme','class','style']});
+window.addEventListener('resize', ()=>{ clearTimeout(resize.t); resize.t=setTimeout(()=>resize(), 120); });
+
+updateHead();
+resize(true);
+renderMargin();
+updateHead();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ requestDraw(); });
+window.__surface = {set hair(v){HAIR=v; requestDraw();}, N, C, D, setSelected, flyTo, flyThread, flyCol, flyWhole, get tf(){return tf}, get fitK(){return fitK}, zoom, sel};
+})();
+</script>

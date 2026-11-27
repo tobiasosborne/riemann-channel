@@ -1,0 +1,49 @@
+PASS eta product integer rounding max error=5e-12
+PASS norm Brandt / point count / eta p=2 A=[[1, 2], [3, 0]] a_p=-2
+PASS norm Brandt / point count / eta p=3 A=[[2, 2], [3, 1]] a_p=-1
+PASS norm Brandt / point count / eta p=5 A=[[4, 2], [3, 3]] a_p=1
+PASS norm Brandt / point count / eta p=7 A=[[4, 4], [6, 2]] a_p=-2
+PASS norm Brandt / point count / eta p=13 A=[[10, 4], [6, 8]] a_p=4
+PASS norm Brandt / point count / eta p=17 A=[[10, 8], [12, 6]] a_p=-2
+PASS norm Brandt / point count / eta p=19 A=[[12, 8], [12, 8]] a_p=0
+PASS norm Brandt / point count / eta p=23 A=[[14, 10], [15, 9]] a_p=-1
+PASS norm Brandt / point count / eta p=29 A=[[18, 12], [18, 12]] a_p=0
+PASS norm Brandt / point count / eta p=31 A=[[22, 10], [15, 17]] a_p=7
+PASS norm Brandt / point count / eta p=37 A=[[24, 14], [21, 17]] a_p=3
+PASS norm Brandt / point count / eta p=41 A=[[22, 20], [30, 12]] a_p=-8
+PASS norm Brandt / point count / eta p=43 A=[[24, 20], [30, 14]] a_p=-6
+PASS norm Brandt / point count / eta p=47 A=[[32, 16], [24, 24]] a_p=8
+PASS norm Brandt / point count / eta p=53 A=[[30, 24], [36, 18]] a_p=-6
+PASS norm Brandt / point count / eta p=59 A=[[38, 22], [33, 27]] a_p=5
+PASS norm Brandt / point count / eta p=61 A=[[42, 20], [30, 32]] a_p=12
+PASS norm Brandt / point count / eta p=67 A=[[38, 30], [45, 23]] a_p=-7
+PASS norm Brandt / point count / eta p=71 A=[[42, 30], [45, 27]] a_p=-3
+PASS norm Brandt / point count / eta p=73 A=[[46, 28], [42, 32]] a_p=4
+PASS norm Brandt / point count / eta p=79 A=[[44, 36], [54, 26]] a_p=-10
+PASS norm Brandt / point count / eta p=83 A=[[48, 36], [54, 30]] a_p=-6
+PASS norm Brandt / point count / eta p=89 A=[[60, 30], [45, 45]] a_p=15
+PASS norm Brandt / point count / eta p=97 A=[[56, 42], [63, 35]] a_p=-7
+PASS norm Brandt / point count / eta p=101 A=[[62, 40], [60, 42]] a_p=2
+PASS norm Brandt / point count / eta p=103 A=[[56, 48], [72, 32]] a_p=-16
+PASS quotient matrices by integer recurrence and weighted entry bound all good primes <=103, k=2..5, tolerance=2e-14
+PASS independent Mellin zero t=6.3626138947 residual/slope=3.2e-16
+PASS independent Mellin zero t=8.6035396193 residual/slope=8.3e-16
+PASS independent Mellin zero t=10.0355090972 residual/slope=3.5e-16
+PASS all quotient power kernels stochastic pairs=78729 min entry=5.6e-17
+PASS ordinary-rate decomposition error=7.85e-17
+PASS analytic good logarithmic derivative F=-0.22628842+0.36717452j smoothed=-0.22628828+0.36717370j error=8.24e-07
+PASS critical jump rates x=10000 prime=4913.871 quotient=4998.819 x/2=5000
+PASS central squares x=10000 full square=-3.4438 sphere-full=2.3725 half log x=4.6052
+PASS critical prime and exact quotient peaks x=10000 gamma=6.36261389 prime wings/center=[-0.719  5.893 -1.187] exact=[-0.506  7.024 -0.84 ]
+PASS critical prime and exact quotient peaks x=10000 gamma=8.60353962 prime wings/center=[-1.418  6.6   -0.793] exact=[-0.523  6.632 -0.814]
+PASS critical prime and exact quotient peaks x=10000 gamma=10.03550910 prime wings/center=[-0.549  5.964 -0.08 ] exact=[-0.643  6.407 -0.33 ]
+PASS critical jump rates x=100000 prime=49751.103 quotient=50000.814 x/2=50000
+PASS central squares x=100000 full square=-4.5552 sphere-full=3.4541 half log x=5.7565
+PASS critical prime and exact quotient peaks x=100000 gamma=6.36261389 prime wings/center=[-0.789  8.022 -1.274] exact=[-0.309  9.066 -0.461]
+PASS critical prime and exact quotient peaks x=100000 gamma=8.60353962 prime wings/center=[-1.185  8.994 -0.835] exact=[-0.47   8.947 -0.778]
+PASS critical prime and exact quotient peaks x=100000 gamma=10.03550910 prime wings/center=[-0.836  8.741 -0.953] exact=[-0.973  9.204 -0.838]
+PASS critical jump rates x=1000000 prime=499257.823 quotient=500006.571 x/2=500000
+PASS central squares x=1000000 full square=-5.7260 sphere-full=4.5416 half log x=6.9078
+PASS critical prime and exact quotient peaks x=1000000 gamma=6.36261389 prime wings/center=[-0.827 10.249 -1.3  ] exact=[-0.125 11.156 -0.189]
+PASS critical prime and exact quotient peaks x=1000000 gamma=8.60353962 prime wings/center=[-0.814 11.181 -0.763] exact=[-0.235 11.055 -0.634]
+PASS critical prime and exact quotient peaks x=1000000 gamma=10.03550910 prime wings/center=[-0.472 10.576 -0.645] exact=[-0.566 11.042 -0.336]

@@ -1,0 +1,11 @@
+PASS all parity characters N=3: 12 group elements; max residual 1.11e-15
+PASS all parity characters N=5: 60 group elements; max residual 1.78e-15
+PASS all parity characters N=7: 168 group elements; max residual 7.11e-15
+PASS all parity characters N=11: 660 group elements; max residual 7.11e-15
+PASS all parity characters N=13: 1092 group elements; max residual 1.42e-14
+PASS all parity characters N=17: 2448 group elements; max residual 2.84e-14
+PASS coprime norm factorizations 3*5: 24
+PASS coprime norm factorizations 3*7: 32
+PASS coprime norm factorizations 5*13: 84
+PASS coprime norm factorizations 17*29: 540
+PASS Hurwitz units and residues mod 2O: (24, 12)

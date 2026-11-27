@@ -1,0 +1,52 @@
+PASS hyperplanes n=2 error=0 tolerance=1e-11
+PASS hyperplanes n=3 error=0 tolerance=1e-11
+PASS hyperplanes n=4 error=0 tolerance=1e-11
+PASS blocks [3, 1] p=2 error=5.551e-17 tolerance=1e-11
+PASS blocks [3, 1] p=101 error=1.388e-17 tolerance=1e-11
+PASS blocks [3, 1] p=10007 error=1.939e-18 tolerance=1e-11
+PASS scaled leading [3, 1] error=9.992e-05 tolerance=0.025
+PASS blocks [1, 1] p=2 error=0 tolerance=1e-11
+PASS blocks [1, 1] p=101 error=0 tolerance=1e-11
+PASS blocks [1, 1] p=10007 error=0 tolerance=1e-11
+PASS scaled leading [1, 1] error=0.0001959 tolerance=0.025
+PASS blocks [2, 2] p=2 error=2.093e-17 tolerance=1e-11
+PASS blocks [2, 2] p=101 error=5.956e-19 tolerance=1e-11
+PASS blocks [2, 2] p=10007 error=2.914e-21 tolerance=1e-11
+PASS scaled leading [2, 2] error=2.916e-17 tolerance=0.025
+PASS blocks [4] p=2 error=1.57e-16 tolerance=1e-11
+PASS blocks [4] p=101 error=2.22e-16 tolerance=1e-11
+PASS blocks [4] p=10007 error=2.22e-16 tolerance=1e-11
+PASS scaled leading [4] error=1.11e-16 tolerance=0.025
+PASS sphere k=2 error=0 tolerance=1e-11
+PASS sphere size k=2 error=0 tolerance=1e-11
+PASS power sums k=2 error=1.776e-15 tolerance=1e-11
+PASS signed shell difference k=2 error=0 tolerance=1e-11
+PASS edge trace k=2 error=5.329e-15 tolerance=1e-11
+PASS sphere k=3 error=0 tolerance=1e-11
+PASS sphere size k=3 error=0 tolerance=1e-11
+PASS power sums k=3 error=2.665e-15 tolerance=1e-11
+PASS signed shell difference k=3 error=0 tolerance=1e-11
+PASS edge trace k=3 error=0 tolerance=1e-11
+PASS sphere k=4 error=0 tolerance=1e-11
+PASS sphere size k=4 error=0 tolerance=1e-11
+PASS power sums k=4 error=7.105e-15 tolerance=1e-11
+PASS signed shell difference k=4 error=0 tolerance=1e-11
+PASS edge trace k=4 error=7.105e-15 tolerance=1e-11
+PASS sphere k=5 error=0 tolerance=1e-11
+PASS sphere size k=5 error=0 tolerance=1e-11
+PASS power sums k=5 error=2.132e-14 tolerance=1e-11
+PASS signed shell difference k=5 error=0 tolerance=1e-11
+PASS edge trace k=5 error=5.684e-14 tolerance=1e-11
+PASS sphere k=6 error=0 tolerance=1e-11
+PASS sphere size k=6 error=0 tolerance=1e-11
+PASS power sums k=6 error=4.263e-14 tolerance=1e-11
+PASS signed shell difference k=6 error=0 tolerance=1e-11
+PASS edge trace k=6 error=8.527e-14 tolerance=1e-11
+PASS negative diagonal of square error=0 tolerance=1e-11
+PASS Bass determinant error=6.661e-16 tolerance=1e-11
+PASS unitary jump eigenobservable error=0 tolerance=1e-11
+PASS compound Poisson stochasticity error=8.882e-16 tolerance=1e-11
+PASS GKLS completeness error=4.441e-16 tolerance=1e-11
+PASS GKLS diagonal restriction error=2.22e-16 tolerance=1e-11
+PASS coherence decay error=0 tolerance=1e-11
+PASS opposite jumps noncommute error=2.22e-16 tolerance=1e-11

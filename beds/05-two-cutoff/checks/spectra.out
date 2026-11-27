@@ -1,0 +1,29 @@
+PASS positive missing spectral mass conductor=1 roots=25 first=14.13472514 missing=0.01287025 error=0
+PASS ordered zeros against spectral square D=1 error=1.27e-16
+PASS sharp mass endpoints and spectral sample D=1 error=0
+PASS positive missing spectral mass conductor=7 roots=52 first=4.47573828 missing=0.01978351 error=0
+PASS ordered zeros against spectral square D=-7 error=8.88e-16
+PASS sharp mass endpoints and spectral sample D=-7 error=0
+PASS positive missing spectral mass conductor=4 roots=44 first=6.02094890 missing=0.01780190 error=0
+PASS ordered zeros against spectral square D=-4 error=9.44e-16
+PASS sharp mass endpoints and spectral sample D=-4 error=0
+PASS positive missing spectral mass conductor=28 roots=71 first=2.77728324 missing=0.02483876 error=0
+PASS ordered zeros against spectral square D=28 error=4.55e-15
+PASS sharp mass endpoints and spectral sample D=28 error=0
+PASS positive missing spectral mass conductor=8 roots=53 first=4.89997400 missing=0.02042139 error=0
+PASS ordered zeros against spectral square D=8 error=7.22e-16
+PASS sharp mass endpoints and spectral sample D=8 error=0
+PASS positive missing spectral mass conductor=56 roots=82 first=1.78947891 missing=0.02708610 error=0
+PASS ordered zeros against spectral square D=-56 error=8.44e-15
+PASS sharp mass endpoints and spectral sample D=-56 error=0
+PASS positive missing spectral mass conductor=8 roots=54 first=3.57615484 missing=0.02023701 error=0
+PASS ordered zeros against spectral square D=-8 error=1.67e-15
+PASS sharp mass endpoints and spectral sample D=-8 error=0
+PASS positive missing spectral mass conductor=56 roots=81 first=1.70166614 missing=0.02727108 error=0
+PASS ordered zeros against spectral square D=56 error=1.2e-14
+PASS sharp mass endpoints and spectral sample D=56 error=0
+PASS signed two-state distances  error=1.73e-15
+PASS four-scale zero reconstruction within omitted mass prime=106.582742516 zero=106.583320852 discrepancy=0.00057834 budget=2.98042494 error=0
+PASS optimal interval with masses alone background=99.520830116 interval=[63.691083881,141.380096341] error=0
+PASS centered long-source progression identity raw long=798.444026724 centered=6.804644489 error=0
+PASS complete three-slot star slack within omitted mass prime slack=24870.010266213 norm estimate=24863.673363683 omitted<=12.754470 error=0
