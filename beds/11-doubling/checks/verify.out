@@ -1,0 +1,21 @@
+PASS  0.751656047478980 < c < 0.751656047478981
+PASS  d > 0.375, |z| < 0.283 and the correction and positivity bounds
+PASS  (G2)-(G5) in matrices and regular action of order 8788
+PASS  (S2) with finite orders vs (10) to 1e-11 for B = 30, 60, 90, 150
+Small congruent primes used as tests of the finite formulas only
+ B       P      G11        G22      Re G12     Im G12       c       max error vs (10)
+30  236701   0.699030   0.673046  -0.293716  -0.009944   0.428456    0.071728
+30  921601   0.677397   0.651921  -0.276285  -0.014838   0.416355    0.050094
+60  921601   0.855053   0.726871  -0.344355  -0.042646   0.440135    0.256631
+Formal exponent pattern of the records, analytic values before error (6)
+   k      c from (10)   absolute error from limit
+  28   0.711981864922   0.039674182557
+  50   0.728598998184   0.023057049295
+  94   0.739108427501   0.012547619978
+ 182   0.745091984445   0.006564063033
+ 358   0.748296278003   0.003359769476
+ 710   0.749956026795   0.001700020684
+1414   0.750800911744   0.000855135735
+limit  0.75165604747898
+revision 72fead102f663d5c7a407964a13dc0cf9d977207
+PASS  13 pinned files, 24 linked line ranges, 33 source markers

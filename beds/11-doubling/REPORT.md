@@ -192,3 +192,25 @@ For the second bound use \((|D_k|+C_k)/d<4/(k+1)\). In particular the limit is \
            \right]+O(k^{-2})
 \]
 by expanding the modulus and denominator. All record dependence in the main term is through \(k\). The unipotent character order, the finite size rule and the first variation are extra choices on the available lifted data. This proves existence for the variation option in test 1 only.
+
+## 5. Checks and scope
+
+Run from the repository root with Python 3, NumPy and SciPy. The last command reads the public pinned archive in memory. It also accepts a local copy of that tar.gz as its sole argument.
+
+~~~sh
+python3 -B beds/11-doubling/checks/certificate.py
+OPENBLAS_NUM_THREADS=1 python3 -B beds/11-doubling/checks/rotation.py
+python3 -B beds/11-doubling/checks/sources.py
+~~~
+
+[Saved output](checks/verify.out) records the following checks.
+
+* [The rational certificate](checks/certificate.py) bounds the limit between \(0.751656047478980\) and \(0.751656047478981\), using the elementary log and arctangent intervals of [Bed 10](../10-lift-tests/checks/grid_bound.py). For the Euler constant let \(g_n=H_n-\log n-1/(2n)+1/(12n^2)-1/(120n^4)\), \(h_n=g_n+1/(252n^6)\). Then \(g_n<\gamma_{\rm E}<h_n\). In fact both sequences tend to that constant. Write the forward differences using \(H_{n+1}-H_n=1/(n+1)\), then replace \(n\) by a positive real \(x\). Their derivatives are respectively
+\[
+ -\frac{5x^2+5x+1}{30x^5(x+1)^5},\qquad
+ \frac{63x^4+126x^3+98x^2+35x+5}{210x^7(x+1)^7}.
+\]
+  The differences tend to zero and so have positive and negative signs respectively.
+* [The rotation check](checks/rotation.py) tests (G2)–(G5) with actual four-row matrices and their permutations in a regular representation where the rotated seed leaves the initial span. It integrates (S2) independently using all \(B^2\) residues, the cyclic Fourier transform and real quadrature. This agrees with (10), using the corresponding exponents, within \(10^{-11}\) for \(B=30,60,90,150\).
+* The same script computes (1), (3), (G5) for three small congruent prime examples before scoring them. The largest observed entry discrepancy from the integral is about \(0.257\) at \(B=60,P=921601\). These examples have coarse sampling, far outside the record size bounds. A separate table evaluates the analytic main term (10) with the exponent pattern of the records. Neither table represents numerical evaluation of a full automorphic chain. The uniform error for actual records is proved in §4.
+* [The source check](checks/sources.py) verifies the revision, line ranges and named markers in the upstream files. It checks references only. The geometric inputs, including the existence of the short integral source and the primitive label vanishing, are used as stated in those sources.
