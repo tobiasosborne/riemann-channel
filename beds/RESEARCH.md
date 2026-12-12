@@ -61,10 +61,13 @@ of the operator results uses this implication.
   the columns. It does not construct an automorphism-invariant
   metric on the same columns that passes the doubling test.
 * Control the constants in the fixed-window construction. In
-  the first three-packet benchmark the sufficient taper length
-  still grows across every tested resolution. Determine the
-  actual cost of a practical implementation and the sharp
-  power of the logarithm in the packet excitation bound.
+  the first three-packet benchmark the [short taper](27-local-grid/short.md)
+  cuts log length from 614.4 to 19.2 at 768 cells, before digit
+  projection. The separate [reduced code](27-local-grid/reduced.md)
+  lowers the asymptotic register cost but incurs appreciable
+  error at that resolution. Establish practical constants, a
+  digit lower bound and the sharp logarithmic power in the
+  packet excitation bound.
 * Independently review the infinite-dimensional arguments, in
   particular the proposed high-degree functions, before treating
   them as established mathematics.

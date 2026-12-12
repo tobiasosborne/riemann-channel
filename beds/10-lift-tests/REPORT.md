@@ -290,8 +290,11 @@ to the encoded translates, leakage and joint displacement residuals
 on the packets can all be \(O(\epsilon)\) with polynomial physical
 resources. The [split construction](../27-local-grid/bands.md)
 bounds mean oscillator excitation on these packets by
-\(O(\epsilon^{-2}\log^4(1/\epsilon))\). The log support constant
-and the size of the upstream record can be enormous.
+\(O(\epsilon^{-2}\log^4(1/\epsilon))\). The [reduced code](../27-local-grid/reduced.md)
+retains this bound using \(O(\epsilon^{-3}\log^2(1/\epsilon))\)
+digit levels, allowing changes to the other cell correlations.
+The log support constant and the size of the upstream record can
+be enormous.
 
 ## Reproduce the reference tests
 

@@ -1,0 +1,8 @@
+Gaussian cell-centering, m=64: norm 0.000023457, norm/h_d^2 0.0960794
+Limiting integral, three reciprocal launches, 15 grid times, before digits
+   n   eps    width  kept  loss sq     cutoff     motion     entry change
+  96 0.44697     4    15   0.409615    0.229639    0.021220    0.433478
+ 192 0.34238     4    38   0.251783    0.102330    0.015007    0.223926
+ 384 0.25937     4    86   0.150083    0.070848    0.005726    0.129133
+ 768 0.19486     8    92   0.167503    0.047536    0.002508    0.135006
+PASS  two averages, reduced space, cutoff error, disjoint strips and centering

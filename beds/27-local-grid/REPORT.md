@@ -39,6 +39,10 @@ estimate here simulates every eigenstate of a finite clock.
    every correlation in sum. Place the fast, low-mass parts farther
    from the origin. They need the extra radius to tolerate unit
    translations. The slow parts can stay closer in.
+5. [Average twice and reduce the code](reduced.md) if the
+   target is the stated packet experiment. Discarding components
+   with little weight in the tested correlations permits a
+   smaller digit register.
 
 ## What is bounded
 
@@ -53,6 +57,7 @@ finite set of rational steps can be included at finite size.
 |---|---|
 | Displacement error \(O(\epsilon)\) on the entire window code | [Basic construction](physical.md#2-carry-the-waveform-into-position-and-digits). Excitation and digit levels each \(O(\epsilon^{-6}\log^2(1/\epsilon))\). |
 | Displacement error \(O(\epsilon)\) on the tested packets and their motions | [Split construction](bands.md). Packet excitation \(O(\epsilon^{-2}\log^4(1/\epsilon))\), register levels and worst code excitation \(O(\epsilon^{-4}\log^3(1/\epsilon))\). |
+| Same packet demand, allowing a different cell Gram | [Reduced construction](reduced.md). Packet excitation \(O(\epsilon^{-2}\log^4(1/\epsilon))\), register levels and worst reduced-code excitation \(O(\epsilon^{-3}\log^2(1/\epsilon))\). |
 | Unit translation residual at most \(\epsilon\) on even one state | [Necessary excitation](physical.md#3-quantifiers-matter) plus one half at least \(\pi(1-\epsilon^2/2)^2/(4\epsilon^2)\). |
 
 These count physical resources **after acquiring the measurements**.
@@ -98,6 +103,13 @@ Cauchy–Schwarz. These numbers omit the common support factor
 and the transverse derivative. They are separate from physical
 mean excitation.
 
+[The reduced-code check](reduced.md#finite-diagnostic) keeps
+92 of 768 directions. The added change in correlations reaches
+0.135006 at this size. Small motion error inside a new code is
+compatible with substantial changes to the original readings.
+This diagnostic uses the full row, separately from the short
+taper benchmark.
+
 From the repository root with Python, NumPy and SciPy run
 
 ~~~sh
@@ -105,4 +117,5 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -B beds/27-local-grid/checks/window.py
 python3 -B beds/27-local-grid/checks/bands.py
 python3 -B beds/27-local-grid/checks/short.py
+python3 -B beds/27-local-grid/checks/reduced.py
 ~~~
