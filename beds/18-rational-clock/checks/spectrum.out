@@ -1,0 +1,14 @@
+Complete arithmetic integral, discrete Cayley pairs, no lift sampling
+   N   time step   dim   bound   cond(X*DX)  polar      nearest -    nearest +
+   8  0.05211600    41     138   4.66e+04  3.31e-04    -4.149321     6.238290
+  19  0.01355103    91     904   2.92e+05  1.98e-04    -4.134039     6.187253
+  84  0.00208813   193    6087   2.80e+06  7.95e-05    -4.132933     6.183677
+ 485  0.00102224   451   49730   6.92e+07  2.85e-05    -4.132911     6.183600
+      energy      reference   abs error  adjusted error   weight / unit
+   -11.283023     -11.282896   1.26e-04     7.61e-07         1.000000
+    -9.443007      -9.442931   7.58e-05     2.24e-06         1.000000
+    -4.132911      -4.132904   6.85e-06     6.08e-07         1.000000
+     6.183600       6.183578   2.16e-05     8.89e-07         1.000000
+     8.457284       8.457229   5.44e-05     1.54e-06         1.000000
+    12.675141      12.674946   1.95e-04     1.74e-05         1.000001
+PASS  six sampled sign changes and seed weights, no zero data in assembly
