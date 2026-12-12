@@ -4,8 +4,9 @@
 holds on the marked data.** Both errors go to zero for every pair
 of admissible Bed 11 records with different level primes as
 \(\min(k,k')\to\infty\). This includes changes of \(k,B,P\)
-with no relative growth requirement. The map uses a chosen seed line
-in each record. We assume Bed 11's pinned geometric and existence
+with no relative growth requirement. To link the two level actions
+we identify one chosen seed vector with its counterpart in the other
+record. We assume Bed 11's pinned geometric and existence
 inputs. The result gives no canonical bridge of unmarked forms or
 identification of full twisted modules.
 
@@ -55,12 +56,20 @@ ratio at most 13 covers the full arithmetic pairing.
 
 * For sufficiently large \(k'\ge k, P'\ge P\) the [forward operator](stability.md)
   is uniformly bounded in the positive norms on **all marked inputs**.
-  Uniform commutation fails on the top source 2-layer. The reverse
-  operator can grow without bound even on normalized differences.
+  The reverse operator can grow without bound even on normalized differences.
+* [For every admissible pair](all-pairs.md), the actual and intended
+  doubled triples transported from the source together have five positive
+  directions and one negative direction. For every \(k'>k\) this also
+  holds for the two paths of doubling and transport. In a common
+  difference direction the variation per unit squared terminal length
+  is below \(-0.021\). On the entire marked space the commutator norm
+  exceeds \(1/16\) at each such increase in depth. A unit vector
+  concentrated on the highest source 2-exponent detects the failure,
+  even as the fixed-input error in (8) tends to zero.
 * Along \(k'\ge k^2, P'\ge P^2\), available by the same upstream
   lower bounds and existence at sufficiently large integers, the
-  [six transported vectors](defects.md) have five positive directions
-  and one negative direction eventually. The transported normalized
+  [six transported vectors](defects.md) have a minimum variation per unit
+  squared terminal length tending to \(-0.136695396\ldots\). The transported normalized
   difference and its target counterpart separate by \(\sqrt2\)
   in terminal norm for ordinary unit input. The negative signed
   direction persists despite convergence on every fixed input.
@@ -79,6 +88,7 @@ From the repository root with Python 3.10+, NumPy and SciPy, run
 ~~~sh
 OPENBLAS_NUM_THREADS=1 python3 -B beds/15-record-transport/checks/finite.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/15-record-transport/checks/layers.py
+OPENBLAS_NUM_THREADS=1 python3 -B beds/15-record-transport/checks/pairs.py
 ~~~
 
 [Finite checks](checks/finite.out) build all arrows in both directions
@@ -88,6 +98,8 @@ the absolute values and all marked inputs on a rescaled window.
 [Layer checks](checks/layers.out) verify the benchmark constants by
 rational arithmetic and test signed sampling, local conductor
 cancellation by direct additive transforms and the six-column masks.
+[Pair checks](checks/pairs.out) certify the uniform inequalities and sum
+the 2-layers directly for several ways the last copy can end.
 The spectral and integral calculations are floating-point diagnostics.
 These checks do not execute an admissible automorphic
 chain, assert that particular exponents occur or rebuild Lean.
