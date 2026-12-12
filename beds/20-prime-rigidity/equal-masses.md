@@ -13,15 +13,15 @@ assumptions on the ordinary Dirichlet functions.
 there are coefficients and a strictly increasing two-sided sequence
 \((\xi_j)_{j\in\mathbb Z}\) with
 \[
- \begin{split}
+ \begin{aligned}
  &c_p=0\quad(p\le P),\qquad
  0\le c_p\le C e^{-cK}p^{-1/2+\varepsilon}\quad(p>P),\\
  &\int w_0(x)h(x)\,dx-\sum_p c_p M_p(h)
-             =\frac1K\sum_{j\in\mathbb Z} h(\xi_j),                 \tag{10}\\
+             =\frac1K\sum_{j\in\mathbb Z} h(\xi_j),\\
  &\xi_0=0,\qquad
    \xi_{j+1}-\xi_j\sim\frac{2\pi}{K\log|\xi_j|}
                      \quad(|j|\to\infty).
- \end{split}
+ \end{aligned}                                                    \tag{10}
 \]
 Here \(c,C>0\) are independent of \(K,p\). The identity is exact
 for every real test of §2 of the first proof. In particular
@@ -201,12 +201,12 @@ These geometric tails satisfy
 The residual density on the real axis is \(R(Q)(x)=\Re J_Q(x)/\pi\),
 where
 \[
- \begin{split}
+ \begin{aligned}
  J_Q(z)={}&\int_0^{u_0} Q(u)e^{-izu}\,du\\
  &+\int_{u_0}^{\infty} Q(u)e^{-izu}(1-D(u,z))\,du\\
  &+\int_{u_0}^{\infty}\sum_\nu q_\nu(u)
    \left[\nu e^{-izu}(D(u,z)-P_\nu(u,z))-B_\nu(u,z)\right]du .
- \end{split}                                                       \tag{15}
+ \end{aligned}                                                       \tag{15}
 \]
 Extend by \(R(Q)(z)=(J_Q(z)+\overline{J_Q(\bar z)})/(2\pi)\).
 For bounded \(z\), \(1-D=O(|z|e^{-u/4})\), so all integrals
