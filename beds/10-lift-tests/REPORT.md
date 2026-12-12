@@ -2,7 +2,7 @@
 
 **Goal.** Starting with the actual lifted columns, their integral structures and their symmetries, construct a Hilbert space in which rational rescaling extends to unitary squeezing. On the cyclic space of a packet the generator should have the Dirichlet zero ordinates as its distinct energies, with the correct spectral weights. A stronger physical goal is to realize the same matrix elements with finite-energy approximations to an adelic grid code.
 
-**Status.** The arithmetic reference is [Bed 07](../07-theta-overlap/proof.md) with positivity as in [Bed 08](../08-positivity/REPORT.md), or from Dirichlet GRH. [Bed 09](../09-dilation/dilation.md) supplies the limiting dynamics for that metric. [Bed 11](../11-doubling/REPORT.md), [Bed 12](../12-three-scale/REPORT.md) and [Bed 13](../13-index-response/REPORT.md) give paper proofs of the numerical targets in tests 1–3 for one specified metric variation using the stated upstream results. Test 3 also has an index action on the marked translation lattices. [Bed 14](../14-dilation-metric/REPORT.md) proves 4a and 4b on supported windows modulo 5 and finds a negative direction on a joint span. A general action on the full twisted module, tests 4c and 4d, and tests 5–7 remain open. The checks in this directory evaluate the arithmetic reference only.
+**Status.** The arithmetic reference is [Bed 07](../07-theta-overlap/proof.md) with positivity as in [Bed 08](../08-positivity/REPORT.md), or from Dirichlet GRH. [Bed 09](../09-dilation/dilation.md) supplies the limiting dynamics for that metric. [Bed 11](../11-doubling/REPORT.md), [Bed 12](../12-three-scale/REPORT.md) and [Bed 13](../13-index-response/REPORT.md) give paper proofs of the numerical targets in tests 1–3 for one specified metric variation using the stated upstream results. Test 3 also has an index action on the marked translation lattices. [Bed 14](../14-dilation-metric/REPORT.md) proves 4a and 4b on supported windows modulo 5 and finds a negative direction on a joint span. A general action on the full twisted module, tests 4c and 4d, and tests 5–7 remain open. The checks here evaluate the arithmetic reference and validate the scoring methods on small examples.
 
 **Experimental rule.** Use one prescription for every scale and superposition. Specify its source vectors, symmetry projections, normalization, allowed deformation and cutoff maps before scoring it. The construction may use the character and the geometry of the record. Keep the reference Gram, prime coefficients and zero locations out of the construction. Factoring the reference Gram or attaching an unrelated oscillator reproduces the numbers without explaining them. A decisive test should identify where the proposed vectors or deformations are allowed by the actual highest weights and simultaneous integrality conditions.
 
@@ -111,6 +111,29 @@ Measure on a fixed test span, taking suprema over unit reference inputs, and com
 
 Require the errors to tend to zero. A summable bound on successive refinement and composition errors, with bounded products of transport norms, is a useful sufficient target for a coherent limit. Repeat with independent choices of plane and auxiliary record. A persistent change in the limiting Gram under those choices obstructs intrinsicness. The reference cell maps already compose exactly. The maps between full records are the unresolved part.
 
+### 5a. Transport between two records
+
+Take two admissible records \(R,R'\) with distinct level primes and the same character modulo 5. Keep the angular height, scalar choice and unweighted doubling \(S_{2,R}=\sqrt2\,C_{2,R}^*\) of [Bed 14](../14-dilation-metric/theorem.md#1-data-and-theorem). Specify a linear map \(T\) on the marked lifted data before choosing a packet basis. Explain its action on individual translates, the choices of seeds and coordinates, the allowed pairs of records and the cost of clearing denominators. A rule that recovers the packet coefficients in a chosen test family and re-encodes them in the target would assume the identification under test.
+
+On a fixed input family with room for doubling, measure both residual maps
+\[
+ L_{\rm state}=TV_R-V_{R'},\qquad
+ L_{\rm scale}=T S_{2,R}V_R-S_{2,R'}T V_R .
+\]
+Require their operator norms from the reference input Gram \(G\) to the following target norm to tend to zero.
+\[
+ \|w\|_{+,R'}^2=\|w\|_{0,R'}^2+
+                    \langle w,|D_{R'}|w\rangle_{0,R'} .
+\]
+Here \(D_{R'}\) is the derivative operator on all the target translates and the original terminal norm is divided by the seed length. The absolute value is used to measure errors. The arithmetic pairing still uses \(D_{R'}\) itself. Include the three scales \(1,2,3\) on \([1,12)\) to test the [negative direction](../14-dilation-metric/defects.md#1-six-vectors-with-one-negative-direction). Distinguish convergence on fixed input superpositions from stability on arbitrary sequences of normalized differences.
+
+**A score without diagonalizing the full operator.** For either residual \(L\) write \(D=D_{R'}\), \(H=L^*L\), \(Q=L^*DL\), \(M=(DL)^*DL\), using the unvaried target pairing. Write \(\lambda(A)=\sup_{z^*Gz=1}z^*Az\). For the squared error \(s=\sup_{z^*Gz=1}\|Lz\|_{+,R'}^2\),
+\[
+ \max\{\lambda(H+Q),\lambda(H-Q),\lambda(H+M/\log P')\}
+ \le s\le \lambda(H)+\sqrt{\lambda(H)\lambda(M)} .
+\]
+Indeed \(|D|\) dominates both signs of \(D\) and \(D^2/\log P'\) by the height bound. Cauchy–Schwarz gives the upper estimate. Apply \(D\) before any truncation. Taking the absolute value of a small compressed matrix can erase opposite signs. The [scorer](checks/transport.py) accepts residual columns, their full derivatives and the reference Gram. Its [synthetic test](checks/transport.out) compares with direct diagonalization at \(B=5,P'=401\). It checks the norm calculation only.
+
 ## 6. Does the lift generate the observed dynamics?
 
 **Conjecture.** On the limiting cyclic span, squeezing has the Cayley transform and generator of Bed 09. Test the action independently of the metric whenever the geometric construction provides one. The compact test is \(v=(\partial_y+1/2)g\), \(Cv=v-g\). Measure \(\|\widetilde C V_Rv-V_R(v-g)\|/\|V_Rv\|\), plus the norm leaking outside the packet sector. Merely assembling the reference action from overlaps tests the predicted compression, without verifying that the geometric operator acts that way.
@@ -138,6 +161,7 @@ From the repository root with Python 3.10+, NumPy and SciPy, run
 python3 -B beds/10-lift-tests/checks/grid_bound.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/targets.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/dilation.py
+OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/transport.py
 ~~~
 
 The [dilation checks](checks/dilation.out) verify the reference isometry on complete source cells and both orders of the product at resolutions 6 and 12. They use cell endpoints and the arithmetic reference alone. The tests on actual vectors must also control the components outside the encoded cells.

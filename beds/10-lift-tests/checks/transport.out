@@ -1,0 +1,3 @@
+PASS  unit vector with zero signed variation has positive norm 2.27774031
+PASS  full Fourier derivative and bounds agree with dense spectral tests
+PASS  dependent residuals, complex basis change and zero residual
