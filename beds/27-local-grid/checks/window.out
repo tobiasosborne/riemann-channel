@@ -1,0 +1,10 @@
+Bed 18 synthetic measured launch, first three lags 0.48302458 -0.04540750+0.00106922i 0.0
+Scalar factor length 12, all lags agree within 1e-9
+Limiting integral diagnostic, 3 packets and 51 times, before digit projection
+   n  minGram        taper length  entry err   motion     leakage
+  48  0.00170128      38.40     0.275014    1.005268   0.718676
+  96  0.00045369      76.80     0.154818    0.785858   0.582548
+ 192  0.00012428     153.60     0.121902    0.607850   0.457756
+ 384  0.00004295     307.20     0.107954    0.471763   0.352634
+ 768  0.00001006     614.40     0.033736    0.356115   0.279423
+PASS  motion row, finite factorization, interpolation and three-packet test
