@@ -56,17 +56,18 @@ def diamond(primes, gram):
     source, a, b, end = [Level(mod, p) for mod, p in zip((5, 65, 85, 1105), primes)]
     direct = factor(source, end)
     assert abs(source.mass*direct/end.mass-1) < 1e-14
-    pairs = list(combinations(("direct", "via13", "via17"), 2))
+    pairs = list(combinations(("direct", "via13", "via17", "target"), 2))
     scores = {pair: np.zeros((3, 3)) for pair in pairs}
     rows = 0
     for lo in range(isqrt(end.p)+1, isqrt(36*end.p)+1, 32768):
         m = np.arange(lo, min(lo+32768, isqrt(36*end.p)+1))
         m = m[np.gcd(m, end.b) == 1]
         rows += 2*len(end.div)*len(m)
+        encoded = samples(end, m)
         # All eight final divisor layers, both signs. No projection at a vertex.
         for d in end.div:
             old, r = parents(source, end, d, m)
-            routes = {"direct": direct*samples(source, r)}
+            routes = {"direct": direct*samples(source, r), "target": encoded}
             for name, mid in (("via13", a), ("via17", b)):
                 inter, u = parents(mid, end, d, m)
                 root, v = parents(source, mid, inter, u)
@@ -82,7 +83,7 @@ def diamond(primes, gram):
         ordinary = sqrt(eigvalsh(matrix, gram)[-1])
         assert ordinary > 0
         # I <= I+|D| <= (1+log P) I on the entire final translate space.
-        print(f"  {pair[0]:6s} vs {pair[1]:5s}  terminal {ordinary:.8f}  "
+        print(f"  {pair[0]:6s} vs {pair[1]:6s}  terminal {ordinary:.8f}  "
               f"positive upper bound {ordinary*sqrt(1+log(end.p)):.8f}")
     wrong = (source.p/end.p)**.25*sqrt(len(source.div)/len(end.div))
     assert abs(wrong/direct-sqrt(192/221)) < 1e-14

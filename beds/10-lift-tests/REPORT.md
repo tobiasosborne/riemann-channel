@@ -160,6 +160,30 @@ Use the same reference input Gram and the same full target norm as in 5a. The ex
 
 **Integral cost.** [Prefix indices](../16-path-independence/integrality.md) can be large even on an exact return. Rounding each arrow separately to a unit can destroy that return. [Choosing one unit at each record](../16-path-independence/integrality.md#units-chosen-once-per-record) preserves all return factors and removes the finite-place cost on raw marked modules, including for differences of routes. The external packet normalization still has its own cost. Both choices leave the layer obstruction in place.
 
+### 5c. Can the records incorporate every prime?
+
+**Conjecture.** Allow the arithmetic parameters of the record to vary while keeping the Bed 11 angular rule, scalar normalization and character fixed. Construct a directed family of actual marked lifts with increasing prime support. Every fixed compact packet family should eventually see the full arithmetic pairing, and every fixed integer dilation should eventually act with vanishing error when its supports fit. Prove convergence under specified growth conditions and distinguish a sequence with these properties from uniformity over all admissible records. The [fixed family misses 13](../14-dilation-metric/theorem.md#5-geometry-cost-and-support) at every depth.
+
+**First extension.** Enlarge the support to include 13 while retaining the old primes. Preserve all limiting overlaps on the old windows. On a window containing \(f\) and \(U_{13}f\), require action error \(O_F(k^{-1/2})\) in the full positive norm and measure the new mixed entry. Compare dilations across records only once the index is supported at both ends. The old \(S_{13}\) is identically zero.
+
+**Independent predictions.** Take \(f(y)=\sqrt{301}\,y^{-1}\mathbf1_{[1,301/300)}(y)\), an ordinary unit packet, and \(U_r f(y)=r^{-1/2}f(y/r)\). For \(r,s\) among \(1,13,17,169,221,289\), an integer \(n\) can join the two supports only when \(nr=s\). Indeed both \(s\) and any overlapping \(nr\) are less than 300, and their difference has magnitude less than one. Thus auxiliary primes cannot affect the following limiting **changes** to the old mixed entries. For \(G(f,U_n f)\) the new terms are
+\[
+ \begin{array}{c|ccccc}
+ n & 13 & 17 & 169 & 221 & 289\\ \hline
+ \Delta G & i\log(13)/\sqrt{13} & -i\log(17)/\sqrt{17} &
+ \log(13)/13 & 0 & \log(17)/17 .
+ \end{array}
+\]
+The real-place and conductor contributions cancel in the change. The dilation at 221 must compose in both orders despite its zero direct logarithmic response. On the four scales \(1,13,17,221\), the two increments act on separate factors of the square of scales. Their sum has operator norm \(\log(13)/\sqrt{13}+\log(17)/\sqrt{17}\) in ordinary coordinates. The [reference calculation](checks/prime_support.py) extracts the coefficients from the all-integer incidence solve, removing a prime by setting multiples of it to zero. It checks every matrix entry in both orders and [encloses the four nonzero magnitudes](checks/prime_support.out) using rational bounds.
+
+**Transport test.** Compare adding 13 then 17, adding 17 then 13, and going directly to the same enlarged record. Account for all additional primes forced by the parameter choices. Measure both the path score of 5b and the state score of 5a against the independently encoded target, with no intermediate packet projection. Compare the signed forms to the old limits on supported windows and to the corrected limits on enlarged ones. Track finite-place costs.
+
+For the [synthetic control](checks/support_paths.py) the squarefree moduli are \(5,65,85,1105\). On each leg of the nested support extension use the Bed 15 parent rule with mass ratio
+\[
+ (P/P')^{1/4}\sqrt{M\mu/(M'\mu')},\qquad \mu=\varphi(B)/B .
+\]
+Here \(M\) counts divisors. Dropping the density factor still gives telescoping products but multiplies the output of **every** route by \(\sqrt{192/221}\). The [saved checks](checks/support_paths.out) enumerate all marked target rows for the three scale packets on \([1,6)\), combining equal sign contributions. They give terminal norms and upper bounds in the positive norm using \(1+|D|\le(1+\log P)I\) at the endpoint. These small levels test the scoring procedure only.
+
 ## 6. Does the lift generate the observed dynamics?
 
 **Conjecture.** On the limiting cyclic span, squeezing has the Cayley transform and generator of Bed 09. Test the action independently of the metric whenever the geometric construction provides one. The compact test is \(v=(\partial_y+1/2)g\), \(Cv=v-g\). Measure \(\|\widetilde C V_Rv-V_R(v-g)\|/\|V_Rv\|\), plus the norm leaking outside the packet sector. Merely assembling the reference action from overlaps tests the predicted compression, without verifying that the geometric operator acts that way.
@@ -189,6 +213,8 @@ OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/targets.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/dilation.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/transport.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/paths.py
+OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/prime_support.py
+OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/support_paths.py
 ~~~
 
 The [dilation checks](checks/dilation.out) verify the reference isometry on complete source cells and both orders of the product at resolutions 6 and 12. They use cell endpoints and the arithmetic reference alone. The tests on actual vectors must also control the components outside the encoded cells.
