@@ -1,0 +1,15 @@
+PASS  normalized difference within 0.115 of the form without 2
+PASS  a common direction has terminal Rayleigh quotient below -0.021
+PASS  five positive directions by the two-block lower bound
+PASS  full commutator norm above 1/16 whenever k' > k
+Comparison integrals only, conditional on the indicated exponents
+ k   k'  copies  last  min(TX,TY)  min(TX,S'TJ)  worst fixed-vector value
+113   28      1   113   -0.0767628       n/a       -0.0740350
+ 28   28      1   113   -0.0767628       n/a       -0.0740350
+ 28   29      2     4   -0.0588864   -0.0361383    -0.0328020
+ 28   57      3     3   -0.0799922   -0.0652493    -0.0620435
+ 28   85      4     2   -0.0754394   -0.0609136    -0.0578035
+ 28  113      5     1   -0.0544295   -0.0371466    -0.0341121
+ 28  784     28    86   -0.1377363   -0.1377333    -0.1343806
+113  114      2     4   -0.1002944   -0.0783693    -0.0775724
+PASS  five positive and one negative on each applicable integral
