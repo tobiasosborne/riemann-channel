@@ -1,0 +1,8 @@
+Limiting integral diagnostic. Taper decisions use only the cell row.
+   n   length  tolerance   grid loss  entry err  motion     leakage
+  48     14.4  0.100000    0.073933   0.273577   1.003833   0.717689
+  96     14.4  0.100000    0.067126   0.154304   0.784909   0.581859
+ 192     14.4  0.100000    0.061715   0.121633   0.607175   0.457252
+ 384     14.4  0.063440    0.054785   0.107725   0.471264   0.352261
+ 768     19.2  0.036052    0.029907   0.033697   0.355906   0.279261
+PASS  all padded grid lags and held-out comparisons before digit projection

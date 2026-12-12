@@ -81,6 +81,13 @@ tested, reaching **614.4**. The eventual uniform bound from (6)
 is not visible on these meshes. These measurements precede digit
 discretization and do not test an admissible automorphic chain.
 
+[A shorter option](short.md) trades exact agreement on all cells
+for a prescribed error on the measured packet translations. At
+768 cells it cuts log taper length from 614.4 to **19.2** with
+a sampled maximum entry error of 0.03370. It falls back to the
+full rule whenever necessary, preserving the asymptotic bounds.
+The 32-fold shortening is a result on this example only.
+
 [The band check](checks/bands.out) verifies exact translation
 covariance and preservation of complex cross terms on finite
 sequences. At 768 cells, matching the translation derivative
@@ -97,4 +104,5 @@ From the repository root with Python, NumPy and SciPy run
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -B beds/27-local-grid/checks/window.py
 python3 -B beds/27-local-grid/checks/bands.py
+python3 -B beds/27-local-grid/checks/short.py
 ~~~
