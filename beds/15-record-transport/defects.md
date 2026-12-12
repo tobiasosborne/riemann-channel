@@ -103,14 +103,15 @@ miss an error.
 
 ## Reverse direction
 
-On the target bottom layer \(TSJ=0\) and \(TJU\) has exactly
-\(1/d'\) of its squared mass there since its coefficients are
-independent of the target divisor. Consequently
+On the target bottom layer \(TSJ=0\) and \(TJU\) agrees there
+with \(J'U\) up to ordinary error at most
+\(A_0\sqrt{(\bar h+2\bar h')/d'}\) by the per-divisor rectangular
+bound in [height](height.md#position-and-sampling). Consequently
 \[
  \|TZ_2 f\|_+\ge\|TZ_2 f\|_0\ge
-        \sqrt{d/d'}\,\|TJU f\|_0 .
+        \sqrt{d/d'}\,\big(\|J'U f\|_0-A_0\sqrt{\bar h+2\bar h'}\big)
 \]
-On the reverse of the preceding sequence this diverges for fixed
+for ordinary unit inputs. On the reverse of the preceding sequence this diverges for fixed
 nonzero \(f\), even though \(\|Z_2 f\|_+\) stays bounded by
 Bed 14 (4),(6). Thus instability can occur on normalized differences
 of genuine images, without taking single-translate probes. It is

@@ -55,13 +55,13 @@ Let \(b=\gcd(B,B')=\min(B,B')\). For **each target label**
 \[
  \begin{split}
  i_p&=v_p(a')\bmod\ell_p\quad(0\le i_p<\ell_p),\qquad a=\prod p^{i_p},\\
- c&=(-m')\bmod b\quad(0<c<b),\qquad y=m'/\sqrt{P'},\\
- j&=\lceil y\sqrt P/b\rceil,\qquad m=bj-c .
+ D_a&=ab,\qquad c=(-m')\bmod D_a\quad(0<c<D_a),\\
+ y&=m'/\sqrt{P'},\qquad j=\lceil y\sqrt P/D_a\rceil,\qquad m=D_a j-c .
  \end{split}                                                     \tag{1}
 \]
 Keep the sign. If \(m/\sqrt P\notin W\), leave that row zero.
 The choice of the right endpoint makes a complete block
-\(((j-1)b,jb]\) select its unit representatives once each.
+\(((j-1)D_a,jD_a]\) select its unit representatives once each.
 The same primes occur on both sides, so \(m>0\) is a unit and
 \(m\equiv m'\pmod5\). In particular this rule does not even need
 the values of the character. The ceiling can be decided by comparing
@@ -77,7 +77,7 @@ masses per label. Each source translate is sent to the indicated
 sum of target translates, possibly empty. Arbitrary coefficients on
 distinct residues, signs, blocks and divisor layers remain independent
 input data. For example a single sign and a single residue feed only
-that sign and that residue modulo \(b\). Even the two signs are never
+that sign and that residue modulo \(D_a\). Even the two signs are never
 averaged. There is no inversion of a packet map.
 
 ### Before reduction
@@ -86,11 +86,17 @@ Use the [rational translation parameters of Bed 13](../13-index-response/restric
 The lattice \(A_a=a^{-1}\mathbb Z\) carries numerator steps and
 \(L_{a,d}=(d/a)\mathbb Z\) carries blocks of length \(d\). Replacing
 \(B\)-blocks by \(b\)-blocks means taking all the classes in
-\(L_{a,b}/L_{a,B}\), and likewise on the other side. The two
-endpoints are in the signed cosets with origins \(-\epsilon c/a\)
+\(L_{a,b}/L_{a,B}\), and likewise on the other side. Group \(a\)
+successive such blocks on **both** sides, retaining each unit
+offset. This uses the common translation step \(b\) on the source
+parameter itself. For \(B\mid B'\) this preserves the full source
+finite residue of Bed 11 (S4), since
+\((B/a)m\bmod B^2\) determines \(m\bmod aB\).
+Retaining this information is useful for [operator stability](stability.md).
+The two endpoints are in the signed cosets with origins \(-\epsilon c/a\)
 and \(-\epsilon c/a'\). In each recentered block lattice use the
-real coordinate given by multiplying the positive generator coordinate
-by \(b/\sqrt P\) or \(b/\sqrt{P'}\), respectively. Formula (1)
+real coordinate given by scaling numerator units by \(1/\sqrt P\)
+or \(1/\sqrt{P'}\), respectively, including the offset. Formula (1)
 takes the cell containing the target point and follows the same unit
 offset inside it. The square-root scales come from the two self-dual
 level pairings. This is a sampling correspondence. The real ratio
@@ -100,7 +106,7 @@ The divisor rule repeats the source chains of intermediate lattices
 from their bottom, with a final incomplete copy allowed. More explicitly
 \(a'=a\prod_p p^{q_p\ell_p}\) for \(q_p=\lfloor v_p(a')/\ell_p\rfloor\).
 In each copy the change of generators uses that one dilation.
-Thus \(A_a\subset A_{a'}\) and \(L_{a,b}\subset L_{a',b}\).
+Thus \(A_a\subset A_{a'}\) and \(L_{a,D_a}\subset L_{a',D_a}\).
 At any rational prime \(r\) the local indices are
 \[
  \begin{array}{c|c}
@@ -108,13 +114,15 @@ At any rational prime \(r\) the local indices are
  L_{a,d}\subset A_a & r^{v_r(d)}\\
  L_{a,B}\subset L_{a,b},\quad L_{a',B'}\subset L_{a',b}
        & r^{v_r(B/b)},\quad r^{v_r(B'/b)}\\
- A_a\subset A_{a'},\quad L_{a,b}\subset L_{a',b}
+ L_{a,D_a}\subset L_{a,b},\quad L_{a',D_a}\subset L_{a',b}
+       & r^{v_r(a)}\quad\text{each}\\
+ A_a\subset A_{a'},\quad L_{a,D_a}\subset L_{a',D_a}
        & r^{v_r(a'/a)}\quad\text{each}.
  \end{array}
 \]
 For doubling add index 2 on its own block lattice. These indices
 refer to rational parameters before reduction. In particular a
-\(b\)-block step on the target can be fractional. The original
+\(D_a\)-block step on the target can be fractional. The original
 \(B'\)-block step is integral. Denominators in labels are units at
 the relevant level, and the half in the root matrix is as in Bed 13.
 There is no subgroup of either prime order root group realizing
@@ -164,6 +172,9 @@ per fixed residue and sign, and the factors count exponent copies.
 For \(P'\ge P,\ k'\ge k\) this is at most
 \((1+\sqrt{P/P'})\prod_p(1+\ell_p/\ell'_p)\le128\).
 Always \(\|T\|_{+\to+}\le\sqrt{(1+\log P')\Gamma}\).
+On increasing pairs [a stronger estimate](stability.md) is uniform
+for the whole marked input space, with the input norm using the
+full derivative.
 Conversely, as soon as one arrow survives, testing a parent gives
 \(\|T\|_{+\to+}\ge\sigma/\sqrt{1+\log P}\). An arrow exists
 eventually on any fixed nonempty window since both meshes shrink.

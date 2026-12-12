@@ -127,17 +127,20 @@ class Level:
 
 def correspondence(x, y):
     """Parent formula with integer endpoint tests, checked by enumerating children."""
-    p, t, b = x.p, y.p, gcd(x.b, y.b)
+    p, t, common = x.p, y.p, gcd(x.b, y.b)
     up = np.full(len(y.m), -1)
     for (a, m), row in y.position.items():
+        source = power_remainder(a, x.b)
+        b = source*common
         j = isqrt((m*m*p-1)//(t*b*b))+1
         parent = (b*j-(-abs(m) % b))*(1 if m > 0 else -1)
-        up[row] = x.position.get((power_remainder(a, x.b), parent), -1)
+        up[row] = x.position.get((source, parent), -1)
     down = np.full_like(up, -1)
     # Copy the translated rational lattices. Search every child in each block.
     copies = [r for r in y.div if all(valuation(r, q) % (valuation(x.b, q)+1) == 0
                                      for q in (2, 5))]
     for (a, m), col in x.position.items():
+        b = a*common
         j = (abs(m)-1)//b+1
         lo, hi = [isqrt((k*b)**2*t//p) for k in (j-1, j)]
         first = lo+1+(abs(m)-lo-1) % b
@@ -154,7 +157,7 @@ def correspondence(x, y):
     cols = up[rows]
     sigma = (p/t)**.25*sqrt(len(x.div)/len(y.div))
     assert abs(sigma-y.mass/x.mass) < 1e-14
-    assert np.all((y.m[rows]-x.m[cols]) % b == 0)
+    assert np.all((y.m[rows]-x.m[cols]) % (x.a[cols]*common) == 0)
     assert np.all(y.m[rows]*x.m[cols] > 0)
     count = np.bincount(cols, minlength=len(x.m))
     n = csr_matrix((np.ones(len(rows), int), (rows, cols)), shape=(len(up), len(count)))
@@ -183,7 +186,7 @@ def compare(x, y, dense=False):
     assert eigvalsh(ref, basis.T @ basis)[0] > .16
     # Compare actual child vectors with independent profile evaluations.
     m = y.m
-    b = min(x.b, y.b)
+    b = min(x.b, y.b)*np.array([power_remainder(int(a), x.b) for a in y.a])
     parent = (b*np.ceil(abs(m)*sqrt(x.p/y.p)/b).astype(int)-(-abs(m) % b))
     l = (parent+x.b-1)//x.b
     coarse = parent-x.b*(l//2)
