@@ -180,14 +180,18 @@ python3 -B beds/18-rational-clock/checks/limits.py
 python3 -B beds/18-rational-clock/checks/spectrum.py
 ~~~
 
-## What this leaves open
+## Scope and later developments
 
-The input seed, four rows, origin choices, character, scalar
-normalization and angular variation are still marked. The proof
-does not determine the variation intrinsically from an unmarked
-twisted module. Nor does it assert positivity on all finite
-differences or arbitrary-path stability. [Bed 17's obstruction](../17-prime-completeness/long-paths.md)
-remains. Extending the same prescription to a different conductor
-and recovering the conductor-one pole terms are separate tests.
-A physical grid code requires its own normalizable states and
-energy estimates.
+The seed, frame, origin choices, character, scalar normalization
+and angular variation are marked inputs here. This proof asserts
+neither positivity on all finite differences nor arbitrary-path
+stability. [Bed 17's obstruction](../17-prime-completeness/long-paths.md)
+remains.
+
+[Bed 19](../19-unmarked/REPORT.md) uses a correlated trace to
+remove the chosen frame from measurements and gives two selection
+tests. [Bed 22](../22-zero-mode/REPORT.md) extends the derivative
+to include both conductor-one pole terms. [Bed 25](../25-common-response/REPORT.md)
+gives a converse for common contractive responses. [Bed 26](../26-grid-code/REPORT.md)
+encodes this measured clock in normalizable states with bounded
+time error and explicit resource growth.

@@ -87,17 +87,22 @@ integer masses in the original normalization. Multiplying the
 equal-mass identity by an integer \(K\) to get unit masses also
 multiplies the archimedean coefficient by \(K\). The degree changes.
 The equal-mass result has implications at that larger degree which
-warrant independent scrutiny. No higher-degree classification is
-assumed or used.
+warrant independent scrutiny. [Bed 23](../23-higher-degree/REPORT.md)
+separates that proposed implication and its audit from these
+two constructions. No higher-degree classification is assumed
+or used here.
 
 In particular the positivity and compactness checks on a limiting
 metric cannot replace the local normalization or ordinary motion
 tests on the marked lifts. These examples are forms on log waves.
 We have not realized the modified coefficients by the
 [Bed 17 arrays](../17-prime-completeness/packets.md) or by the
-[Bed 18 clock](../18-rational-clock/REPORT.md). The constructions
-leave open the variant with the scalar fixed to zero in advance,
-and do not have the unweighted direction count with leading constant
+[Bed 18 clock](../18-rational-clock/REPORT.md). With the scalar
+fixed to zero, [Bed 24](../24-fixed-conductor/REPORT.md) proves
+rigidity for these tied real multipliers. With a shared contractive
+response and the full principal sector, [Bed 25](../25-common-response/REPORT.md)
+gives another restriction. The constructions here lack the
+unweighted direction count with leading constant
 \(1/\pi\). They give no practical estimate for the onset of the
 large-grid or large-\(K\) bounds.
 

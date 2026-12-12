@@ -2,7 +2,29 @@
 
 **Goal.** Starting with the actual lifted columns, their integral structures and their symmetries, construct a Hilbert space in which rational rescaling extends to unitary squeezing. On the cyclic space of a packet the generator should have the Dirichlet zero ordinates as its distinct energies, with the correct spectral weights. A stronger physical goal is to realize the same matrix elements with finite-energy approximations to an adelic grid code.
 
-**Status.** The arithmetic reference is [Bed 07](../07-theta-overlap/proof.md) with positivity as in [Bed 08](../08-positivity/REPORT.md), or from Dirichlet GRH. [Bed 09](../09-dilation/dilation.md) supplies the limiting dynamics for that metric. [Bed 11](../11-doubling/REPORT.md), [Bed 12](../12-three-scale/REPORT.md) and [Bed 13](../13-index-response/REPORT.md) give paper proofs of the numerical targets in tests 1–3 for one specified metric variation using the stated upstream results. Test 3 also has an index action on the marked translation lattices. [Bed 14](../14-dilation-metric/REPORT.md) proves 4a and 4b on supported windows modulo 5 and finds a negative direction on a joint span. [Bed 15](../15-record-transport/REPORT.md) proves 5a between marked records. [Bed 16](../16-path-independence/REPORT.md) proves 5b asymptotically on fixed packet families and gives a counterexample on general marked inputs. [Bed 17](../17-prime-completeness/REPORT.md) proves 5c on specified refinements with increasing prime support and finds a limit to path independence on unrestricted refinements. [Bed 18](../18-rational-clock/REPORT.md) gives rational and continuous squeezing on marked packets and proves test 6 for the measured cyclic construction modulo 5 using Dirichlet GRH for spectral identification. Tests 4c, 4d and 7, removing the markings and a general action on full twisted modules remain open. The checks here evaluate the arithmetic reference and validate the scoring methods on small examples.
+**Status.** The seven tests now have scoped answers. The
+[research guide](../RESEARCH.md) separates the choices in the
+construction from the conclusions of the converse arguments.
+The arithmetic reference is [Bed 07](../07-theta-overlap/proof.md)
+with positivity as in [Bed 08](../08-positivity/REPORT.md), or
+from Dirichlet GRH. [Bed 09](../09-dilation/dilation.md) supplies
+the limiting dynamics.
+
+| Test | What has been obtained |
+|---|---|
+| 1–3 | [Doubling](../11-doubling/REPORT.md), [complex phase](../12-three-scale/REPORT.md) and [prime-power response](../13-index-response/REPORT.md) on the specified metric variation and marked translation lattices. |
+| 4a–4b | [Metric and motion](../14-dilation-metric/REPORT.md) on supported windows modulo 5. A joint residual span has a negative direction. |
+| 4c–4d | [One extra finite operation](../22-zero-mode/REPORT.md) gives the zeta pole terms and predicts conductor 7. It preserves the old fixed nonprincipal limits. |
+| 5a–5c | [Transfer](../15-record-transport/REPORT.md), [asymptotic path independence](../16-path-independence/REPORT.md) and [prime completeness](../17-prime-completeness/REPORT.md) on specified refinements. Counterexamples bound the scope of path independence. |
+| 5d–6 | [The rational clock](../18-rational-clock/REPORT.md) gives continuous motion and a measured cyclic Hamiltonian. Spectral identification uses GRH in the selected sector. |
+| 7 | [Finite-energy states](../26-grid-code/REPORT.md) with one squeezed oscillator and finite cyclic digits give a uniform approximation to the measured clock with high resource cost. |
+
+[Bed 19](../19-unmarked/REPORT.md) removes frame choices from the
+measurements using a trace. An invariant metric on the original
+columns fails test 1. The local comparison rules and orientation
+of the character remain inputs. A general action on full twisted
+modules remains open. The checks in this bed evaluate the
+reference and validate the scoring methods on small examples.
 
 **Experimental rule.** Use one prescription for every scale and superposition. Specify its source vectors, symmetry projections, normalization, allowed deformation and cutoff maps before scoring it. The construction may use the character and the geometry of the record. Keep the reference Gram, prime coefficients and zero locations out of the construction. Factoring the reference Gram or attaching an unrelated oscillator reproduces the numbers without explaining them. A decisive test should identify where the proposed vectors or deformations are allowed by the actual highest weights and simultaneous integrality conditions.
 
@@ -96,7 +118,28 @@ Test \(n=2,3,6\) and both orders of the product. On \([1,7)\) at resolution 6, t
 
 **Limit of the claim.** [Joint positivity holds](../14-dilation-metric/signs.md#3-joint-positivity-on-the-benchmark-including-unprojected-images) on the benchmark and common two-cell tests. On \([1,12)\) the actual and intended doubled triples from Bed 12 together have [exactly one negative direction](../14-dilation-metric/defects.md#1-six-vectors-with-one-negative-direction). Pairing convergence for each fixed input is compatible with a negative Rayleigh quotient on a normalized difference. Any transport in test 5 must specify the space on which it preserves a positive metric.
 
-The remaining parts of test 4 are **4c**, prediction at conductor 7, and **4d**, recovery of the two Poisson terms at conductor one from the lifted data.
+### 4c and 4d. Conductor 7 and the zeta pole
+
+**Test.** Use the same rule to predict the quadratic character
+at conductor 7 and to recover both Poisson terms at conductor one
+from the lifted data.
+
+**Result.** [The translation average](../22-zero-mode/operator.md)
+reads one boundary moment. Preceding it by the inverse angular
+weight reads the other. The unit residues cancel both limits
+in every nonprincipal sector. At conductor one
+[bounded motion](../22-zero-mode/necessity.md) forces the two
+crossed terms with coefficient one among stationary corrections
+of minimum rank. The operation extends the finite Bed 11 derivative.
+On the 36 and 48 cells of \([1,7)\), the [first integer thresholds](../22-zero-mode/certificates.md)
+for \(\eta<1\) are 94 and 131 for conductor 7, 752 and 1123 for
+zeta. Both uncorrected zeta comparisons have a negative direction.
+
+**Reverse test.** [Measuring within layers](../25-common-response/layers.md)
+keeps the same pole coefficient for arbitrarily correlated
+denominator amplitudes. A positive pure point zeta limit then
+forces ordinary prime motion and excludes the escaping scalar
+with the stated common encoding.
 
 ## 5. Are these really the same states at different cutoffs?
 
@@ -208,6 +251,15 @@ Compute matrices before comparing with external ordinates. [Bed 09's saved run](
 
 **Numerical scope.** The [small arrays](../18-rational-clock/checks/finite.out) test incidences, full derivative scores and measured three-time Grams. The [451-state comparison](../18-rational-clock/checks/spectrum.out) uses the arithmetic integral and the discrete launch differences. The six raw energy errors are below \(0.0002\) in that model. Neither experiment executes an admissible automorphic chain.
 
+**Which hypotheses matter?** [Compactness](../20-prime-rigidity/REPORT.md)
+alone with a free scalar fails to select the prime weights.
+[Integer normalized masses](../21-integer-masses/REPORT.md)
+classify degree-one responses. Keeping instead the exact
+conductor in the tied mod-5 problem, [Bed 24](../24-fixed-conductor/REPORT.md)
+obtains all weights from positivity. The [principal-sector test](../25-common-response/REPORT.md)
+allows independent complex changes on every power within the
+unit disk.
+
 ## 7. Can a finite-energy grid code realize it?
 
 **Stronger conjecture.** There are normalized approximants with joint real and finite-place displacement constraints and a physical evolution implementing the algebraic squeeze on encoded packets. At doubling the real cross-commutator in test 1 is \(-1\). A digit pair with \(XZ=-ZX\) contributes another \(-1\), making the joint operations commute. Demonstrating phase cancellation is easy. Producing the correct nonzero overlaps from the same constrained states is the challenge.
@@ -218,6 +270,18 @@ For a fixed finite packet family F and time horizon T, compare normalized encode
  {\sqrt{\mathcal E_\chi(f,f)\mathcal E_\chi(g,g)}} .
 \]
 Report the largest complex error over \(f,g\in F,\ |t|\le T\), the largest joint stabilizer residual, leakage, mean excitation and digit dimension. Begin with \(T=\log3\) and the three packets, then increase T. If only a time mesh is tested, give its spacing and a continuity bound before claiming uniform control. A physical realization needs the errors to vanish for each fixed F and T with explicit resource growth. An abstract positive metric alone need not admit such a realization.
+
+**Result for a joint rational grid.** [Bed 26 (9)](../26-grid-code/realization.md#time-error-and-leakage)
+bounds state error and leakage on the full finite code, uniformly
+in time. [Preparing the measured launch coordinates](../26-grid-code/clock.md)
+gives the desired fixed-family limit. The digit generator is
+independent of the clock. State preparation uses its measured
+matrix. [Small registers](../26-grid-code/checks/physical.out)
+have large leakage. [The leading cost](../26-grid-code/optimum.md)
+at fixed clock is exponential in \(2\pi T/\epsilon\) for the
+stronger state-norm requirement with joint stabilizers. This
+does not determine the price of selected scalar overlaps or
+of fault-tolerant error correction.
 
 ## Reproduce the reference tests
 
