@@ -1,0 +1,17 @@
+PASS  rational constants for (1), (8), (9), (15)-(16), (23) and depth choices
+Increment by 500 in t, direct enumeration of the new tail of each period
+     d        n      normalized bottom mass     direct mass
+    44113     44113                 1.002568        1.000000
+   440113    440113                10.002364        1.000000
+  4400113   4400113               100.000318        1.000000
+ 44000113  44000113               999.979864        1.000000
+PASS  repeated masks, copy counts and both short-shift bounds
+Sparse 2-axis comparison integrals only, no assumed occurrence of the examples
+    d         d_A          d'       common mass     distance    signed difference
+  113       10849      1225953      0.00903297   1.41152956       -0.2136162269
+  201       36985      7434001      0.00502906   1.41258601       -0.2127705513
+  377      135721     51166833      0.00266724   1.41331172       -0.2121692836
+  729      519049    378386737      0.00137559   1.41373801       -0.2118120697
+ 1433     2029129   2907741873      0.00069882   1.41396925       -0.2116174381
+limit                                    0.00000000   1.41421356       -0.2114113091
+PASS  direct and repeated residues, both directed 2-edges and negative witness
