@@ -3,7 +3,9 @@ PASS  0.028281106038910 < Im W < 0.028281106038911
 PASS  0.164335357783411 < arg W < 0.164335357783412
 PASS  record box, minimum eigenvalue > 0.04 and Im W > 0.014
 PASS  entry and loop error constants
+PASS  a nonpositive loop orientation forces c2(a) > (10/9) c2(0)
 PASS  alternative scalar a = -0.07 gives a positive limit with Im W < -0.002073
+PASS  -0.067342277 < a* < -0.067342276 and 0.916039901 < c* < 0.916039903
 PASS  comparison integral Im W is positive at B = 30, 60 and negative at B = 120
 Small congruent levels, nine real measurements per triple
  B       P  rho  min eigen       Re W       Im W    max entry error   loop error

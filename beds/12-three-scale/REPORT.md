@@ -227,6 +227,51 @@ The subtraction inside the parentheses is \(2du\) on edge 23 and zero
 on 12 and 31. This is a separate diagnostic. The loop in (1) uses the
 derivatives of the original entries.
 
+### 3.1 Can a scalar reverse the loop while preserving test 1?
+
+**No.** In fact, for either triple on every applicable record, a scalar
+change that makes the loop imaginary part nonpositive while retaining a
+positive metric increases the normalized doubling overlap by **more than
+one ninth** of its original value. In the limit it must move that overlap
+from \(0.751656\ldots\) to at least \(0.916039\ldots\).
+
+Write \(G=\widetilde G_R^{(\rho)}\), \(H=H_R^{(\rho)}(0)\). Up to constant
+rescaling, the derivative of any differentiable positive scalar times
+the metric family has the form \(G(a)=G+2aH\), with \(2a\) the logarithmic
+derivative of that scalar at zero. Put \(x_i=G_{ii}\) and \(h_i=H_{ii}\).
+Since \(H_{12}=H_{31}=0\) and \(H_{23}\) is real, the two observables obey
+\[
+ \begin{aligned}
+ c_2(a)&=\frac{|G_{12}|}{\sqrt{(x_1+2ah_1)(x_2+2ah_2)}},\\
+ \Im W(G(a))&=\frac{N+aS}{\prod_{i=1}^3(x_i+2ah_i)},\\
+ N&=\Im(G_{12}G_{23}G_{31}),\qquad S=2H_{23}\Im(G_{12}G_{31}).
+ \end{aligned}
+\]
+The doubling overlap is strictly decreasing wherever the diagonals are
+positive. In particular keeping its exact unshifted value forces \(a=0\).
+The box of §2 gives \(N>0.001\) and
+\[
+ 0<0.257\cdot0.200-0.123\cdot0.013
+ \le\Im(G_{12}G_{31})\le0.258\cdot0.220.
+\]
+By [entries (4)](entries.md#2-uniform-comparison-for-both-triples),
+\(0<H_{23}<0.205\) and \(h_i>0.499\). Therefore \(S>0\) and \(0.042S<0.001\).
+For a nonpositive imaginary part we need \(a\le-N/S<-0.042\). This forces
+\(x_i+2ah_i<0.9x_i\), since \(2\cdot0.042\cdot0.499>0.1\cdot0.411\).
+Substitution gives \(c_2(a)>(10/9)c_2(0)\).
+
+In the limit the unique zero of the numerator and its doubling overlap are
+\[
+ a_*=-\frac{\Im(z_{12}z_{23}z_{31})}{2u\,\Im(z_{12}z_{31})},
+ \qquad c_*=\frac{|z_{12}|}{d+a_*}.
+\]
+The [rational check](checks/certificate.py) gives
+\(-0.067342277<a_*<-0.067342276\) and
+\(0.916039901<c_*<0.916039903\). The limiting matrix remains positive
+there by convexity between \(a=-0.07\) and \(a=0\).
+Thus the two tests together detect this particular freedom. This argument
+does not exclude changes to the angular weights or packet encoding.
+
 ## 4. Rational certificate
 
 Run from the repository root with Python 3 and assertions enabled.

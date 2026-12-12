@@ -174,6 +174,17 @@ def check_records():
     assert (a*b+a*c+b*c)/x.lo**3 + 3*a*b*c/x.lo**4 < 5
     print("PASS  entry and loop error constants")
 
+    # Section 3.1. Use the same entry box and the unvaried metric error.
+    h23 = U + interval("-0.000001", "0.000001")
+    h23.inside(0, "0.205")
+    h_min = Q(1, 2) - Q("0.000001")
+    assert h_min > Q("0.499")
+    a, b, _, _, e, f = edges
+    slope = 2*h23*(a*f-b*e)
+    assert slope.lo > 0 and Q("0.042")*slope.hi < Q("0.001") < im.lo
+    assert 2*Q("0.042")*h_min > x.hi/10
+    print("PASS  a nonpositive loop orientation forces c2(a) > (10/9) c2(0)")
+
 
 def check_scalar():
     # Sensitivity only. No such rescaling is applied to the measured columns.
@@ -184,6 +195,18 @@ def check_scalar():
     assert det.lo > Q("0.0015")
     (im/(x*x*x)).inside("-0.002074", "-0.002073")
     print("PASS  alternative scalar a = -0.07 gives a positive limit with Im W < -0.002073")
+
+    # The zero of the loop numerator is inside the positive interval just checked.
+    d, *edges = entries(1, 1, 1, 0)
+    a, b, _, _, e, f = edges
+    _, im = numerator(*edges)
+    crossing = -im / (2*U*(a*f-b*e))
+    crossing.inside("-0.067342277", "-0.067342276")
+    diagonal = d + crossing
+    assert diagonal.lo > 0
+    squared = (a*a+b*b) / (diagonal*diagonal)
+    squared.inside(Q("0.916039901")**2, Q("0.916039903")**2)
+    print("PASS  -0.067342277 < a* < -0.067342276 and 0.916039901 < c* < 0.916039903")
 
 
 def check_small_moduli():
