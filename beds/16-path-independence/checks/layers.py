@@ -89,6 +89,32 @@ def count_copies():
     print("PASS  repeated masks, copy counts and both short-shift bounds")
 
 
+def phase_masks():
+    # Compare the exact average over nontrivial phases against direct complex
+    # differences of the two parent functions. Include incomplete last blocks.
+    cases = [(l, m, n) for l in range(2, 15) for m in range(l+1, 3*l+1)
+             for n in (m+1, 2*m, 3*m+1, (l+1)*m-1)]
+    for scale in (1, 4):
+        sizes = [scale*(22*t+6)+1 for t in (1, 2, 7)]
+        cases.append(tuple(sizes))
+    for l, m, n in cases:
+        j = np.arange(n)
+        direct, via = j % l, (j % m) % l
+        t = l//gcd(l, m)
+        if t == 1:
+            assert np.array_equal(direct, via)
+            continue
+        zeros = m*(n//(t*m))+min(m, n % (t*m))
+        assert zeros == np.count_nonzero(direct == via)
+        mean = Q(2*t*(n-zeros), (t-1)*n)
+        assert mean >= Q(2*(n-m), n)
+        angles = np.arange(1, t)[:, None]*np.arange(l)[None, :]
+        weights = np.exp(2j*np.pi*(angles % l)/l)
+        scores = np.mean(abs(weights[:, direct]-weights[:, via])**2, axis=1)
+        assert abs(float(mean)-scores.mean()) < 1e-12
+    print(f"PASS  {len(cases)} phase comparisons, exact mean and operator bound count (30)")
+
+
 def layer_pairings():
     bed = run_path(str(BED / "targets.py"))
     basis = bed["packet_columns"](1, 6, [1, 2, 3])
@@ -151,4 +177,5 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions to run the checks")
     constants()
     count_copies()
+    phase_masks()
     layer_pairings()

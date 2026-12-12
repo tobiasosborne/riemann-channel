@@ -6,6 +6,7 @@ Increment by 500 in t, direct enumeration of the new tail of each period
   4400113   4400113               100.000318        1.000000
  44000113  44000113               999.979864        1.000000
 PASS  repeated masks, copy counts and both short-shift bounds
+PASS  834 phase comparisons, exact mean and operator bound count (30)
 Sparse 2-axis comparison integrals only, no assumed occurrence of the examples
     d         d_A          d'       common mass     distance    signed difference
   113       10849      1225953      0.00903297   1.41152956       -0.2136162269
