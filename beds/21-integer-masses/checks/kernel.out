@@ -1,0 +1,6 @@
+Poisson test against the independent completed Dirichlet logarithmic derivative
+  x=2.50 y=+1.375  real 0.975537838  prime -0.071575793  error 1.46e-13
+  x=3.25 y=-2.000  real 1.223721718  prime +0.063978910  error 2.36e-16
+  x=4.50 y=+7.300  real 1.951016051  prime +0.048349144  error 6.87e-16
+  x=3.00 y=-7.300  real 1.861305497  prime -0.167010733  error 4.77e-15
+PASS  signs, factors of two, digamma kernel and ordinary conductor

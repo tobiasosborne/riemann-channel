@@ -303,3 +303,32 @@ are genuine hypotheses. A general invariant tensor observable
 need not satisfy them. Even when they hold, the finite module
 being integral does not prove that the *limiting normalized packet
 masses* are integers.
+
+## A quantitative obstruction for one price per prime
+
+In the narrower model \(b_{p,r}=c_p\chi(p)^r,\ c_p\ge0\),
+there is an elementary diagnostic after periodicity. At
+\(p\ne5\) the coefficients at prime powers are
+\[
+ a_{p^r}=\chi(p)^r c_p(c_p+1)\cdots(c_p+r-1)/r! .
+\]
+For \(c_p>0\) the absolute values are strictly monotone unless
+\(c_p=1\), by their successive ratios. The periodic sequence
+takes finitely many values. Thus \(c_p=0\) or 1. Only primes
+dividing \(Q\) can be deleted. Write \(D\) for the squarefree
+product of the deleted primes other than 5. The period table is
+\(a_j=\chi(j){\bf1}_{(j,D)=1}\), with \(5D\mid Q\).
+Equation (11) would require the first coefficient of its unitary
+discrete Fourier transform to have magnitude one. This follows
+by Fourier transforming the comb one residue class at a time,
+since the spacing of repetitions is \(\sqrt Q\).
+
+For \(Q>5D\) the first coefficient is zero by repetition. For
+\(Q=5D\) the CRT factors the sum into a primitive Gauss sum of
+magnitude \(\sqrt5\) and a product over the primes of \(D\)
+of complete nonzero residue sums at unit frequencies, each
+equal to \(-1\). Its normalized magnitude is \(1/\sqrt D\).
+Thus every false candidate misses this single Fourier test by
+at least \(1-1/\sqrt2=0.2928932188\ldots\). Equality occurs at
+\(Q=10,D=2\). This gap applies **after** exact periodicity in
+the tied model. It is not a tolerance on noisy spectral residues.
