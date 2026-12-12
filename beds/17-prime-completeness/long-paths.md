@@ -26,6 +26,9 @@ sequence with \(k'\ge k^2,\ P'\ge P^{16}\) such that
 The construction also shows that the power \(1/2\) of the endpoint
 factor \(b(S_H)\) in the pure path bound (15) cannot be decreased
 uniformly, even for arbitrarily large fixed starting records.
+The [finite checks](checks/long_paths.py) test the prime contribution
+on a signed step function and the exponent and offset identities in
+a small integer model. They do not simulate the cofinal sequence.
 
 ## One stretch
 

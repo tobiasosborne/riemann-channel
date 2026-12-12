@@ -1,0 +1,8 @@
+Model integrals for a signed step function, primes 1 mod 25
+        X    count      V_X       added cross term    unit density loss
+    10000        2   0.182605          -0.146035      0.000195581
+   100000       23   0.828040          -0.646521      0.000223842
+  1000000      183   2.502750          -1.988117      0.000178710
+  10000000     1563   7.881380          -6.233725      0.000152506
+PASS  exact signed correlations and coherent direction, finite density bound
+PASS  6144 prefix exponent and offset comparisons, plus nondivisible control

@@ -14,6 +14,10 @@ support, even the positive state and path errors of a single fixed
 packet can be arbitrarily large for these transfers. [The counterexample](limits.md#why-the-endpoint-qualification-matters)
 uses new primes in a short multiplicative interval in one residue
 class. The signed pairing on the original window still converges.
+[A single cofinal sequence](long-paths.md) exhibits the failure
+even when each step adds at most one requested prime and one
+auxiliary prime. The one-step errors are summable, yet products
+along some uninterrupted stretches have unbounded errors.
 
 This is a paper proof using Bed 11's [pinned declarations and
 geometric argument](../11-doubling/geometry.md) at upstream
@@ -104,8 +108,11 @@ action error at the corresponding vertices is below
   stages, including any fixed total supported action, costs
   \(O_{F,n}(k^{-1/4})\). Pure paths can extend through
   \(\lfloor P^{1/4}\rfloor\) stages with summable error.
-  The unrestricted counterexample explains why one cannot
-  simply drop the endpoint factor.
+  [The lower bound (28)–(30)](long-paths.md) shows that the
+  square-root dependence on the endpoint factor \(b(S_{\rm end})\)
+  is necessary in general with the preceding records fixed.
+  In particular one-step summability alone gives no uniform
+  comparison with all future endpoints.
 * [Local indices (24)–(27)](costs.md) account for \(\mu\)
   at every prefix. Exact mass costs \((\log P')/4\) per live
   coordinate at the new level prime. A unit chosen once per
@@ -128,6 +135,7 @@ python3 -B beds/17-prime-completeness/checks/arithmetic.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/17-prime-completeness/checks/rotation.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/17-prime-completeness/checks/finite.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/17-prime-completeness/checks/support.py
+python3 -B beds/17-prime-completeness/checks/long_paths.py
 ~~~
 
 * [Record certificates](checks/records.out) use integer order
@@ -145,6 +153,10 @@ OPENBLAS_NUM_THREADS=1 python3 -B beds/17-prime-completeness/checks/support.py
   pairs at \(P=4884101\). It scores all six comparisons on the
   Bed 12 reference unit ball using the full derivative moments
   and cross-checks a complex superposition by direct FFT.
+* [Long path controls](checks/long_paths.out) check the agreement
+  of the first two divisor and offset assignments under intermediate
+  refinements. A separate model integral tests the sign and size
+  of the new prime contributions on a signed step function.
 
 The FFTs and spectral scores are floating-point diagnostics on
 synthetic levels outside the admissible size range. They do not
