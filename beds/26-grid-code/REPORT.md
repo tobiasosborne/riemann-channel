@@ -52,6 +52,30 @@ factor evolves by a copy of the input clock matrix.
   \(\exp(t\lfloor1/(2\delta)\rfloor)/(20\sqrt{10})\).
   The condition is stronger than matching one scalar overlap.
 
+## Sharp asymptotic cost
+
+[The sharp bound](optimum.md) adds one unit translation constraint
+to the eigenstate argument. At fixed finite clock and horizon
+\(T>0\), require full-state error and launch stabilizer residuals
+at most \(\epsilon\). If \(E\) is worst mean real excitation
+plus one half and \(D\) counts digit levels, then
+\[
+  \lim_{\epsilon\downarrow0}\epsilon\log\inf E
+   =\lim_{\epsilon\downarrow0}\epsilon\log\inf(E+D)=2\pi T.
+\]
+Unit translation keeps the position distribution away from the
+origin. This leaves an effective interval of length half the
+log energy for an almost invariant wave. Its best leading profile
+is a sine. Higher-order skew-adjoint digit differences attain
+the same leading rate for the combined cost. The result concerns
+state-norm simulation of a fixed clock. It does not estimate
+the growth of the clock needed to resolve arithmetic energies.
+
+[Independent profile checks](checks/optimal.out) at \(T=\log3\)
+give 6.9011 and 6.9022 at 4,096 steps against the limiting
+6.9028. They also verify the first 16 digit stencils by exact
+rational identities.
+
 ## Quantitative tests
 
 The [small experiment](checks/physical.out) starts at the same
@@ -100,8 +124,10 @@ matrix eigenvalues were evaluated in floating point.
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -B beds/26-grid-code/checks/physical.py
 python3 -B beds/26-grid-code/checks/resources.py
+python3 -B beds/26-grid-code/checks/optimal.py
 ~~~
 
 The first uses NumPy and SciPy. The second uses only rational
-and integer arithmetic for its inequalities. Neither executes
+and integer arithmetic for its inequalities. The third uses the
+standard library. None executes
 a full admissible chain or rebuilds Lean.

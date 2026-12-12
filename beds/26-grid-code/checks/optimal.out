@@ -1,0 +1,9 @@
+Centered digit stencils r=1..16, exact derivative and commutator moments
+n    twice length x error, discrete sine and translated continuous sine
+  16  6.4874978   6.7466911
+  64  6.7959264   6.8660505
+ 256  6.8758827   6.8937475
+1024  6.8960475   6.9005345
+4096  6.9010996   6.9022226
+Predicted common limit 6.9027846
+PASS  exact moments and independent upper and lower profile checks
