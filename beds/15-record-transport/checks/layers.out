@@ -1,0 +1,14 @@
+PASS  7392 signed unit probes, full residues and phase convention
+PASS  parent residues in the second path, including nontrivial doubled periods
+p=2 m=4   full DFT size  256   nontrivial error 6.38e-16   trivial remainder norm 1.90730204 < 4.82842712
+p=3 m=3   full DFT size  729   nontrivial error 1.64e-15   trivial remainder norm 1.26720090 < 2.73205081
+p=5 m=2   full DFT size  625   nontrivial error 8.45e-16   trivial remainder norm 0.77687474 < 1.61803399
+Direct integral masks at k'=k^2, without sampling. No occurrence of these k is assumed.
+   k    d*q      ||joint-limit||   joint min/mass   d Q(square g)   ||TZ-Z'||0
+  28  0.972585      0.03609905    -0.137736310    -0.100490055    1.27633044
+  64  0.988160      0.02305506    -0.137741888    -0.104002897    1.32414683
+ 128  0.994110      0.01600127    -0.137333809    -0.104969571    1.35092189
+ 256  0.997063      0.01117013    -0.137043407    -0.105366705    1.36963935
+ 512  0.998533      0.00782758    -0.136876604    -0.105543485    1.38277889
+limit                                -0.136695396    -0.105705655    1.41421356
+PASS  both orientations of the masked edges, six-column inertia and normalized differences

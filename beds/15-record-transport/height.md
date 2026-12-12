@@ -65,7 +65,7 @@ and, in the summand at \(a'\), put \(z=a'x\) on the finite side,
 \(r=a't\) on the real side. With \(\epsilon=\operatorname{sgn} r\)
 use the function
 \[
- H_{a'}(r,z)=\epsilon\chi(\epsilon z) F_{a',-\epsilon z\bmod b_{a'}}(|r|)/\sqrt2
+ H_{a'}(r,z)=\epsilon\chi(z) F_{a',-\epsilon z\bmod b_{a'}}(|r|)/\sqrt2
  \quad (z\in\prod_p\mathbb Z_p^\times).
 \]
 Residues are taken by CRT. Extend by zero off the units. The function
@@ -74,7 +74,8 @@ On a target residue coset of step \(B'\) at most one divisor occurs,
 and all unit data are constant since \(z\) changes by multiples of
 \(a'B'\). Sampling at
 \(x_p=d/B',\ t=d/(B'\sqrt{P'})\) and multiplying by \((P')^{-1/4}\)
-gives (3), including the negative labels.
+gives (3), since \(z=\epsilon m'\), \(-\epsilon z=-m'\) and
+the real sign is \(\epsilon\).
 
 After division by \(A_0\), each real profile in this sampling has
 supremum at most 1, total variation, absolute integral and absolute
