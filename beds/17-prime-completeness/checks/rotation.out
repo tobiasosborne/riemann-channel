@@ -1,0 +1,16 @@
+Finite additive transforms at exponent 2
+  p= 5    625 residues, full 3x3 error < 2e-12
+  p=13  28561 residues, full 3x3 error < 2e-12
+  p=17  83521 residues, full 3x3 error < 2e-12
+  shift    mixed prime term at exponent 2       infinite-side target
+    13     +0.000000000+0.454615427i       +0.000000000+0.711388956i
+    17     +0.000000000-0.443837249i       +0.000000000-0.687155169i
+   169     +0.060708861+0.000000000i       +0.197303797+0.000000000i
+   221     +0.000000000+0.000000000i       +0.000000000+0.000000000i
+   289     +0.052285367+0.000000000i       +0.166659608+0.000000000i
+Synthetic angular levels, single packet, full FFT derivative on residual
+   B        P    ||S13 J||0   ||error||0       positive error bounds
+   5     1601    0.00000000   0.97239153     [1.89096499, 1.94054824]
+  65   380251    0.73866901   1.20706276     [2.76380639, 2.88031688]
+  65   828101    0.72049465   1.16901813     [2.73786255, 2.84729093]
+PASS  local entries, nearest roots, two directions of the action and enclosures

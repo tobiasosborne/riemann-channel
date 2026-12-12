@@ -1,0 +1,17 @@
+Synthetic angular model, 5 -> 10 or 15 -> 30, no admissible lifts
+  signed rows [76, 128, 200, 352]
+  full even dimension 3151, negative modes 419
+  spectral range [-6.40186746, 6.60964924]
+  comparison               ordinary     full positive  upper
+  direct - via2           1.162243885  1.825191089  1.977799614
+  direct - via3           1.230096762  1.978148142  2.110576101
+  via2 - via3             1.146774504  1.812707565  1.948933258
+  direct - target         1.582274296  2.652487925  2.905782424
+  via2 - target           1.544844167  2.521894490  2.796585760
+  via3 - target           1.679719305  2.693653512  2.978380364
+  commutator 2            1.056163479  1.613508852  1.735074881
+  commutator 3            0.463424679  0.731909245  0.783224095
+  2 then 3 - U6           1.071169102  1.632914025  1.749717080
+  3 then 2 - U6           1.065726188  1.623399175  1.740371860
+  direct 6 - U6           1.062625021  1.618618711  1.734532935
+PASS  full FFT, spectral enclosures, products and telescoping masses
