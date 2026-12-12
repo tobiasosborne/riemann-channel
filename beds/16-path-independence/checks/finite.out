@@ -1,0 +1,21 @@
+B,P = [(10, 401), (10, 601), (20, 1201), (40, 1601)] window [1,12)/ 24
+marked counts [32, 32, 72, 112]
+  23  live rows=    52  live parents=    24
+  32  live rows=    66  live parents=    26
+  6   live rows=    64  live parents=    26
+  23-32  different rows=    26  packet norm+ in [2.0749787,2.8857251]   D off window=1.0063576
+         dense spectral packet norm=2.65210749   all inputs=1.16167177
+  23-6   different rows=    12  packet norm+ in [1.6851678,2.3447754]   D off window=0.7646053
+         dense spectral packet norm=2.13667001   all inputs=0.78499331
+  32-6   different rows=    22  packet norm+ in [1.2227449,1.7009403]   D off window=0.6662203
+         dense spectral packet norm=1.57278124   all inputs=1.01248229
+B,P = [(10, 57601), (20, 232801), (10, 460301), (40, 921601)] window [1,12)/ 1
+marked counts [8448, 25476, 23888, 67584]
+  23  live rows= 66914  live parents=  8448
+  32  live rows= 67048  live parents=  8440
+  6   live rows= 67248  live parents=  8448
+  23-32  different rows= 39148  packet norm+ in [1.5644242,1.6008089]   D off window=0.2362098
+  23-6   different rows= 42370  packet norm+ in [1.4685752,1.5060691]   D off window=0.2296099
+  32-6   different rows= 11268  packet norm+ in [0.9898871,1.0190792]   D off window=0.1569178
+PASS  forward blocks, backward integer parents, dead rows, mass and subdivision
+PASS  all three full derivative comparisons and small dense spectral oracles
