@@ -1,0 +1,14 @@
+minimum of A+1  0.3788471468
+unit coefficient, imaginary 13 entry  0.7113889559
+quadrature  X=160  K=8  nodes=1977
+integral minus sum  -0.02106046890   shifted integral  -0.02106047186
+absolute discrepancy  2.961e-09
+prime correction  X=160  contributing primes=[11, 13, 23, 31, 41, 43, 53, 61, 71, 73, 83]
+2 Re integral  +1.54904528947   prime part  +1.54446346323   residual  +0.00458182618
+absolute discrepancy  6.817e-11   first powers only  0.1540846   reversed character  1.9248607
+quadrature  X=224  K=8  nodes=2959
+integral minus sum  -0.02106047100   shifted integral  -0.02106047186
+absolute discrepancy  8.661e-10
+prime correction  X=224  contributing primes=[11, 13, 23, 31, 41, 43, 53, 61, 71, 73, 83]
+2 Re integral  +1.54904528947   prime part  +1.54446346330   residual  +0.00458182618
+absolute discrepancy  2.110e-12   first powers only  0.1540846   reversed character  1.9248607
