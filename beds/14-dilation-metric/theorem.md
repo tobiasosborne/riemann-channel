@@ -82,6 +82,11 @@ for the unvaried norm. By (G4) the frequency identity also holds with
 \(A^2\) for the squared norm of \(A_Z\mathcal Rw\), even with
 multiplicity. We keep the original scalar. In particular
 \(\|D\|\le\log P\) since \(1\le |d|/\gcd(d,B^2)<P\).
+In fact \(D\) preserves the span of **all** \(P\) translates.
+The multiplier \(A_Z\) is a linear combination of \(Z(s)\), and
+\(\mathcal R^*Z(s)\mathcal R=X(s)\) by (G2). Thus even for the
+second moment of \(D\) one may compute on the full \(P\)-array.
+There is no reason to truncate the result to the marked window.
 
 Use \(V_0\) with all independent labels
 \((a,c,l,\epsilon)\), \(a\mid B,\ 0<c<B,\ (c,B)=1,\ \epsilon=\pm1\),
@@ -316,7 +321,7 @@ For any subset \(I\),
 on each \(c\) gives \(|\|Jf\|_0^2-\|f\|_2^2|\le2C^2h\) since
 \({\rm Var}(|f|^2)\le2C^2\). The two terms in the residual in (8)
 have disjoint labels. This proves (4). In particular the leading
-squared loss is \(\rho_n\), not its square.
+squared loss is \(\rho_n\) for ordinary unit inputs.
 
 In a slot of (5) the vectors before the mesh error have norm at
 most \(Z\), so the entire mesh cost is at most

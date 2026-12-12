@@ -14,5 +14,10 @@ N=8, 48 cells on [1,7)
   eta < 1 iff k >= 207
   if k=28, measured
   minimum eigenvalue in .0450776738 .0450776740
+PASS  G > 0.06 I on the two largest fitting input spans
+N=12, common inputs j=12,13
+  minimum eigenvalue in 2.1035109996 2.1035109997
 PASS  on [1,12), doubling witness has reference in (.214844,.214845)
       limiting scaled residual in (-.131730,-.131729)
+PASS  three-scale doubling witness has reference in (.298630,.298631)
+      limiting scaled residual in (-.105706,-.105705)

@@ -123,6 +123,37 @@ proves \(V\) has full rank. Negative directions are checked by the
 analogous scalar inequality. There is no numerical hypothesis on a
 computed eigenvalue.
 
+### Explicit isometry bounds on fitting inputs
+
+Take all fitting input cells at \(N=6\) on \([1,7)\) or \(N=2\)
+on \([1,12)\) for \(n=2,3,6\). They have dimensions \(15,8,1\)
+and \(10,6,2\), respectively. The certificate checks \(G>.06 I\)
+on the largest input space in each case. Both are contained in the
+36-cell benchmark, since the second subdivides exactly by three and
+stops at 6. Hence (10) gives the same lower bound for the measured
+input, and \(C=128\) covers these inputs and the intended dilates.
+
+In the sharper estimate of [theorem §3](theorem.md#3-action-on-every-label-and-proof-of-45)
+we can use only shifts below 6, the maximum input support ratio.
+At a side shortened by one, the diagonal factor changes by at most
+\(c_p/(\ell_p(\ell_p-1))\), and \(\tau_{p,j}\) by at most
+\((j+1/(p-1))/(\ell_p(\ell_p-1))\). Indeed the former is a mean
+of a decreasing geometric sequence times \(\log p\), and the latter
+a mean of an increasing sequence starting with \(j\) zeros followed by
+\(1-p^{-1},1-p^{-2},\ldots\). Their explicit geometric tails reduce
+the differences from those of the corresponding rational terms.
+Use \(\alpha_n\le(\ell_p-1)/\ell_p\) at each shortened side. Thus
+\[
+ |\delta_n-\rho_n|\le
+ \frac{4.74\,\mathbf1_{2\mid n}/(4k+1)^2+
+       2.46\,\mathbf1_{3\mid n}/(k+1)^2+e+\epsilon_1}{.06}.
+\]
+The two constants round up \((1+4/\sqrt2+6/2)\log2\)
+and \((1/2+3/\sqrt3)\log3\). Consequently
+\(\delta_2<.016,\ \delta_3<.084,\ \delta_6<.099\)
+throughout the record range. Each actual image has positive form,
+including on the three-scale doubling input below.
+
 ## 3. Joint positivity on the benchmark, including unprojected images
 
 Let \(F_n\) be the subspace of the **output** cells supported in
@@ -210,6 +241,44 @@ This gives strict positivity **before** changing columns as well.
 No claim of a uniform lower bound in the original, nearly dependent
 joint coordinates is intended.
 
+### The common two-cell test at resolution 12
+
+The same certificate checks a second joint space. For indices
+\(n=1,2,3,6\) keep the rows of the table with those indices and use
+all output cells on the union of \([b,7b/6)\) for
+\(b\in\{1,2,3,6\}\) divisible by \(n\), now at resolution 12.
+These are nested where the row operations require it. The counts
+are \(24,16,18,12\), hence 70 columns. The same \(C=128\) works
+since each row uses at most 24 cells of supremum at most \(\sqrt{13}\),
+with variation at most \(2\sqrt{13}\) per cell before scaling back.
+The same seven inequalities and error bounds apply. This includes
+both source cells \(j=12,13\), their intended dilates, the actual
+images and both products to index 6.
+
+There is a simple formula for the four scores on these common inputs.
+Let \(\lambda_*\in(2.1035109996,2.1035109997)\) be the smaller
+reference eigenvalue, certified in [the fitting checks](checks/certificate.out).
+Define \(c_O=M^{-1}\sum_{i\in O_n} c_i\) using (7).
+On this input space and each of its individual dilates the support
+ratio is \(7/6\). Thus every shift in (7) vanishes and \(R=G\).
+In particular \(K_{O_n,O_n}=K_{O_n,\mathrm{all}}=\rho_n G+c_O I\)
+there. The same expression is the difference of the full and retained
+self-pairings. For the [Bed 10 scores](../10-lift-tests/REPORT.md#4b-does-the-geometric-dilation-preserve-the-arithmetic-metric),
+with reference-unit inputs, it follows that
+\[
+ \begin{aligned}
+ \left|{\rm action}^2-\rho_n/\lambda_*\right|
+    &\le(2\rho_n C^2h+b^2)/\lambda_*,\\
+ \left|{\rm score}-(\rho_n+c_O/\lambda_*)\right|
+    &\le(e+\epsilon_1)/\lambda_*,
+    \qquad {\rm score}\in\{{\rm isometry,residual,mixed}\}.
+ \end{aligned}
+\]
+The second line compares norms of forms. The mixed and isometry
+differences have the opposite sign from the residual before taking
+norms. Equality of the leading scores does not require the two paths
+to coincide with the intended vector at finite level.
+
 ## 4. A negative residual on a supported window
 
 Take \(W=[1,12)\), \(X_{a,b}(y)=y^{-1}\mathbf1_{[a,b)}(y)\) and
@@ -249,3 +318,22 @@ Thus the two vectors \(JU_2 f,S_2Jf\) themselves span an indefinite
 space. This refutes a universal joint metric interpretation even at
 a window requiring no missing prime. The negative squared **form**
 tends to zero. The norm conclusions (4) and (6) remain valid there.
+
+**Already on Bed 12's triple.** Take instead
+\[
+ g=X_{1,2}+(1+i/2)X_{2,4}+i X_{3,6}
+   =f_1+(1+i/2)f_2/\sqrt2+i f_3/\sqrt3 .
+\]
+Then \(\|g\|_2^2=17/16,\ \Im B_3(g,g)=5/24\).
+The same certificate gives \(G(g,g)\in(.298630,.298631)\)
+and \(R(g,g)-5(\log3)/12\in(-.105706,-.105705)\).
+The upper correction to this latter number for
+\(\ell_2 Q(r_2g,r_2g)\) is at most
+\[
+ (17/16)\left[(\log2)2^{-\ell_2}+1.12/(k+1)+\ell_2 e\right]
+        +\frac{5\log3}{12}\frac{1.5}{k+1}<.065 .
+\]
+Here the sum of the \(c_p\) away from 2 and 5 is below 1.12.
+So the actual residual is strictly negative on a superposition of
+the original three scales, although both the intended and actual
+doubled triples separately have positive Gram matrices.

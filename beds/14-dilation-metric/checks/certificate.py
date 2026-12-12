@@ -214,6 +214,32 @@ def obstruction():
     assert full.inside(".214844", ".214845")
     print("PASS  on [1,12), doubling witness has reference in (.214844,.214845)")
     print("      limiting scaled residual in (-.131730,-.131729)")
+    # X_[1,2) + (1+i/2) X_[2,4) + i X_[3,6), in the rescaled cells.
+    w, r, edges = matrices(1, 6)
+    z = np.array([2, 2, 2, 0, 0, 0, 1, 3, 2, 2], dtype=object)
+
+    def value(matrix):
+        x = ZERO
+        for i, j in np.ndindex(matrix.shape):
+            x = x + matrix[i, j]*Q(z[i]*z[j], 4)
+        return x
+
+    assert value(w).inside("1.062499", "1.062501")
+    assert value(r-edges[3]).inside("-.105706", "-.105705")
+    assert value(r-edges[2]-edges[3]-edges[4]).inside(".298630", ".298631")
+    assert sum(log_int(p).hi*Q(1, p-1) for p in (3, 7, 11, 9239)) < SCALE*Q("1.12")
+    print("PASS  three-scale doubling witness has reference in (.298630,.298631)")
+    print("      limiting scaled residual in (-.105706,-.105705)")
+
+
+def fitting():
+    for start, end in ((6, 21), (2, 12)):
+        w, r, edges = matrices(start, end)
+        positive(r - edges[2] - edges[3] - edges[4] - w*Q(".06"))
+    print("PASS  G > 0.06 I on the two largest fitting input spans")
+    w, r, _ = matrices(12, 14)
+    print("N=12, common inputs j=12,13")
+    min_bounds(r, w, "2.1035109996", "2.1035109997")
 
 
 if __name__ == "__main__":
@@ -223,4 +249,5 @@ if __name__ == "__main__":
               ("128.86", "129.46"), ("128.8680", "128.8681"), 128, "128.998")
     benchmark(8, (".0057720513", ".0057720514"), (".0450776738", ".0450776740"),
               ("207.46", "208.49"), ("207.4691", "207.4692"), 207, "207.7")
+    fitting()
     obstruction()

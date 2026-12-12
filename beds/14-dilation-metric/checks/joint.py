@@ -1,4 +1,4 @@
-"""Bernstein certificate for the joint 126-column span, uniformly for k >= 28."""
+"""Bernstein certificates for two joint spans, uniformly for k >= 28."""
 
 from fractions import Fraction as Q
 from math import comb
@@ -57,9 +57,20 @@ def certify(a):
                for i in range(len(a)))
 
 
-def check():
-    w, r, edges = matrices(6, 42)
-    cells = np.tile(np.arange(6, 42), 2)
+def check(resolution):
+    w, r, edges = matrices(resolution, 7*resolution)
+    cells = np.tile(np.arange(resolution, 7*resolution), 2)
+    if resolution == 6:
+        groups = {i: cells >= 6*(i+1) for i in range(6)}
+        size = 126
+    else:
+        # Union of output ranges [b,7b/6) for b a multiple of the group index.
+        assert resolution == 12
+        indices = (1, 2, 3, 6)
+        groups = {n-1: np.logical_or.reduce([(cells >= 12*b) & (cells < 14*b)
+                                             for b in indices if b % n == 0])
+                  for n in indices}
+        size = 70
     forward = {n: np.where(cells[:, None] < cells[None, :], edge, ZERO)
                for n, edge in edges.items()}
     for n, t in forward.items():
@@ -73,7 +84,7 @@ def check():
 
     def block(j, i, l):
         left, right = MASKS[i], MASKS[l]
-        ix = np.ix_(cells >= 6*(i+1), cells >= 6*(l+1))
+        ix = np.ix_(groups[i], groups[l])
         a = r[ix]*weight(j, left, right)
         if i == l:
             a = a - w[ix]*Q(1, 100)
@@ -88,11 +99,14 @@ def check():
         return a
 
     for j in range(DEGREE+1):
-        a = np.block([[block(j, i, l) for l in range(6)] for i in range(6)])
-        assert a.shape == (252, 252)
+        a = np.block([[block(j, i, l) for l in groups] for i in groups])
+        assert a.shape == (2*size, 2*size)
         certify(a)
-        print(f"PASS  Bernstein coefficient {j} of 6 exceeds 0.01 I on 126 complex columns")
+        print(f"PASS  N={resolution}  Bernstein coefficient {j} of 6 exceeds 0.01 I "
+              f"on {size} complex columns")
 
+
+def tails():
     # Each same-index or shift factor dropped from a normalized block is bounded
     # by 4 * max(p**(low+d-ell), p**(d-ell)/(p-1)), low <= 1 at 2, else 0.
     # ell>=113 at 2, >=29 elsewhere. Use norm <= 1 for every transfer.
@@ -108,4 +122,6 @@ def check():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to run the certificates")
-    check()
+    check(6)
+    check(12)
+    tails()
