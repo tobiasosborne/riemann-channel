@@ -30,7 +30,7 @@ for all admissible choices with distinct primes on each edge,
                  =O_{F,N}(m^{-N})\qquad(N>0).
 \]
 On scales \(1,2,3\) in \([1,12)\) the maximum is
-**below \(10^{-12}m^{-4}\)** unconditionally. These same bounds
+**below \(10^{-12}m^{-4}\)** without a GRH assumption. These same bounds
 hold for **any lengths** on strictly depth-increasing paths, with
 no relative growth condition on the level primes. The errors
 are summable over successive starting depths, uniformly over
@@ -61,18 +61,30 @@ on the supported windows converge at \(O_F(1/m)\).
   give a divergent bound.
 * [A genuine diamond (18)–(23)](defects.md) separates two routes
   by \(\sqrt2+o(1)\) in terminal norm on a normalized Bed 14
-  difference for ordinary unit input. The positive operator
-  discrepancy has lower limit at least \(\sqrt2/11>1/8\).
+  difference for ordinary unit input. This witness alone gives
+  a positive operator discrepancy of at least \(\sqrt2/11-o(1)\).
   The transported six columns retain inertia \((5,1)\) on the
   faster chains, and even a difference of routes sees the negative
   direction. Smaller depth increments can give unbounded norms
   on the same normalized tests.
+* [Varying the phase across divisor layers (30)](phases.md)
+  strengthens the lower limit to **at least \(\sqrt2\)** for
+  the two-leg route through \(A\) versus the direct route in
+  that diamond. In general take any strictly depth-increasing
+  triple with layer counts \(l,L,H\) at 2 or 3. If \(l\nmid L\),
+  the squared positive operator discrepancy is at least
+  \(2(1-L/H)-o(1)\), with no prime separation assumption.
 * [Local indices (24)–(26)](integrality.md) distinguish endpoint
   clearing from integrality at every step. Exact masses cost
   \((\log P')/4\) per live coordinate at a new larger prime.
   The Bed 15 unit alternative clears the raw marked modules and
   preserves the forward limits but can contract repeated loops
-  to zero.
+  to zero. [A unit fixed once per record (29)](integrality.md#units-chosen-once-per-record)
+  gives zero finite-place cost on the raw modules even for route
+  differences, preserves exact return identities and costs only
+  an endpoint factor. Each product scalar has degree at most 64.
+  External packet clearings and other infinite embeddings still
+  carry costs.
 
 There is no assertion of a canonical unmarked bridge, a positive
 signed metric on joint spans, or uniformity on growing packet
@@ -94,9 +106,10 @@ python3 -B beds/16-path-independence/checks/walks.py
 [Finite diamonds](checks/finite.out) independently reproduce the
 Bed 10 scores with full spectral absolute values and test an
 unscaled window at prime 921601. [Layer checks](checks/layers.out)
-include rational bounds, sparse sums and the negative witness.
+include rational bounds, sparse sums, phase counts and the negative witness.
 [Walk checks](checks/walks.out) use integer parent tests through
-an 8192-step loop and check prefix indices and unit drift.
+an 8192-step loop and check prefix indices, unit drift and its
+removal with a unit at each vertex.
 These are synthetic or integral-model diagnostics. The admissible
 record conclusions are paper proofs. No full automorphic chain
 was evaluated and Lean was not rebuilt.
