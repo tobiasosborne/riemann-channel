@@ -1,0 +1,33 @@
+PASS  0.170541868297355 < Re W < 0.170541868297356
+PASS  0.028281106038910 < Im W < 0.028281106038911
+PASS  0.164335357783411 < arg W < 0.164335357783412
+PASS  record box, minimum eigenvalue > 0.04 and Im W > 0.014
+PASS  entry and loop error constants
+PASS  alternative scalar a = -0.07 gives a positive limit with Im W < -0.002073
+PASS  comparison integral Im W is positive at B = 30, 60 and negative at B = 120
+Small congruent levels, nine real measurements per triple
+ B       P  rho  min eigen       Re W       Im W    max entry error   loop error
+30  921601    1   0.381694   0.007432  +0.001562          0.050094     0.000778
+30  921601    2   0.373556   0.007581  +0.001834          0.024619     0.000491
+30 1843201    1   0.377573   0.007799  +0.001885          0.024386     0.000290
+30 1843201    2   0.370491   0.007700  +0.001941          0.017647     0.000333
+60 3686401    1   0.384552   0.005996  -0.000795          0.128428     0.002901
+60 3686401    2   0.366085   0.007553  -0.000291          0.075591     0.001280
+PASS  polarization vs direct entries and character conjugation within 2e-11
+Maximum common-doubling loop difference 0.001637
+Maximum errors vs (9)  entries 0.128428  loops 0.002901
+B =  30  comparison integral loop  0.007990447 +0.002103598i
+B =  60  comparison integral loop  0.008662802 +0.000347545i
+B = 120  comparison integral loop  0.008983041 -0.000335156i
+PASS  all-residue integral vs (9) within 1e-11 for B = 30 60 90 120 150 210
+Analytic terms (9) for the record exponent pattern, before sampling error
+   k            Re W            Im W    absolute error    rate
+  28  0.128331628898  0.028400253400    0.042210407559       -
+  50  0.145051561063  0.028586761106    0.025492139728  0.7275
+  94  0.156333781135  0.028532792411    0.014210316212  0.8431
+ 182  0.163007901343  0.028438912258    0.007535619475  0.9151
+ 358  0.166657737750  0.028369153149    0.003885128364  0.9558
+ 710  0.168569182994  0.028327579269    0.001973232644  0.9774
+1414  0.169547695316  0.028304976912    0.000994459519  0.9886
+lim   0.170541868297  0.028281106039
+PASS  limiting entries and loop vs the Bed 10 scorer within 1e-12

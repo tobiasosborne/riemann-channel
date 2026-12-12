@@ -231,3 +231,53 @@ It rounds logarithm bounds outwards to multiples of \(10^{-22}\) and
 brackets square roots by integer square roots at the same precision.
 For the argument it uses the positive real and imaginary parts and
 the alternating series at their ratio \(\Im W/\Re W<1\).
+
+## 5. Independent numerical checks
+
+Run from the repository root with Python 3, NumPy and SciPy.
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 -B beds/12-three-scale/checks/finite.py
+~~~
+
+[The check](checks/finite.py) and [saved results](checks/verify.out)
+separate four comparisons.
+
+1. For three small congruent prime examples, the script builds (1) and
+   rounds the actual eigenangles to the nearest roots by integer arithmetic.
+   It uses the two terms in entries (2) to measure the three diagonals and
+   the six squared norms for \(v_i+v_j,\ v_i+i v_j\) on the directed edges.
+   In particular the latter norm is \(G_{ii}+G_{jj}-2\Im G_{ij}\).
+   The recovered entries agree with direct pairing within \(2\cdot10^{-11}\).
+   Both controls are measured afresh. Conjugation agrees within the same
+   tolerance. The largest common-doubling loop difference is about \(0.001637\).
+2. The script integrates (S2) at six small moduli using **all** \(B^2\)
+   residues, their cyclic Fourier transform, the log of the subgroup
+   orders and the ordinary real overlaps. It computes the real place by
+   quadrature in log coordinates from Bed 07 (10). This avoids the
+   local coefficients (5)–(6) and interval calculation (7)–(8) in the
+   independent evaluation. The maximum absolute entry discrepancy from
+   (9), with the corresponding exponents, is below \(10^{-11}\).
+3. For the actual exponent pattern we tabulate (9) before sampling.
+   At \(k=28,50,94,182,358,710,1414\) the largest absolute complex loop
+   error from the limit is about \(0.042211\) at \(k=28\), falling to
+   \(0.000995\) at \(k=1414\). The reported rate is the base-two log of
+   successive error ratios per doubling of \(k-6\). These are evaluations
+   of the formula, with no assertion that each listed exponent occurs.
+   The uniform theorem for records is (1).
+4. Only at the end does the script load [the Bed 10 scorer](../10-lift-tests/checks/targets.py).
+   All entries and the complex loop in the limit agree with its five-cell
+   calculation within \(10^{-12}\).
+
+**Scope of the small examples.** These exercise the finite measurement
+formula outside the admissible record sizes. The largest observed
+discrepancies from the corresponding integral are about \(0.128428\)
+for an entry and \(0.002901\) for the loop. At \(B=60,\ P=3686401\)
+the undoubled loop has imaginary part about \(-0.000795\) while its
+integral has imaginary part \(+0.000348\) to six decimal places, so
+sampling alone can change the sign here. At \(B=120\) even the integral
+has negative imaginary part. The rational certificate verifies the
+integral signs at \(B=30,60,120\). Small exponents and coarse sampling
+have no uniform phase guarantee from the theorem. No full automorphic
+chain was computed numerically and the upstream Lean project was not
+rebuilt.

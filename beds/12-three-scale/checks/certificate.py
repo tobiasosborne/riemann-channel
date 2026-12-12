@@ -186,9 +186,24 @@ def check_scalar():
     print("PASS  alternative scalar a = -0.07 gives a positive limit with Im W < -0.002073")
 
 
+def check_small_moduli():
+    # B = 2^(ell-1) * 3 * 5, so ell_3 = 2. Bound the comparison integral only.
+    for ell, lo, hi in [(2, "0.002103", "0.002104"), (3, "0.000347", "0.000348"),
+                        (4, "-0.000336", "-0.000335")]:
+        def shift(j):
+            return 1 - Q(j, ell) - (1-Q(1, 2**(ell-j)))/ell if j < ell else 0
+
+        correction = L2*(1-Q(1, 2**ell))/(2*ell) + L3*(1-Q(1, 9))/8
+        x, *edges = entries(shift(1), Q(1, 3), shift(2), correction)
+        _, im = numerator(*edges)
+        (im/(x*x*x)).inside(lo, hi)
+    print("PASS  comparison integral Im W is positive at B = 30, 60 and negative at B = 120")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to run the certificate")
     check_limit()
     check_records()
     check_scalar()
+    check_small_moduli()
