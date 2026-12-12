@@ -67,6 +67,31 @@ This test assumes the scale phases and absolute normalization are now specified.
 
 For the three packets modulo 5, a matrix with the right diagonals and zero mixed entries gives \(\eta=3.817\). The conjugate Gram gives \(4.151\). A small error on the diagonals alone has little predictive value.
 
+### 4a. Superpositions modulo 5
+
+Freeze the encoding and variation of [Bed 11](../11-doubling/REPORT.md#1-prescription-before-comparison) with \(\chi(2)=i\). Start with all 36 cells of [Bed 13](../13-index-response/output.md#what-is-measured). Bound \(\eta\) and the minimum eigenvalue on this whole span, then test another fixed resolution without changing the rule. Record the order of the limits. Increasing the record size leaves its set of prime divisors fixed in this construction.
+
+### 4b. Does the geometric dilation preserve the arithmetic metric?
+
+**Conjecture.** Use the [coset averages \(C_n\)](../13-index-response/origins.md#2-a-compatible-average-at-every-index) and put \(S_n=\sqrt n\,C_n^*\), with the adjoint taken in the original terminal pairing on the translate span. For a fixed input span \(F\) with room for dilation in the window, compare the two maps
+\[
+ X_n f=S_nJ_R f,\qquad Y_n f=J_R U_{\log n} f,\qquad
+ (U_{\log n} f)(x)=n^{-1/2}f(x/n).
+\]
+Here \(J_R\) encodes a packet at record \(R\). Keep the full output of \(S_n\), including components outside the encoded cells. The conjecture is that the action error tends to zero and that the first variation \(B_R\) is asymptotically invariant on these inputs.
+
+Normalize inputs by the positive reference Gram on \(F\). With \(L_n=X_n-Y_n\), take suprema over unit \(f,g\) and require all of the following to tend to zero.
+
+* **Action error** \(\|L_nf\|_{\rm last}/\|\Theta_\xi v\|_{\rm last}\).
+* **Isometry error** \(|B_R(X_nf,X_ng)-B_R(J_R f,J_R g)|\).
+* **Residual and mixed errors** \(|B_R(L_nf,L_ng)|\) and \(|B_R(L_nf,Y_ng)|\).
+
+Use the same seed normalization of \(B_R\) as in Bed 13. A small signed residual alone does not bound a length. Check positivity on the joint span before interpreting it as a squared norm. The terminal estimate (30) in Bed 13 controls the first error, while the logarithmic height grows with the record.
+
+Test \(n=2,3,6\) and both orders of the product. On \([1,7)\) at resolution 6, the admissible source cells satisfy \(n(j+1)\le42\). For a common two-dimensional test at all three indices take resolution 12 and cells \(j=12,13\), supported on \([1,7/6)\). Compare their actual images with their independently encoded dilates, even when the two product paths agree exactly.
+
+The remaining tests are **4c**, prediction at conductor 7, and **4d**, recovery of the two Poisson terms at conductor one from the lifted data.
+
 ## 5. Are these really the same states at different cutoffs?
 
 **Conjecture.** There are intrinsic transport maps \(J_{R'R}\) on the generated spans and rational squeeze maps \(S_R(a)\), with a larger target record understood when needed. Along permitted refinements they preserve packet identities, integral structure up to a stated index allowance, and the metric. Write \(V_R\) for the packet map and \(U_{\log a}f_r=f_{ar}\).
@@ -106,6 +131,9 @@ From the repository root with Python 3.10+, NumPy and SciPy, run
 ~~~sh
 python3 -B beds/10-lift-tests/checks/grid_bound.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/targets.py
+OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/dilation.py
 ~~~
+
+The [dilation checks](checks/dilation.out) verify the reference isometry on complete source cells and both orders of the product at resolutions 6 and 12. They use cell endpoints and the arithmetic reference alone. The tests on actual vectors must also control the components outside the encoded cells.
 
 [Saved results](checks/targets.out) include the rational grid bound and floating-point comparisons at 5, 10, 20 and 40 cells. To score a candidate, append its NumPy matrix path and conductor to the second command. Use a complex Hermitian matrix of the three unnormalized packets in scale order 1, 2, 3 or the \(5N\) normalized cells on \([1,6)\) in increasing order. The supported conductors are 1, 5 and 7. For 5 use \(\chi(2)=i\).

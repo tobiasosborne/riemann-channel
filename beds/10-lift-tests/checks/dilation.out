@@ -1,0 +1,10 @@
+N=6  36 cells  minimum reference eigenvalue 0.0093574243
+  index 2  15 complete source cells  relative error < 1e-10
+  index 3   8 complete source cells  relative error < 1e-10
+  index 6   1 complete source cells  relative error < 1e-10
+  PASS  both products agree with index 6 on the shared 1-cell input
+N=12  72 cells  minimum reference eigenvalue 0.0029420329
+  index 2  30 complete source cells  relative error < 1e-10
+  index 3  16 complete source cells  relative error < 1e-10
+  index 6   2 complete source cells  relative error < 1e-10
+  PASS  both products agree with index 6 on the shared 2-cell input
