@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Size and Divisibility</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,400..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a book page. One text column, plates the full width of the page, each plate with a "how to read" key beside it.
+   Two spot inks with one meaning each: --size marks a number read by how big it is; --div marks a number read by its remainder.
+   Sign is never a colour: +1 is a filled mark, -1 an open mark. */
+:root{
+  --paper:#fbfcfa; --paper-2:#f0f4f1; --ink:#17201e; --ink-2:#46524e; --ink-3:#7a8682; --rule:#cbd4d0; --rule-2:#e2e8e4;
+  --size:#0b6a7f; --size-tint:#d3eaee; --div:#a3246e; --div-tint:#f5dbe9;
+  --prose:"Source Serif 4","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --label:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#111615; --paper-2:#192120; --ink:#e7ece9; --ink-2:#b4beba; --ink-3:#85918d; --rule:#37423f; --rule-2:#242c2a;
+  --size:#63c7da; --size-tint:#143a42; --div:#f286be; --div-tint:#45182f; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#111615; --paper-2:#192120; --ink:#e7ece9; --ink-2:#b4beba; --ink-3:#85918d; --rule:#37423f; --rule-2:#242c2a;
+  --size:#63c7da; --size-tint:#143a42; --div:#f286be; --div-tint:#45182f; color-scheme:dark }
+
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.62 var(--prose);font-optical-sizing:auto;-webkit-text-size-adjust:100%}
+.page{max-width:66rem;margin:0 auto;padding-block:3rem 5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:39rem}
+h1{font:300 clamp(2.4rem,7vw,4.2rem)/1.02 var(--prose);letter-spacing:-.015em;margin:0 0 1.1rem;text-wrap:balance}
+h2{font:600 1.6rem/1.2 var(--prose);margin:4.5rem 0 .9rem;text-wrap:balance}
+h3{font:600 1.08rem/1.3 var(--prose);margin:2rem 0 .4rem}
+p{margin:0 0 .95rem} ul,ol{margin:0 0 .95rem;padding-left:1.3rem} li{margin:.25rem 0}
+a{color:inherit;text-decoration-color:var(--ink-3);text-underline-offset:.18em}
+.lede{font-size:1.22rem;line-height:1.5;color:var(--ink-2);font-style:italic}
+.eyebrow{font:600 .72rem/1 var(--label);letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin:0 0 1.1rem}
+.m{font-style:italic} .n{font-family:var(--mono);font-size:.9em;white-space:nowrap}
+.sz{color:var(--size)} .dv{color:var(--div)}
+.claim{font-size:1.15rem;line-height:1.45;font-style:italic;border-left:2px solid var(--ink);padding-left:1rem;margin:1.4rem 0}
+.quoted{font:600 .66rem/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--rule);padding:.18em .4em;margin-right:.35em;vertical-align:.12em;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0} .steps>li{counter-increment:s;padding-left:2.1rem;position:relative;margin:.7rem 0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:.1rem;font:600 .8rem/1.5rem var(--label);width:1.5rem;height:1.5rem;text-align:center;border:1px solid var(--ink);border-radius:50%}
+.contents{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;font:.86rem var(--label);padding:0;margin:1.6rem 0 0;list-style:none}
+.inks{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem 2rem;font:.88rem/1.5 var(--label);color:var(--ink-2);margin:1.8rem 0 0;padding:1.1rem 0;border-block:1px solid var(--rule)}
+.inks b{color:var(--ink);font-weight:600} .sw{display:inline-block;width:.85em;height:.85em;margin-right:.45em;vertical-align:-.06em}
+.sw.a{background:var(--size)} .sw.b{background:var(--div)} .sw.c{background:var(--ink)} .sw.d{border:1.5px solid var(--ink);box-sizing:border-box}
+.specimens{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.4rem 1.8rem;margin:1.6rem 0 0}
+.specimens figure{margin:0} .specimens svg{width:100%;max-width:11rem;height:auto;display:block}
+.specimens figcaption{font:.82rem/1.4 var(--label);color:var(--ink-2);margin-top:.5rem} .specimens b{color:var(--ink);display:block}
+
+.plate{margin:2.4rem 0 2.8rem;padding-top:.8rem;border-top:1px solid var(--ink)}
+.plate-head{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline;margin-bottom:1rem}
+.plate-no{font:600 .72rem/1.4 var(--label);letter-spacing:.11em;text-transform:uppercase}
+.plate-title{font:italic 1.05rem/1.3 var(--prose);color:var(--ink-2)}
+.plate-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1.4rem 2.4rem;align-items:start}
+.plate-body.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.plate-body>*{min-width:0}
+@media (max-width:820px){ .plate-body,.plate-body.even{grid-template-columns:minmax(0,1fr)} }
+.stage svg{width:100%;height:auto;display:block;max-width:100%}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:center} .pair>*{min-width:0}
+@media (max-width:520px){ .pair{grid-template-columns:minmax(0,1fr)} }
+.key{font:.86rem/1.5 var(--label);color:var(--ink-2)}
+.key h4{font:600 .7rem/1 var(--label);letter-spacing:.11em;text-transform:uppercase;color:var(--ink);margin:0 0 .6rem}
+.key p{margin:0 0 .6rem} .key ul{padding-left:1.05rem;margin:0 0 .6rem}
+.readout{font:.86rem/1.6 var(--mono);color:var(--ink);margin:.9rem 0 0;padding-top:.7rem;border-top:1px solid var(--rule);overflow-wrap:anywhere}
+.readout b{font-weight:500} .readout .big{font-size:1.25rem}
+.try{font:.86rem/1.5 var(--label);color:var(--ink-2);margin-top:.8rem} .try b{color:var(--ink);font-weight:600}
+.controls{display:flex;flex-wrap:wrap;gap:.7rem 1.3rem;align-items:center;font:.84rem var(--label);color:var(--ink-2);margin:0 0 1rem}
+.controls label{display:inline-flex;align-items:center;gap:.5rem} .controls output{font-family:var(--mono);color:var(--ink);min-width:2.2em}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ink);border-radius:2px}
+.seg button{font:500 .82rem/1 var(--label);padding:.42rem .62rem;background:none;border:0;border-right:1px solid var(--rule);color:var(--ink);cursor:pointer}
+.seg button:last-child{border-right:0} .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+button.act{font:500 .82rem/1 var(--label);padding:.42rem .62rem;background:none;border:1px solid var(--ink);border-radius:2px;color:var(--ink);cursor:pointer}
+button.act:hover,.seg button:hover{background:var(--paper-2)} .seg button[aria-pressed="true"]:hover{background:var(--ink)}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible,a:focus-visible{outline:2px solid var(--size);outline-offset:2px}
+input[type=range]{accent-color:var(--ink);width:9.5rem;max-width:100%}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;font:.84rem/1.4 var(--mono);font-variant-numeric:tabular-nums}
+table.t th{font:600 .74rem/1.3 var(--label);letter-spacing:.03em;color:var(--ink-3);text-align:right;padding:.3rem .7rem;border-bottom:1px solid var(--ink);vertical-align:bottom}
+table.t td{text-align:right;padding:.28rem .7rem;border-bottom:1px solid var(--rule-2)} table.t th:first-child,table.t td:first-child{text-align:left;padding-left:0}
+.poly{font:.88rem/1.7 var(--mono);color:var(--div);overflow-wrap:anywhere} .poly sup{font-size:.7em}
+.strip{display:flex;flex-wrap:wrap;gap:.25rem;font:.84rem var(--mono);margin:.5rem 0}
+.strip span{min-width:2.1em;text-align:center;padding:.18rem .2rem;border:1px solid var(--rule);color:var(--div)} .strip span.end{background:var(--div);color:var(--paper);border-color:var(--div)}
+.strip small{display:block;font:.62rem var(--label);color:var(--ink-3)} .strip span.end small{color:var(--paper)}
+.bar{height:.7rem;margin:.15rem 0 .5rem} .bar.fill{background:var(--size)} .bar.open{border:1.5px solid var(--size);box-sizing:border-box}
+.names{width:100%;border-collapse:collapse;font:.9rem/1.45 var(--prose)}
+.names th{font:600 .7rem/1.3 var(--label);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:.4rem .8rem .4rem 0;border-bottom:1px solid var(--ink)}
+.names td{padding:.42rem .8rem .42rem 0;border-bottom:1px solid var(--rule-2);vertical-align:top} .names td:nth-child(2){font:.84rem/1.5 var(--label);color:var(--ink-2)}
+.foot{font:.84rem/1.55 var(--label);color:var(--ink-2);margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule)}
+/* marks */
+svg text{font-family:var(--label);fill:var(--ink-2)} svg .mono{font-family:var(--mono)}
+.f-ink{fill:var(--ink)} .f-ink2{fill:var(--ink-2)} .f-ink3{fill:var(--ink-3)} .f-paper{fill:var(--paper)} .f-size{fill:var(--size)} .f-div{fill:var(--div)} .f-none{fill:none}
+.f-sizet{fill:var(--size-tint)} .f-divt{fill:var(--div-tint)} .f-paper2{fill:var(--paper-2)}
+.s-ink{stroke:var(--ink)} .s-ink2{stroke:var(--ink-2)} .s-ink3{stroke:var(--ink-3)} .s-rule{stroke:var(--rule)} .s-rule2{stroke:var(--rule-2)} .s-size{stroke:var(--size)} .s-div{stroke:var(--div)} .s-paper{stroke:var(--paper)}
+.t-ink{fill:var(--ink)} .t-size{fill:var(--size)} .t-div{fill:var(--div)} .t-ink3{fill:var(--ink-3)}
+.hit{cursor:pointer}
+@media (prefers-reduced-motion:no-preference){ .dot{transition:r .18s ease} }
+</style>
+</head>
+<body>
+
+<div class="page">
+<header class="col">
+  <p class="eyebrow">Four small examples, worked by hand and by machine</p>
+  <h1>Size and Divisibility</h1>
+  <p class="lede">Two ways to prove that a pile of plus and minus signs nearly cancels. One measures lengths. The other counts how often a polynomial can vanish. This page builds both from nothing, then shows what happens to them when a graph is powered and when it is doubled.</p>
+  <p>You need matrices and how to multiply them, eigenvalues of a symmetric matrix, lengths and dot products of vectors, remainders after division, and fair coins. Everything else is defined where it first appears. The specialist names are collected at the end, where they can do no harm.</p>
+  <p>Every number in a figure is computed in your browser from the definition next to it. Where a statement is used without proof, it carries the mark <span class="quoted">quoted</span>.</p>
+  <ul class="contents">
+    <li><a href="#table">1 A table of signs</a></li><li><a href="#size">2 Proof by size</a></li><li><a href="#divisibility">3 Proof by divisibility</a></li>
+    <li><a href="#graphs">4 Even spreading</a></li><li><a href="#powering">5 Powering</a></li><li><a href="#doubling">6 Doubling</a></li><li><a href="#sums">7 The loop</a></li><li><a href="#names">Names</a></li>
+  </ul>
+</header>
+
+<div class="inks">
+  <div><span class="sw a"></span><b>Size ink.</b> A number read by how big it is: a length, an angle, a bound like 2√q.</div>
+  <div><span class="sw b"></span><b>Remainder ink.</b> A number read by its remainder after dividing by a prime. Its size is ignored.</div>
+  <div><span class="sw c"></span><span class="sw d"></span><b>Sign is shape, never colour.</b> A filled mark is +1. An open mark is −1.</div>
+</div>
+
+<section class="specimens" id="specimens" aria-label="The four running examples"></section>
+
+<!-- ======================================================= 1 -->
+<section id="table">
+<div class="col">
+<h2>1 · A table of signs</h2>
+<p>Fix a prime number <span class="m">p</span>. The running choice is <span class="n">p = 17</span>. The <em>points</em> are the possible remainders <span class="n">0, 1, …, p − 1</span>. Points are added and multiplied like whole numbers, and then only the remainder after dividing by <span class="m">p</span> is kept. So with <span class="n">p = 17</span>, <span class="n">5 · 7 = 35</span> becomes <span class="n">1</span>.</p>
+<p>Call a point a <em>square</em> if it is not zero and equals <span class="m">x · x</span> for some point <span class="m">x</span>. With <span class="n">p = 17</span> the squares are <span class="n">1, 2, 4, 8, 9, 13, 15, 16</span>. Exactly half of the non-zero points are squares, for every odd prime.</p>
+<p>The <em>sign table</em> <span class="m">S</span> has one row and one column for each point. The entry in row <span class="m">x</span>, column <span class="m">y</span> is</p>
+<ul>
+  <li><span class="n">+1</span> if <span class="m">x − y</span> is a square,</li>
+  <li><span class="n">−1</span> if <span class="m">x − y</span> is not zero and not a square,</li>
+  <li><span class="n">0</span> if <span class="m">x = y</span>.</li>
+</ul>
+<p>We only use primes that leave remainder 1 when divided by 4. For those, <span class="m">x − y</span> and <span class="m">y − x</span> are squares together, so the table is symmetric.</p>
+</div>
+
+<figure class="plate" id="fig1">
+  <div class="plate-head"><span class="plate-no">Figure 1</span><span class="plate-title">The sign table, and how much two rows overlap</span></div>
+  <div class="controls">
+    <span>prime</span><span class="seg" id="p-seg"></span>
+    <label>row A <input type="range" id="rowA" min="0" max="16" value="0"><output id="rowA-o">0</output></label>
+    <label>row B <input type="range" id="rowB" min="0" max="16" value="5"><output id="rowB-o">5</output></label>
+  </div>
+  <div class="plate-body">
+    <div class="stage"><div id="fig1-svg"></div></div>
+    <div class="key">
+      <h4>How to read</h4>
+      <ul>
+        <li>Each small square is one entry. Filled is +1, open is −1, a dot is 0.</li>
+        <li>The two shaded rows are A and B. Click any row to move them.</li>
+        <li>The strip under the table compares A and B column by column: filled where they agree, open where they disagree.</li>
+      </ul>
+      <div class="readout" id="fig1-read"></div>
+      <p class="try"><b>Try.</b> Move B anywhere. The overlap of two different rows never changes.</p>
+    </div>
+  </div>
+</figure>
+
+<div class="col">
+<p>The <em>overlap</em> of two rows is their dot product: the number of columns where they agree minus the number where they disagree. The figure shows the fact that drives the whole first proof.</p>
+<p class="claim">The overlap of a row with itself is p − 1. The overlap of two different rows is −1, whichever two rows you pick.</p>
+<p>Written with matrices, <span class="m">S · S = p · I − J</span>, where <span class="m">I</span> is the identity matrix and <span class="m">J</span> is the matrix whose entries are all 1.</p>
+<p>Compare this with chance. If the entries of two rows were independent fair coins, their overlap would be a sum of about <span class="m">p</span> random signs, and such a sum is typically of size <span class="sz">√p</span>. Here the overlap is −1 every time. The table looks random and is more balanced than random.</p>
+<h3>The table preserves lengths</h3>
+<p>Let <span class="m">w</span> be a vector with one entry per point whose entries add up to zero. Then <span class="m">J · w = 0</span>, and so</p>
+<p class="n" style="white-space:normal">|S·w|² = w · (S·S) w = w · (p·w − J·w) = p · |w|².</p>
+<p>So <span class="m">S</span> multiplies the length of every such vector by exactly <span class="sz">√p</span>. Divided by <span class="sz">√p</span>, the table moves these vectors around without changing any length, as a rotation or a reflection does. Hold on to that sentence. Section 4 finds the same statement for graphs, with a skewed notion of length.</p>
+</div>
+</section>
+
+<!-- ======================================================= 2 -->
+<section id="size">
+<div class="col">
+<h2>2 · First proof: by size</h2>
+<p>Call a set of points a <em>plus-set</em> if every two different points in it have sign +1 between them. The question for the next two sections:</p>
+<p class="claim">How many points can a plus-set have?</p>
+<p>If the signs were fair coins, plus-sets of about <span class="n">2·log₂ p</span> points would turn up and larger ones would not. Here we look for a bound that works for every plus-set. Two different arguments prove a bound near <span class="sz">√p</span>, and the difference between them is the subject of this page.</p>
+<p>Take any set <span class="m">K</span> of <span class="m">m</span> points, plus-set or not. Add up the signs between all its pairs, each pair counted in both orders, and call the total <span class="m">P</span>. For a plus-set, <span class="m">P = m(m − 1)</span>.</p>
+<ol class="steps">
+  <li>Let <span class="m">v</span> be the vector with 1 at the points of <span class="m">K</span> and 0 elsewhere. Then <span class="m">P = v · S v</span>.</li>
+  <li>Every row of <span class="m">S</span> adds up to zero, because there are as many squares as non-squares. So <span class="m">S</span> sends constant vectors to zero. Subtract the average: <span class="m">w = v − m/p</span>. Its entries add to zero, and <span class="m">P = w · S w</span>.</li>
+  <li>A dot product is at most the product of the two lengths. So <span class="m">P ≤ |w| · |S w|</span>.</li>
+  <li>By section 1, <span class="m">|S w| = <span class="sz">√p</span> · |w|</span>. And <span class="m">|w|² = m(1 − m/p)</span> by direct calculation.</li>
+</ol>
+<p class="claim">For every set of m points: P ≤ <span class="sz">√p</span> · m · (1 − m/p).</p>
+<p>For a plus-set the left side is <span class="m">m(m − 1)</span>, and a line of algebra turns the inequality into <span class="m">m ≤ <span class="sz">√p</span></span>. For <span class="n">p = 17</span>: at most 4 points.</p>
+</div>
+
+<figure class="plate" id="fig2">
+  <div class="plate-head"><span class="plate-no">Figure 2</span><span class="plate-title">Pick any set of points. The inequality holds for all of them.</span></div>
+  <div class="controls">
+    <button class="act" id="k-best">a largest plus-set</button>
+    <button class="act" id="k-rand">a random set of 4</button>
+    <button class="act" id="k-clear">clear</button>
+    <span id="fig2-p"></span>
+  </div>
+  <div class="plate-body">
+    <div class="stage"><div id="fig2-svg"></div></div>
+    <div class="key">
+      <h4>How to read</h4>
+      <ul>
+        <li>The points sit on a ring. Click a point to put it in the set or take it out (up to 7).</li>
+        <li>A solid line joins two chosen points with sign +1. A dashed line joins two with sign −1.</li>
+        <li>The filled bar is <span class="m">P</span> for your set. The open bar is the bound.</li>
+      </ul>
+      <div class="readout" id="fig2-read"></div>
+      <p class="try"><b>Try.</b> Build a plus-set one point at a time. With 17 points you will get stuck at 3, although the bound allows 4.</p>
+    </div>
+  </div>
+</figure>
+
+<div class="col">
+<p>This proof used one fact about the table, <span class="m">S · S = p · I − J</span>, and one fact about vectors, that a dot product is at most the product of lengths. Every number in it was read by its <span class="sz">size</span>.</p>
+</div>
+</section>
+
+<!-- ======================================================= 3 -->
+<section id="divisibility">
+<div class="col">
+<h2>3 · Second proof: by divisibility</h2>
+<p>The second proof never mentions a length. It needs one tool, the <em>root count</em>.</p>
+<p class="claim"><span class="quoted">quoted</span>A polynomial of degree d whose coefficients are points, and which is not the zero polynomial, has at most d roots among the points, counted with multiplicity.</p>
+<p>A <em>root</em> of <span class="m">F</span> is a point <span class="m">a</span> with <span class="m">F(a) = 0</span>. Its <em>multiplicity</em> is the number of times the factor <span class="m">(x − a)</span> divides <span class="m">F</span>. The root count is the school fact about polynomials, and it survives when numbers are replaced by remainders modulo a prime.</p>
+<h3>A huge power collapses</h3>
+<p>Put <span class="m">n = (p − 1)/2</span>. For every non-zero point <span class="m">a</span>,</p>
+<p class="claim"><span class="dv">a<sup>n</sup></span> is 1 if a is a square, and −1 if it is not.</p>
+<p>The reason is the root count again. <span class="quoted">quoted</span> Every non-zero point satisfies <span class="m">a<sup>p−1</sup> = 1</span>. So <span class="m">a<sup>n</sup></span> squares to 1 and must be 1 or −1. A square <span class="m">b · b</span> gives <span class="m">b<sup>p−1</sup> = 1</span>. The polynomial <span class="m">x<sup>n</sup> − 1</span> has at most <span class="m">n</span> roots, the <span class="m">n</span> squares already use them up, and the non-squares are left with −1.</p>
+<p>So the sign table is a table of powers: the entry in row <span class="m">x</span>, column <span class="m">y</span> is <span class="dv">(x − y)<sup>n</sup></span>, read as a remainder, with <span class="n">p − 1</span> standing for −1.</p>
+</div>
+
+<figure class="plate" id="fig3a">
+  <div class="plate-head"><span class="plate-no">Figure 3</span><span class="plate-title">Powers of one point, as remainders</span></div>
+  <div class="controls"><label>point a <input type="range" id="pt-a" min="1" max="16" value="3"><output id="pt-a-o">3</output></label><span id="fig3a-p"></span></div>
+  <div class="plate-body">
+    <div><div class="strip" id="fig3a-strip"></div></div>
+    <div class="key"><h4>How to read</h4><p>Each box is <span class="m">a<sup>k</sup></span> modulo <span class="m">p</span>, with the exponent <span class="m">k</span> written small above it. The last box is <span class="m">k = n</span>. It is always 1 or <span class="m">p − 1</span>.</p><div class="readout" id="fig3a-read"></div></div>
+  </div>
+</figure>
+
+<div class="col">
+<h3>Stepanov's method on a plus-set</h3>
+<p>The plan: build a polynomial that is not zero, has small degree, and vanishes many times over at every point of the set. The root count then says the set is small.</p>
+<p>Let <span class="m">K</span> be a plus-set with <span class="m">m</span> points, with m ≥ 2. The size bound gives m ≤ √p, so n + m − 1 is smaller than p. Take one unknown point <span class="m">c<sub>b</sub></span> for each <span class="m">b</span> in <span class="m">K</span> and write</p>
+<p class="n dv" style="white-space:normal">F(x) = −1 + Σ c<sub>b</sub> · (x − b)<sup>n + m − 1</sup>, summed over b in K.</p>
+<ol class="steps">
+  <li><b>Collapse.</b> Put a point <span class="m">a</span> of <span class="m">K</span> into <span class="m">F</span>. Each power splits as <span class="m">(a − b)<sup>m−1</sup> · (a − b)<sup>n</sup></span>, and the second factor is 1 because the pair has sign +1. (For <span class="m">b = a</span> the term is 0 either way.) So on <span class="m">K</span>, the big polynomial <span class="m">F</span> has the same values as the small polynomial <span class="m">G(x) = −1 + Σ c<sub>b</sub> (x − b)<sup>m−1</sup></span>.</li>
+  <li><b>Kill the small polynomial.</b> <span class="m">G</span> has <span class="m">m</span> coefficients and there are <span class="m">m</span> unknowns. Ask for every coefficient of <span class="m">G</span> to be zero. That is <span class="m">m</span> linear equations in <span class="m">m</span> unknowns, and they always have a solution because the points of <span class="m">K</span> are different.</li>
+  <li><b>Multiplicity comes free.</b> Differentiating a power lowers its exponent by one and multiplies by a constant. The collapse of step 1 still works on the lowered power, and the same <span class="m">m</span> equations also make every lower small polynomial vanish. So <span class="m">F</span> and its first <span class="m">m − 2</span> derivatives are all zero at every point of <span class="m">K</span>. <span class="quoted">quoted</span> That means each point of <span class="m">K</span> is a root of multiplicity at least <span class="m">m − 1</span>.</li>
+  <li><b>F is not zero.</b> The same equations cancel the top <span class="m">m − 1</span> coefficients of <span class="m">F</span>. The next one is the number of ways to choose m − 1 objects out of n + m − 1. It is nonzero modulo p because every factor in its factorial formula is smaller than p. Its degree is exactly <span class="m">n</span>.</li>
+  <li><b>Count.</b> There are <span class="m">m</span> roots of multiplicity at least <span class="m">m − 1</span>, in a polynomial of degree <span class="m">n</span>.</li>
+</ol>
+<p class="claim">A plus-set with m points has <span class="dv">m(m − 1) ≤ (p − 1)/2</span>.</p>
+<p>For <span class="n">p = 17</span>: <span class="n">m(m − 1) ≤ 8</span>, so at most 3 points. That is the true answer, and one better than the proof by size.</p>
+</div>
+
+<figure class="plate" id="fig4">
+  <div class="plate-head"><span class="plate-no">Figure 4</span><span class="plate-title">Stepanov's polynomial for the set chosen in Figure 2</span></div>
+  <div class="controls"><button class="act" id="k-best2">use a largest plus-set</button><button class="act" id="k-bad">spoil it: swap one point</button><span id="fig4-set"></span></div>
+  <div class="plate-body">
+    <div>
+      <div id="fig4-work"></div>
+      <div class="stage"><div id="fig4-svg"></div></div>
+    </div>
+    <div class="key">
+      <h4>How to read</h4>
+      <ul>
+        <li><b>Step 1</b> is a small table of <span class="m">(a − b)<sup>n</sup></span> for the chosen points. The collapse needs every entry off the diagonal to be 1.</li>
+        <li><b>Step 2</b> shows the solved unknowns <span class="m">c<sub>b</sub></span>, then <span class="m">F</span> written out.</li>
+        <li>The strip at the bottom has one column for each point <span class="m">x</span>. The small number is <span class="m">F(x)</span>. A stack of filled dots marks a root, one dot for each unit of multiplicity. A bar under the column marks the points of your set.</li>
+      </ul>
+      <div class="readout" id="fig4-read"></div>
+      <p class="try"><b>Try.</b> Spoil the set. The equations still solve, but step 1 fails at the bad pair and the roots leave your points.</p>
+    </div>
+  </div>
+</figure>
+
+<div class="col">
+<p>Look at what the proof used. A huge power collapses on the set being counted. A handful of linear equations is solved once. A polynomial cannot have more roots than its degree. No length and no angle appears: every number was read as a <span class="dv">remainder</span>.</p>
+<h3>The two proofs, side by side</h3>
+</div>
+
+<figure class="plate" id="fig5">
+  <div class="plate-head"><span class="plate-no">Figure 5</span><span class="plate-title">Largest plus-set against the two bounds</span></div>
+  <div class="plate-body">
+    <div class="stage"><div id="fig5-svg"></div></div>
+    <div class="key">
+      <h4>How to read</h4>
+      <ul>
+        <li>One row for each prime. The filled dot is the size of the largest plus-set, found by trying all sets.</li>
+        <li>The <span class="sz">tall tick</span> is the bound from sizes, <span class="m">√p</span> rounded down.</li>
+        <li>The <span class="dv">short thick tick</span>, often right behind the dot, is the bound from divisibility, the largest <span class="m">m</span> with <span class="m">m(m − 1) ≤ (p − 1)/2</span>.</li>
+      </ul>
+      <div class="readout" id="fig5-read"></div>
+    </div>
+  </div>
+</figure>
+
+<div class="col">
+<p>Both proofs read the same table of whole numbers. Over the reals it has rank <span class="m">p − 1</span>. Dividing by √p preserves lengths on vectors whose entries sum to zero. Modulo p the columns are polynomials of degree <span class="m">n</span> in the row label. Expanding the powers gives all <span class="m">n + 1</span> independent columns of powers from 0 to n, so the rank drops to <span class="m">(p + 1)/2</span>.</p>
+</div>
+</section>
+
+<!-- ======================================================= 4 -->
+<section id="graphs">
+<div class="col">
+<h2>4 · Graphs that spread as evenly as possible</h2>
+<p>A <em>graph</em> is a set of points, here called vertices, some pairs of which are joined by an edge. Its <em>adjacency matrix</em> <span class="m">A</span> has a 1 in row <span class="m">u</span>, column <span class="m">v</span> when <span class="m">u</span> and <span class="m">v</span> are joined, and 0 otherwise. We only look at graphs where every vertex has the same number of neighbours, written <span class="m">q + 1</span>.</p>
+<p>Two examples, both with 3 neighbours per vertex, so <span class="n">q = 2</span>. The <em>Petersen graph</em> has 10 vertices. The <em>double ring</em> is two rings of <span class="m">k</span> vertices with matching vertices joined; the double ring of 4 is the cube.</p>
+<h3>A walker who never turns straight back</h3>
+<p>A walker starts at a vertex and steps to a neighbour chosen at random. After the first step it is forbidden to return along the edge it has just used, so it chooses among the other <span class="m">q</span> neighbours with equal probability.</p>
+<p>If the graph had no closed loops, the walker would be at one of <span class="n">(q + 1) · q<sup>m−1</sup></span> different places after <span class="m">m</span> steps, each equally likely. A finite graph has loops, and the walker wraps around. The question is how fast its position becomes evenly spread over the whole graph.</p>
+<p>For each vertex, take the absolute difference between the walker’s probability and its even share. Half the sum of those differences is the <em>distance from even</em>. It is the largest difference in probability the two distributions assign to any one event. If each step swaps between two colours, we compare with an even share on the colour the walker can reach at that step.</p>
+</div>
+
+<figure class="plate" id="fig6">
+  <div class="plate-head"><span class="plate-no">Figure 6</span><span class="plate-title">Where the walker is after m steps</span></div>
+  <div class="controls">
+    <span class="seg" id="g-seg"><button data-g="petersen">Petersen</button><button data-g="ring">double ring</button></span>
+    <label>ring size <input type="range" id="ring-k" min="3" max="24" value="20"><output id="ring-k-o">20</output></label>
+    <label>steps m <input type="range" id="walk-m" min="1" max="16" value="4"><output id="walk-m-o">4</output></label>
+  </div>
+  <div class="plate-body">
+    <div class="stage pair"><div id="fig6-graph"></div><div id="fig6-chart"></div></div>
+    <div class="key">
+      <h4>How to read</h4>
+      <ul>
+        <li>Left: the graph. The area of each filled dot is the probability that the walker is there. The thin ring around a vertex has the area of the even share. Click a vertex to start the walker there.</li>
+        <li>Right: distance from even against the number of steps, on a scale where each line down is ten times smaller. Filled dots are the Petersen graph, open dots the double ring.</li>
+        <li>The <span class="sz">sloping line</span> shows the reference decay rate for 3 neighbours, a factor <span class="m">1/√q</span> per step.</li>
+      </ul>
+      <div class="readout" id="fig6-read"></div>
+      <p class="try"><b>Try.</b> Set the ring size to 4, then to 20. A long double ring is a corridor: the walker needs many steps to get round it.</p>
+    </div>
+  </div>
+</figure>
+
+<div class="col">
+<h3>What the eigenvalues do</h3>
+<p>The matrix <span class="m">A</span> is symmetric, so it has a full set of eigenvectors at right angles to one another. An eigenvector <span class="m">f</span> with eigenvalue <span class="m">λ</span> assigns a number to each vertex so that the sum over a vertex's neighbours is <span class="m">λ</span> times its own number. The constant vector is always one of them, with <span class="m">λ = q + 1</span>.</p>
+<p>Let <span class="m">W<sub>m</sub></span> be the matrix whose entry in row <span class="m">u</span>, column <span class="m">v</span> is the number of walks of <span class="m">m</span> steps from <span class="m">u</span> to <span class="m">v</span> that never turn straight back. Extending such a walk by one step in every possible way and then removing the extensions that turned back gives</p>
+<p class="n" style="white-space:normal">W<sub>m+1</sub> = A · W<sub>m</sub> − q · W<sub>m−1</sub> &nbsp; (for m ≥ 2), &nbsp; W<sub>1</sub> = A, &nbsp; W<sub>2</sub> = A·A − (q + 1)·I.</p>
+<p>So an eigenvector of <span class="m">A</span> is an eigenvector of every <span class="m">W<sub>m</sub></span>, and its eigenvalues <span class="m">w<sub>m</sub></span> obey the same two-term rule: <span class="m">w<sub>m+1</sub> = λ · w<sub>m</sub> − q · w<sub>m−1</sub></span>.</p>
+<p>A two-term rule is solved by trying <span class="m">w<sub>m</sub> = r<sup>m</sup></span>, which needs <span class="m">r² − λ r + q = 0</span>. The two solutions multiply to <span class="m">q</span>, and there are two cases.</p>
+<ul>
+  <li><b>If |λ| is below <span class="sz">2√q</span></b>, the solutions are complex numbers of size exactly <span class="sz">√q</span>. Then <span class="m">w<sub>m</sub></span> is <span class="m">q<sup>m/2</sup></span> times a wave in <span class="m">m</span>. Writing <span class="m">λ = 2√q · cos θ</span>, the wave advances by the angle <span class="m">θ</span> at each step.</li>
+  <li><b>If |λ| is above <span class="sz">2√q</span></b>, the solutions are real, and one has absolute value larger than <span class="sz">√q</span>. Then <span class="m">w<sub>m</sub></span> grows faster than <span class="m">q<sup>m/2</sup></span> by a fixed factor at each step.</li>
+</ul>
+<p class="claim">A graph is called <em>Ramanujan</em> if every eigenvalue of A, other than the trivial ones, has size at most <span class="sz">2√q</span>.</p>
+<p>The trivial eigenvalues are <span class="m">q + 1</span>, from the constant vector, and <span class="m">−(q + 1)</span> when the vertices can be coloured with two colours so that every edge joins different colours. On a Ramanujan graph, non-trivial modes oscillate after rescaling, with one exception. At the exact edge the two roots coincide and the rescaled amplitude can grow linearly in the number of steps. <span class="quoted">quoted</span> No family of connected graphs of increasing size with <span class="m">q + 1</span> neighbours can keep all its non-trivial eigenvalues below any number smaller than <span class="sz">2√q</span>.</p>
+<h3>The step is a turn or a stretch</h3>
+<p>Divide out the expected growth and watch two consecutive values at a time: <span class="m">x = w<sub>m−1</sub> / q<sup>(m−1)/2</sup></span> and <span class="m">y = w<sub>m</sub> / q<sup>m/2</sup></span>. One step sends the pair <span class="m">(x, y)</span> to <span class="m">(y, c·y − x)</span> with <span class="m">c = λ/√q</span>. This is a fixed 2 × 2 matrix with determinant 1, so it preserves area. A direct check shows it also preserves the quantity</p>
+<p class="n" style="white-space:normal">Q(x, y) = x² − c·x·y + y².</p>
+<p>So the pair moves along a curve where <span class="m">Q</span> is constant. When <span class="m">|c| &lt; 2</span> those curves are closed ovals and the pair goes round one for ever. When <span class="m">|c| &gt; 2</span> they are open, and the pair runs away along one. Ramanujan says: for every non-trivial eigenvalue the curves are closed (or sit exactly on the edge between the two cases), which is the same as saying <span class="m">Q</span> is never negative. The ovals are circles for a skewed notion of length, and in that sense each step is a rotation. It is the graph version of the last sentence of section 1.</p>
+</div>
+
+<figure class="plate" id="fig7">
+  <div class="plate-head"><span class="plate-no">Figure 7</span><span class="plate-title">One eigenvalue at a time: wave or growth, turn or stretch</span></div>
+  <div class="controls">
+    <label>eigenvalue λ <input type="range" id="lam" min="-3" max="3" step="0.001" value="1"><output id="lam-o">1.000</output></label>
+    <span>eigenvalues of the graph in Figure 6:</span><span class="seg" id="lam-seg"></span>
+  </div>
+  <div class="plate-body">
+    <div class="stage pair"><div id="fig7-wave"></div><div id="fig7-plane"></div></div>
+    <div class="key">
+      <h4>How to read</h4>
+      <ul>
+        <li>Left: <span class="m">w<sub>m</sub> / q<sup>m/2</sup></span> against the number of steps <span class="m">m</span>.</li>
+        <li>Right: the pairs <span class="m">(x, y)</span> as dots, numbered by step, and the <span class="sz">curve of constant Q</span> they lie on.</li>
+        <li>The edge between the two behaviours is <span class="sz">|λ| = 2√q = 2.828</span>.</li>
+      </ul>
+      <div class="readout" id="fig7-read"></div>
+      <p class="try"><b>Try.</b> Drag λ slowly past 2.828. The oval stretches into a needle, then breaks open.</p>
+    </div>
+  </div>
+</figure>
+</section>
+
+<!-- ======================================================= 5 -->
+<section id="powering">
+<div class="col">
+<h2>5 · Powering</h2>
+<p><em>Powering</em> a graph by <span class="m">m</span> means making a new matrix whose entries count walks of <span class="m">m</span> steps in the old graph. A powered graph has many more connections, and the hope is that its unevenness, measured against what is possible with that many connections, has not got worse. There are three natural ways to do it, and they behave differently.</p>
+<ul>
+  <li><b>All walks.</b> The matrix <span class="m">A<sup>m</sup></span>. Its eigenvalues are <span class="m">λ<sup>m</sup></span>.</li>
+  <li><b>Walks that never turn back.</b> The matrix <span class="m">W<sub>m</sub></span> of section 4.</li>
+  <li><b>The power-sum matrix.</b> <span class="m">T<sub>m</sub> = W<sub>m</sub> − (q − 1) · (W<sub>m−2</sub> + W<sub>m−4</sub> + …)</span>. Its eigenvalue on an eigenvector of <span class="m">A</span> is exactly <span class="m">r₁<sup>m</sup> + r₂<sup>m</sup></span>, the sum of the <span class="m">m</span>-th powers of the two solutions from section 4. It can have negative entries. For example, at m = 2 its diagonal is 1 − q.</li>
+</ul>
+<p>Each of the three has rows that add up to some number <span class="m">d</span>, which plays the part of the number of neighbours. For each row sum we use the same tree benchmark for the size of the non-trivial eigenvalues, <span class="sz">2√(d − 1)</span>.</p>
+</div>
+
+<figure class="plate" id="fig8">
+  <div class="plate-head"><span class="plate-no">Figure 8</span><span class="plate-title">Three ways to power the graph of Figure 6</span></div>
+  <div class="controls"><label>power m <input type="range" id="pow-m" min="1" max="12" value="6"><output id="pow-m-o">6</output></label><span id="fig8-g"></span></div>
+  <div class="plate-body">
+    <div class="stage"><div id="fig8-svg"></div></div>
+    <div class="key">
+      <h4>How to read</h4>
+      <ul>
+        <li>Three panels, one for each kind of power. Each bar is the largest non-trivial eigenvalue divided by the <span class="sz">tree benchmark</span> for that row sum.</li>
+        <li>The <span class="sz">line at 1</span> is the tree benchmark. A filled bar is at or under it. An open bar is over it.</li>
+      </ul>
+      <div class="readout" id="fig8-read"></div>
+      <p class="try"><b>Try.</b> On the Petersen graph, the bottom panel touches the line at <span class="m">m</span> = 4, 8 and 12 and never crosses it. Switch Figure 6 to a double ring of 20 and every panel runs away.</p>
+    </div>
+  </div>
+</figure>
+
+<div class="col">
+<p>The first way wastes walks on going back and forth, and loses the bound after a few steps even on a perfect graph. The second stays within the bound on Petersen in the range shown. On any Ramanujan graph its ratio is at most <span class="m">(m + 1)/2</span>. The third gives an exact criterion.</p>
+<p class="claim">A graph is Ramanujan exactly when, for every m, the non-trivial eigenvalues of its power-sum matrix have size at most <span class="sz">2√(q<sup>m</sup>)</span>. That is the same condition with q replaced by q<sup>m</sup>.</p>
+<p>The reason is one line. If both solutions <span class="m">r₁, r₂</span> have size <span class="m">√q</span>, then <span class="m">r₁<sup>m</sup> + r₂<sup>m</sup></span> has size at most <span class="m">2·q<sup>m/2</sup></span>.</p>
+<h3>Why a loss cannot persist</h3>
+<p>The other direction is where powering earns its keep. Suppose all you can prove is a bound with a loss: for every <span class="m">m</span>, the non-trivial eigenvalues of <span class="m">T<sub>m</sub></span> have size at most <span class="m">C · 2·q<sup>m/2</sup></span>, with some fixed constant <span class="m">C</span> that may be as large as you like. Then the graph is Ramanujan, with no loss at all. If one solution <span class="m">r</span> were larger than <span class="m">√q</span>, say <span class="m">s</span> times larger, then <span class="m">r₁<sup>m</sup> + r₂<sup>m</sup></span> would be about <span class="m">s<sup>m</sup> · q<sup>m/2</sup></span>, and <span class="m">s<sup>m</sup></span> beats any constant. The double ring of 20 shows it: <span class="m">s</span> = 1.256, and the bottom panel grows by that factor at each step.</p>
+<p>For the last line of the readout add the walk counts of lengths <span class="m">m, m − 2, …</span> down to 0 or 1. Call this sum <span class="m">B<sub>m</sub></span>, counting one empty walk from a vertex to itself. It starts with <span class="m">I, A</span> and obeys <span class="m">B<sub>m+1</sub> = A B<sub>m</sub> − q B<sub>m−1</sub></span>. Modulo q the last term disappears. So the sum has the same remainder as <span class="m">A<sup>m</sup></span>. Using only the walks of length m would already fail at m = 2.</p>
+</div>
+</section>
+
+<!-- ======================================================= 6 -->
+<section id="doubling">
+<div class="col">
+<h2>6 · Reduction: doubling a graph with signs</h2>
+<p>Powering makes a matrix with huge row sums. The opposite move adds new vertices while keeping the number of neighbours fixed. The simplest version doubles the graph.</p>
+<p>Choose a sign, + or −, for each edge. Make two copies of every vertex, a first and a second. For an edge with sign +, join first to first and second to second. For an edge with sign −, cross over: join first to second and second to first. The result is the <em>doubled graph</em>. It has twice as many vertices and the same number of neighbours everywhere.</p>
+<p>Its eigenvectors split into two kinds, and that is the whole analysis.</p>
+<ul>
+  <li><b>The old part.</b> Vectors with the same number on both copies of each vertex. On these the doubled graph acts as the original matrix <span class="m">A</span>.</li>
+  <li><b>The new part.</b> Vectors with opposite numbers on the two copies. On these it acts as the <em>signed matrix</em>: the matrix <span class="m">A</span> with each 1 replaced by the sign of its edge.</li>
+</ul>
+<p class="claim">The eigenvalues of the doubled graph are those of the original graph together with those of the signed matrix.</p>
+<p>Start with a connected Ramanujan graph. If the double is connected too, check the new eigenvalues against <span class="sz">2√q</span>, leaving out the trivial value <span class="m">−(q + 1)</span> if it becomes two-colourable. If the signs can all be removed by swapping copies of vertices, the double simply consists of two separate originals.</p>
+</div>
+
+<figure class="plate" id="fig9">
+  <div class="plate-head"><span class="plate-no">Figure 9</span><span class="plate-title">Choose the signs, watch the new eigenvalues</span></div>
+  <div class="controls">
+    <span class="seg" id="r-seg"><button data-r="petersen">Petersen</button><button data-r="cube">cube</button><button data-r="ring8">double ring of 8</button></span>
+    <button class="act" id="s-plus">all +</button><button class="act" id="s-minus">all −</button><button class="act" id="s-rand">random</button><button class="act" id="s-unwrap">unwrap the ring</button>
+  </div>
+  <div class="plate-body">
+    <div class="stage"><div class="pair" style="grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)"><div id="fig9-base"></div><div id="fig9-double"></div></div><div id="fig9-line"></div></div>
+    <div class="key">
+      <h4>How to read</h4>
+      <ul>
+        <li>Left: the graph. A solid edge has sign +, a dashed edge sign −. Click an edge to flip it.</li>
+        <li>Right: the doubled graph, first copies on the left and second copies on the right. Dashed edges of the original have become the lines that cross between the copies.</li>
+        <li>Below: all eigenvalues on a number line. Ticks above the line belong to the original graph, dots below it to the signed matrix. The <span class="sz">shaded band</span> runs from −2√q to 2√q. A dot outside the band is drawn open.</li>
+      </ul>
+      <div class="readout" id="fig9-read"></div>
+      <p class="try"><b>Try.</b> On the Petersen graph, no choice of signs breaks the bound. On the double ring of 8, "unwrap the ring" does: the doubled graph is the double ring of 16.</p>
+    </div>
+  </div>
+</figure>
+
+<div class="col">
+<p>So doubling does not preserve the property by itself. Whether it does depends on the signs. <span class="quoted">quoted</span> For every regular graph whose vertices can be two-coloured there is at least one choice of signs that keeps the new eigenvalues inside the band. The theorem does not say which choice.</p>
+<p>The sign table of section 1 fits here. Take the graph on <span class="m">p</span> points in which every two points are joined, so that <span class="m">q + 1 = p − 1</span>. The sign table is a choice of signs on its edges, and <span class="m">S</span> is the signed matrix. Its eigenvalues on vectors that sum to zero are <span class="m">±√p</span>, far inside the band, whose edge is <span class="m">2√(p − 2)</span>. In this language section 1 said: the signs "square or not" are a very good choice.</p>
+</div>
+</section>
+
+<!-- ======================================================= 7 -->
+<section id="sums">
+<div class="col">
+<h2>7 · The loop: a lossy bound, powered until it is exact</h2>
+<p>The last example puts the pieces together. Mark three different points <span class="m">u, v, w</span> and add up one sign for every point <span class="m">x</span>:</p>
+<p class="n" style="white-space:normal">T = the sum over all x of the sign of (x − u)(x − v)(x − w),</p>
+<p>where the sign of a point is +1 for a square, −1 for a non-square and 0 for zero, as in section 1. If these <span class="m">p</span> signs were fair coins, <span class="m">T</span> would typically have size <span class="sz">√p</span>.</p>
+<p>This sum is a count in disguise. The number of pairs <span class="m">(x, y)</span> with <span class="m">y · y = (x − u)(x − v)(x − w)</span> is <span class="m">p + T</span>, because above each <span class="m">x</span> there are two values of <span class="m">y</span>, none, or one, according to whether the sign is +1, −1 or 0. It is a doubling in the sense of section 6: the points <span class="m">x</span> are the original, the pairs are the doubled object, <span class="m">p</span> is the old part of the count and <span class="m">T</span> is the new part.</p>
+<h3>The lossy bound</h3>
+<p><span class="quoted">quoted</span> Stepanov proved, by the method of section 3, that <span class="m">|T|</span> is at most a fixed multiple of <span class="sz">√p</span>. He built a polynomial that vanishes many times over at every <span class="m">x</span> where the product is a square, using the collapse of the power <span class="m">n</span> exactly as in step 1, and compared the number of roots with the degree. The method gives the right order of size and loses a constant.</p>
+<h3>Powering</h3>
+<p>The points modulo <span class="m">p</span> sit inside larger number systems with <span class="m">p², p³, …</span> elements, in the way the real numbers sit inside the complex numbers: adjoin a root of a polynomial that has none. The same sum can be taken over each of them. Write <span class="m">T<sub>m</sub></span> for the sum over the system with <span class="m">p<sup>m</sup></span> elements, and <span class="m">t<sub>m</sub> = −T<sub>m</sub></span>.</p>
+<p class="claim"><span class="quoted">quoted</span>The numbers t<sub>m</sub> obey the two-term rule of the power-sum matrix, with q replaced by p: t<sub>m+1</sub> = t₁ · t<sub>m</sub> − p · t<sub>m−1</sub>, starting from t₀ = 2.</p>
+<p>So <span class="m">t<sub>m</sub> = r₁<sup>m</sup> + r₂<sup>m</sup></span> for two numbers with <span class="m">r₁ · r₂ = p</span>. Going to a larger number system is powering, in exactly the sense of section 5. The figure checks the rule by adding up all the signs directly.</p>
+</div>
+
+<figure class="plate" id="fig10">
+  <div class="plate-head"><span class="plate-no">Figure 10</span><span class="plate-title">The sign sum for three marked points, over three number systems</span></div>
+  <div class="controls">
+    <span>prime</span><span class="seg" id="p10-seg"></span>
+    <label>third point w <input type="range" id="w10" min="2" max="16" value="3"><output id="w10-o">3</output></label>
+    <span>marked points: 0, 1 and w</span>
+  </div>
+  <div class="plate-body">
+    <div><div class="stage"><div id="fig10-svg"></div></div><div class="scroll"><table class="t" id="fig10-table"></table></div></div>
+    <div class="key">
+      <h4>How to read</h4>
+      <ul>
+        <li>Top: one open dot for each choice of the third point, placed at its sum <span class="m">T</span>. The filled dot is your choice. The <span class="sz">shaded band</span> runs from −2√p to 2√p.</li>
+        <li>Table: the sum over each number system, added up sign by sign, beside the value the two-term rule predicts from the first row.</li>
+      </ul>
+      <div class="readout" id="fig10-read"></div>
+      <p class="try"><b>Try.</b> With 17 points and third point 3, the sums are 6, −2 and −90.</p>
+    </div>
+  </div>
+</figure>
+
+<div class="col">
+<h3>Closing the loop</h3>
+<ol class="steps">
+  <li><b>A lossy bound, by divisibility.</b> <span class="quoted">quoted</span> Stepanov's method works over the larger number systems too. It gives <span class="m">|t<sub>m</sub>| ≤ C · √(p<sup>m</sup>)</span> with one constant <span class="m">C</span>, at least for an infinite regular sequence of <span class="m">m</span> such as the even ones. That is all the next step needs.</li>
+  <li><b>Amplify, by powering.</b> By the argument of section 5, a constant loss cannot persist: neither <span class="m">r₁</span> nor <span class="m">r₂</span> can be larger than <span class="m">√p</span>.</li>
+  <li><b>Pair up.</b> Since <span class="m">r₁ · r₂ = p</span>, neither can be smaller either. Both have size exactly <span class="sz">√p</span>.</li>
+</ol>
+<p class="claim">So |T| ≤ <span class="sz">2√p</span>, with no constant lost. Every dot in Figure 10 lies in the band.</p>
+<p>Seen from section 4, each choice of three points is one eigenvalue <span class="m">λ = t₁</span> of an invisible graph with <span class="m">q = p</span>, and the theorem says that eigenvalue gives a wave, with the angle shown in the readout.</p>
+<h3>What is and is not here</h3>
+<p>The page separates four moves. Powering and its amplification are plain linear algebra and work on anything that obeys the two-term rule. The splitting under doubling is plain linear algebra too. The pairing <span class="m">r₁ · r₂ = q</span> turns an upper bound into an equality. None of these proves a bound by itself: the double ring of 20 obeys every one of them and is not Ramanujan.</p>
+<p>The first bound needs an extra ingredient. In the sign table, a high power takes just two values away from zero. On a general graph, even starting from a Ramanujan example, a prescribed choice of signs can spoil the bound. Try unwrapping the double ring of 8 in Figure 9.</p>
+</div>
+</section>
+
+<!-- ======================================================= names -->
+<section id="names">
+<div class="col">
+<h2>Names for these things</h2>
+<p>The standard names, for looking things up. Attributions are from memory and were not checked against the papers.</p>
+</div>
+<div class="scroll"><table class="names">
+<tr><th>On this page</th><th>Standard name</th></tr>
+<tr><td>square, non-square</td><td>quadratic residue, non-residue; the sign is the Legendre symbol</td></tr>
+<tr><td>the sign table on p points</td><td>its +1 entries are the adjacency matrix of the Paley graph</td></tr>
+<tr><td>plus-set</td><td>clique; the question of section 2 is the clique number of the Paley graph</td></tr>
+<tr><td>proof by size</td><td>the eigenvalue or Hoffman bound</td></tr>
+<tr><td>root count</td><td>a polynomial of degree d over a field has at most d roots</td></tr>
+<tr><td>a huge power collapses</td><td>Euler's criterion; Fermat's little theorem</td></tr>
+<tr><td>proof by divisibility</td><td>Stepanov's method, or the polynomial method; this version for plus-sets is due to Hanson and Petridis (2021)</td></tr>
+<tr><td>walk that never turns straight back</td><td>non-backtracking walk</td></tr>
+<tr><td>distance from even</td><td>total variation distance from the uniform distribution</td></tr>
+<tr><td>the edge 2√q</td><td>the spectral radius of the infinite tree; the bound that nothing beats it is due to Alon and Boppana</td></tr>
+<tr><td>the two solutions r₁, r₂</td><td>the reciprocal roots of the quadratic Ihara–Bass factor; "size √q" is its Riemann hypothesis</td></tr>
+<tr><td>turn or stretch</td><td>elliptic or hyperbolic element; the preserved Q is the invariant quadratic form</td></tr>
+<tr><td>powering</td><td>graph powering, as in Dinur's proof of the PCP theorem</td></tr>
+<tr><td>power-sum matrix</td><td>a Chebyshev polynomial of the first kind in A. The sums W<sub>m</sub> + W<sub>m−2</sub> + … are the second kind, and correspond to Hecke operators at prime powers</td></tr>
+<tr><td>a loss cannot persist</td><td>the tensor power trick</td></tr>
+<tr><td>doubled graph, signed matrix</td><td>2-lift or double cover; signed adjacency matrix (Bilu and Linial)</td></tr>
+<tr><td>some choice of signs works</td><td>interlacing families (Marcus, Spielman and Srivastava, 2013)</td></tr>
+<tr><td>the sign sum for three points</td><td>a character sum equal to the elliptic curve point count minus (p + 1)</td></tr>
+<tr><td>|T| ≤ 2√p</td><td>Hasse's theorem; Stepanov's elementary proof dates from 1969, completed by Bombieri and by Schmidt</td></tr>
+<tr><td>larger number systems</td><td>finite fields with p<sup>m</sup> elements</td></tr>
+<tr><td>the two-term rule for t<sub>m</sub></td><td>rationality of the zeta function of a curve; r₁ · r₂ = p is its functional equation</td></tr>
+</table></div>
+<p class="foot">Checked on this page by direct computation: the overlap rule, both bounds and the largest plus-sets for the displayed primes up to p = 113, Stepanov's polynomial and its roots, every graph eigenvalue, the three kinds of power, the splitting under doubling, and the sign sums over systems with p, p² and p³ elements. Historical names in the table are recalled from the discussion. Results used without proof include the root count, the derivative test for multiplicity, the two-term rule for sign sums beyond m = 3, Stepanov's lossy bound itself, and the theorems carrying the mark "quoted".</p>
+</section>
+</div>
+
+<script id="math-engine">
+const E = (() => {
+  const mod = (a, p) => ((a % p) + p) % p;
+  const powmod = (a, e, p) => { let r = 1; a = mod(a, p); while (e > 0) { if (e & 1) r = r * a % p; a = a * a % p; e >>= 1; } return r; };
+  const inv = (a, p) => powmod(a, p - 2, p);
+  const squares = p => { const s = new Set(); for (let x = 1; x < p; x++) s.add(x * x % p); return s; };
+  const sign = (a, p, sq) => { a = mod(a, p); return a === 0 ? 0 : (sq.has(a) ? 1 : -1); };
+  const signTable = p => { const sq = squares(p); return Array.from({ length: p }, (_, x) => Array.from({ length: p }, (_, y) => sign(x - y, p, sq))); };
+
+  // largest set of points with every pair +. The table looks the same from every + pair, so start from {0,1}.
+  function maxPlusSet(p) {
+    const S = signTable(p); let best = [0, 1];
+    const cand0 = []; for (let x = 2; x < p; x++) if (S[x][0] === 1 && S[x][1] === 1) cand0.push(x);
+    (function grow(cur, cand) {
+      if (cur.length > best.length) best = cur.slice();
+      if (cur.length + cand.length <= best.length) return;
+      for (let i = 0; i < cand.length; i++) {
+        const v = cand[i]; const next = [];
+        for (let j = i + 1; j < cand.length; j++) if (S[v][cand[j]] === 1) next.push(cand[j]);
+        cur.push(v); grow(cur, next); cur.pop();
+      }
+    })([0, 1], cand0);
+    return best;
+  }
+  const sizeBound = p => Math.floor(Math.sqrt(p) + 1e-9);
+  const divBound = p => { const n = (p - 1) / 2; let m = 1; while ((m + 1) * m <= n) m++; return m; };
+
+  // solve M c = r over remainders mod p (M square, invertible)
+  function solveMod(M, r, p) {
+    const n = M.length; const a = M.map((row, i) => row.map(v => mod(v, p)).concat([mod(r[i], p)]));
+    for (let col = 0; col < n; col++) {
+      let piv = col; while (piv < n && a[piv][col] === 0) piv++;
+      if (piv === n) return null;
+      [a[col], a[piv]] = [a[piv], a[col]];
+      const iv = inv(a[col][col], p);
+      for (let j = col; j <= n; j++) a[col][j] = a[col][j] * iv % p;
+      for (let i = 0; i < n; i++) if (i !== col && a[i][col]) { const f = a[i][col]; for (let j = col; j <= n; j++) a[i][j] = mod(a[i][j] - f * a[col][j], p); }
+    }
+    return a.map(row => row[n]);
+  }
+  const binomRow = (D, p) => { const b = [1]; for (let i = 1; i <= D; i++) b.push(b[i - 1] * mod(D - i + 1, p) % p * inv(i, p) % p); return b; }; // needs D < p
+  const polyEval = (F, x, p) => { let r = 0; for (let i = F.length - 1; i >= 0; i--) r = (r * x + F[i]) % p; return r; };
+  const degree = F => { let d = F.length - 1; while (d >= 0 && F[d] === 0) d--; return d; };
+  function multiplicity(F, a, p) { // how many times (x - a) divides F
+    let G = F.slice(0, degree(F) + 1), mult = 0; if (G.length === 0) return Infinity;
+    while (G.length > 1) {
+      const Q = new Array(G.length - 1); let carry = 0;
+      for (let i = G.length - 1; i >= 1; i--) { carry = (G[i] + carry * a) % p; Q[i - 1] = carry; }
+      if ((G[0] + carry * a) % p !== 0) break;
+      mult++; G = Q;
+    }
+    return mult;
+  }
+  // Stepanov's polynomial for a set K of points mod p
+  function stepanov(p, K) {
+    const m = K.length, n = (p - 1) / 2, D = n + m - 1;
+    const collapse = K.map(a => K.map(b => a === b ? 0 : powmod(a - b, n, p)));
+    const isPlus = collapse.every((row, i) => row.every((v, j) => i === j || v === 1));
+    // equations: sum_b c_b (-b)^i = [i == m-1], i = 0..m-1
+    const M = Array.from({ length: m }, (_, i) => K.map(b => powmod(-b, i, p)));
+    const rhs = Array.from({ length: m }, (_, i) => i === m - 1 ? 1 : 0);
+    const c = solveMod(M, rhs, p);
+    const expand = (ex, constTerm) => { const bin = binomRow(ex, p); const F = new Array(ex + 1).fill(0);
+      K.forEach((b, t) => { for (let i = 0; i <= ex; i++) F[ex - i] = (F[ex - i] + c[t] * bin[i] % p * powmod(-b, i, p)) % p; });
+      F[0] = mod(F[0] + constTerm, p); return F; };
+    const F = expand(D, -1), G = expand(m - 1, -1);
+    const values = Array.from({ length: p }, (_, x) => polyEval(F, x, p));
+    const zeros = []; values.forEach((v, x) => { if (v === 0) zeros.push({ x, mult: multiplicity(F, x, p) }); });
+    return { m, n, D, collapse, isPlus, c, F, G, deg: degree(F), values, zeros, total: zeros.reduce((s, z) => s + z.mult, 0) };
+  }
+  function rankMod(T, p) {
+    const a = T.map(r => r.map(v => mod(v, p))); let rank = 0; const rows = a.length, cols = a[0].length;
+    for (let col = 0; col < cols && rank < rows; col++) {
+      let piv = rank; while (piv < rows && a[piv][col] === 0) piv++; if (piv === rows) continue;
+      [a[rank], a[piv]] = [a[piv], a[rank]]; const iv = inv(a[rank][col], p);
+      for (let i = rank + 1; i < rows; i++) if (a[i][col]) { const f = a[i][col] * iv % p; for (let j = col; j < cols; j++) a[i][j] = mod(a[i][j] - f * a[rank][j], p); }
+      rank++;
+    } return rank;
+  }
+  function rankExact(T) { // rank over fractions, exact whole-number elimination
+    const a = T.map(r => r.map(v => BigInt(v))); let rank = 0, prev = 1n; const rows = a.length, cols = a[0].length;
+    for (let col = 0; col < cols && rank < rows; col++) {
+      let piv = rank; while (piv < rows && a[piv][col] === 0n) piv++; if (piv === rows) continue;
+      [a[rank], a[piv]] = [a[piv], a[rank]];
+      for (let i = rank + 1; i < rows; i++) for (let j = cols - 1; j >= col; j--) a[i][j] = (a[i][j] * a[rank][col] - a[i][col] * a[rank][j]) / prev;
+      prev = a[rank][col]; rank++;
+    } return rank;
+  }
+
+  // ---------- graphs
+  const fromEdges = (N, edges) => { const A = Array.from({ length: N }, () => new Array(N).fill(0)); edges.forEach(([a, b]) => { A[a][b] = A[b][a] = 1; }); return A; };
+  function petersen() {
+    const edges = []; for (let i = 0; i < 5; i++) { edges.push([i, (i + 1) % 5], [5 + i, 5 + (i + 2) % 5], [i, i + 5]); }
+    const pos = []; for (let i = 0; i < 5; i++) { const t = -Math.PI / 2 + 2 * Math.PI * i / 5; pos[i] = [Math.cos(t), Math.sin(t)]; pos[i + 5] = [0.5 * Math.cos(t), 0.5 * Math.sin(t)]; }
+    return { name: 'Petersen graph', N: 10, q: 2, edges, A: fromEdges(10, edges), pos };
+  }
+  function doubleRing(k) {
+    const edges = []; for (let i = 0; i < k; i++) { edges.push([i, (i + 1) % k], [k + i, k + (i + 1) % k], [i, k + i]); }
+    const pos = []; for (let i = 0; i < k; i++) { const t = -Math.PI / 2 + 2 * Math.PI * i / k; pos[i] = [Math.cos(t), Math.sin(t)]; pos[i + k] = [0.62 * Math.cos(t), 0.62 * Math.sin(t)]; }
+    return { name: 'double ring of ' + k, N: 2 * k, q: 2, edges, A: fromEdges(2 * k, edges), pos, k };
+  }
+  const matmul = (X, Y) => { const n = X.length, m = Y[0].length, l = Y.length; const Z = Array.from({ length: n }, () => new Array(m).fill(0));
+    for (let i = 0; i < n; i++) for (let k = 0; k < l; k++) { const x = X[i][k]; if (x) for (let j = 0; j < m; j++) Z[i][j] += x * Y[k][j]; } return Z; };
+  const lin = (a, X, b, Y) => X.map((r, i) => r.map((v, j) => a * v + b * Y[i][j]));
+  const ident = n => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => i === j ? 1 : 0));
+  // W[m] never-turn-back walk counts; B[m] = W[m]+W[m-2]+...; T[m] = W[m] - (q-1) B[m-2]; Pw[m] = A^m
+  function walkTables(A, q, M) {
+    const n = A.length, I = ident(n); const B = [I, A]; for (let m = 1; m < M; m++) B.push(lin(1, matmul(A, B[m]), -q, B[m - 1]));
+    const W = [I, A], T = [null, A], Pw = [I, A];
+    for (let m = 2; m <= M; m++) { W.push(lin(1, B[m], -1, B[m - 2])); T.push(lin(1, B[m], -q, B[m - 2])); Pw.push(matmul(A, Pw[m - 1])); }
+    return { W, B, T, Pw };
+  }
+  function jacobi(Ain) { // symmetric table: eigen-patterns and their factors
+    const n = Ain.length; const a = Ain.map(r => r.slice()); const V = ident(n);
+    for (let sweep = 0; sweep < 80; sweep++) {
+      let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += a[i][j] * a[i][j];
+      if (off < 1e-22) break;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+        if (Math.abs(a[p][q]) < 1e-15) continue;
+        const th = (a[q][q] - a[p][p]) / (2 * a[p][q]); const t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1));
+        const c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (let k = 0; k < n; k++) { const x = a[k][p], y = a[k][q]; a[k][p] = c * x - s * y; a[k][q] = s * x + c * y; }
+        for (let k = 0; k < n; k++) { const x = a[p][k], y = a[q][k]; a[p][k] = c * x - s * y; a[q][k] = s * x + c * y; }
+        for (let k = 0; k < n; k++) { const x = V[k][p], y = V[k][q]; V[k][p] = c * x - s * y; V[k][q] = s * x + c * y; }
+      }
+    }
+    return { values: a.map((r, i) => r[i]), vectors: V };
+  }
+  function twoColouring(A) { const n = A.length, col = new Array(n).fill(-1); col[0] = 0; const st = [0];
+    while (st.length) { const u = st.pop(); for (let v = 0; v < n; v++) if (A[u][v]) { if (col[v] < 0) { col[v] = 1 - col[u]; st.push(v); } else if (col[v] === col[u]) return null; } } return col; }
+  function factors(G) { // distinct factors with multiplicity; trivial ones flagged
+    const ev = jacobi(G.A).values.sort((a, b) => b - a); const bip = !!twoColouring(G.A); const out = [];
+    ev.forEach(v => { const r = Math.abs(v) < 1e-12 ? 0 : v; const last = out[out.length - 1]; if (last && Math.abs(last.value - r) < 1e-5) last.count++; else out.push({ value: r, count: 1 }); });
+    out.forEach(f => { f.trivial = Math.abs(f.value - (G.q + 1)) < 1e-6 || (bip && Math.abs(f.value + G.q + 1) < 1e-6); });
+    return { list: out, bip, worst: Math.max(...out.filter(f => !f.trivial).map(f => Math.abs(f.value))) };
+  }
+  // scalar sequences on a pattern with factor lam: w (never-turn-back), b (sums), t (trace rule)
+  function seq(lam, q, M) {
+    const b = [1, lam]; for (let m = 1; m < M; m++) b.push(lam * b[m] - q * b[m - 1]);
+    const w = [1, lam], t = [2, lam]; for (let m = 2; m <= M; m++) { w.push(b[m] - b[m - 2]); t.push(b[m] - q * b[m - 2]); }
+    return { w, b, t };
+  }
+  function powering(G, M) {
+    const f = factors(G), q = G.q, nt = f.list.filter(x => !x.trivial).map(x => x.value); const rows = [];
+    const seqs = nt.map(l => seq(l, q, M));
+    for (let m = 1; m <= M; m++) {
+      const ord = Math.pow(f.worst, m), sph = Math.max(...seqs.map(s => Math.abs(s.w[m]))), tr = Math.max(...seqs.map(s => Math.abs(s.t[m])));
+      const dOrd = Math.pow(q + 1, m), dSph = (q + 1) * Math.pow(q, m - 1), dTr = Math.pow(q, m) + 1;
+      rows.push({ m, ord, ordBest: 2 * Math.sqrt(dOrd - 1), sph, sphBest: 2 * Math.sqrt(dSph - 1), tr, trBest: 2 * Math.sqrt(dTr - 1) });
+    }
+    return rows;
+  }
+  function walker(G, start, M) { // distance from even spread after m never-turn-back steps
+    const { W } = walkTables(G.A, G.q, M); const col = twoColouring(G.A); const out = [];
+    for (let m = 1; m <= M; m++) {
+      const tot = (G.q + 1) * Math.pow(G.q, m - 1); const prob = W[m][start].map(v => v / tot);
+      const target = prob.map((_, v) => col ? ((col[v] === (col[start] + m) % 2) ? 2 / G.N : 0) : 1 / G.N);
+      out.push({ m, prob, target, tv: 0.5 * prob.reduce((s, x, v) => s + Math.abs(x - target[v]), 0) });
+    }
+    return out;
+  }
+  // doubled graph from signs on edges
+  function doubled(G, signs) {
+    const N = G.N, edges = []; const As = Array.from({ length: N }, () => new Array(N).fill(0));
+    G.edges.forEach(([a, b], i) => { const s = signs[i]; As[a][b] = As[b][a] = s; if (s > 0) edges.push([a, b], [a + N, b + N]); else edges.push([a, b + N], [a + N, b]); });
+    return { As, A2: fromEdges(2 * N, edges), edges };
+  }
+
+  // ---------- number systems with p^m elements, and the sign sum over them
+  function field(p, m) {
+    let g = null; const sq = squares(p);
+    if (m === 1) g = [0, 1];
+    else if (m === 2) { let d = 2; while (sq.has(d)) d++; g = [mod(-d, p), 0, 1]; }
+    else { outer: for (let a = 0; a < p; a++) for (let b = 1; b < p; b++) { let root = false; for (let x = 0; x < p; x++) if ((x * x * x + a * x + b) % p === 0) { root = true; break; } if (!root) { g = [b, a, 0, 1]; break outer; } } }
+    const mul = (x, y) => { const z = new Array(2 * m - 1).fill(0); for (let i = 0; i < m; i++) if (x[i]) for (let j = 0; j < m; j++) z[i + j] = (z[i + j] + x[i] * y[j]) % p;
+      for (let k = 2 * m - 2; k >= m; k--) { const c = z[k]; if (c) for (let j = 0; j < m; j++) z[k - m + j] = mod(z[k - m + j] - c * g[j], p); } return z.slice(0, m); };
+    return { p, m, g, mul };
+  }
+  const fieldCache = {};
+  function fieldSquares(p, m) { // marks which elements of the system with p^m elements are squares
+    const key = p + '^' + m; if (fieldCache[key]) return fieldCache[key];
+    const Fd = field(p, m), size = Math.pow(p, m), isSq = new Uint8Array(size); const x = new Array(m).fill(0);
+    for (let idx = 1; idx < size; idx++) { let t = idx; for (let i = 0; i < m; i++) { x[i] = t % p; t = (t - x[i]) / p; }
+      const z = Fd.mul(x, x); let j = 0; for (let i = m - 1; i >= 0; i--) j = j * p + z[i]; isSq[j] = 1; }
+    return (fieldCache[key] = { Fd, size, isSq });
+  }
+  function signSum(p, m, pts) {
+    const { Fd, size, isSq } = fieldSquares(p, m); let total = 0; const x = new Array(m).fill(0);
+    for (let idx = 0; idx < size; idx++) {
+      let t = idx; for (let i = 0; i < m; i++) { x[i] = t % p; t = (t - x[i]) / p; }
+      let val = null;
+      for (const u of pts) { const f = x.slice(); f[0] = mod(f[0] - u, p); val = val ? Fd.mul(val, f) : f; }
+      let j = 0; for (let i = m - 1; i >= 0; i--) j = j * p + val[i];
+      if (j !== 0) total += isSq[j] ? 1 : -1;
+    }
+    return total;
+  }
+  function connected(A) { const n = A.length, seen = new Array(n).fill(false); seen[0] = true; const st = [0]; let c = 1;
+    while (st.length) { const u = st.pop(); for (let v = 0; v < n; v++) if (A[u][v] && !seen[v]) { seen[v] = true; c++; st.push(v); } } return c === n; }
+  return { mod, powmod, inv, squares, sign, signTable, maxPlusSet, sizeBound, divBound, solveMod, polyEval, degree, multiplicity, stepanov, rankMod, rankExact,
+    fromEdges, petersen, doubleRing, matmul, ident, walkTables, jacobi, twoColouring, factors, seq, powering, walker, doubled, field, signSum, connected };
+})();
+
+
+</script>
+<script>
+(function(){
+const $ = id => document.getElementById(id);
+const SQ2 = Math.SQRT2;
+const fx = (x, d = 3) => (Math.abs(x) < 5e-7 ? 0 : x).toFixed(d).replace('-', '−');
+const fi = x => String(x).replace('-', '−');
+const svg = (w, h, inner, label) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+const PRIMES = [13, 17, 29, 37, 41];
+const st = { p: 17, rowA: 0, rowB: 5, lastRow: 'B', K: [0, 1, 2], a: 3, g: 'petersen', k: 20, start: 0, mWalk: 4, lam: 1, mPow: 6, red: 'petersen', signs: null, p10: 17, w: 3 };
+const cache = {};
+const memo = (key, f) => (key in cache ? cache[key] : (cache[key] = f()));
+const S = () => memo('S' + st.p, () => E.signTable(st.p));
+const graphOf = (g, k) => memo('G' + g + k, () => g === 'petersen' ? E.petersen() : E.doubleRing(k));
+const G = () => graphOf(st.g, st.k);
+const best = p => memo('best' + p, () => E.maxPlusSet(p));
+
+// ---------- specimens
+function specimens() {
+  const T = E.signTable(17); let a = ''; const c = 160 / 17;
+  for (let x = 0; x < 17; x++) for (let y = 0; y < 17; y++) { const v = T[x][y]; if (v === 1) a += `<rect x="${y * c + 1}" y="${x * c + 1}" width="${c - 2}" height="${c - 2}" class="f-ink"/>`; else if (v === -1) a += `<rect x="${y * c + 1.5}" y="${x * c + 1.5}" width="${c - 3}" height="${c - 3}" class="f-none s-ink3" stroke-width=".6"/>`; }
+  const gdraw = (Gr) => { let s = ''; const P = v => [80 + 68 * Gr.pos[v][0], 80 + 68 * Gr.pos[v][1]];
+    Gr.edges.forEach(([u, v]) => { const A = P(u), B = P(v); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="s-ink" stroke-width="1"/>`; });
+    for (let v = 0; v < Gr.N; v++) { const A = P(v); s += `<circle cx="${A[0]}" cy="${A[1]}" r="4" class="f-ink"/>`; } return s; };
+  let l = `<line x1="8" y1="80" x2="152" y2="80" class="s-ink" stroke-width="1"/>`;
+  for (let x = 0; x < 17; x++) { const X = 8 + 9 * x, mk = [0, 1, 3].includes(x); l += mk ? `<circle cx="${X}" cy="80" r="5" class="f-ink"/><text x="${X}" y="104" text-anchor="middle" font-size="11" class="t-ink mono">${x}</text>` : `<line x1="${X}" y1="76" x2="${X}" y2="84" class="s-ink3" stroke-width="1"/>`; }
+  const items = [[a, 'The sign table', 'on 17 points. Sections 1 to 3.'], [gdraw(E.petersen()), 'The Petersen graph', '10 vertices, 3 neighbours each. A graph that spreads perfectly.'], [gdraw(E.doubleRing(8)), 'The double ring', 'two rings joined rung by rung. Good when short, bad when long.'], [l, 'Three marked points', '0, 1 and 3 among 17. Section 7.']];
+  $('specimens').innerHTML = items.map(([s, t, d]) => `<figure>${svg(160, 160, s, t)}<figcaption><b>${t}</b>${d}</figcaption></figure>`).join('');
+}
+
+// ---------- figure 1
+function fig1() {
+  const p = st.p, T = S(), L = 26, W = 560, c = (W - L) / p, H = L + p * c + 34; let s = '';
+  const every = p <= 17 ? 1 : 4;
+  for (const [r, nm] of [[st.rowA, 'A'], [st.rowB, 'B']]) s += `<rect x="0" y="${L + r * c}" width="${W}" height="${c}" class="f-sizet"/><text x="2" y="${L + r * c + c * 0.72}" font-size="${Math.min(11, c * 0.9)}" class="t-size" font-weight="600">${nm}</text>`;
+  for (let x = 0; x < p; x++) {
+    if (x % every === 0) { s += `<text x="${L - 4}" y="${L + x * c + c * 0.7}" text-anchor="end" font-size="${Math.min(10, c * 0.85)}" class="mono">${x}</text><text x="${L + x * c + c / 2}" y="${L - 6}" text-anchor="middle" font-size="${Math.min(10, c * 0.85)}" class="mono">${x}</text>`; }
+    for (let y = 0; y < p; y++) { const v = T[x][y], X = L + y * c, Y = L + x * c, g = Math.max(1, c * 0.14);
+      if (v === 1) s += `<rect x="${X + g}" y="${Y + g}" width="${c - 2 * g}" height="${c - 2 * g}" class="f-ink"/>`;
+      else if (v === -1) s += `<rect x="${X + g + .4}" y="${Y + g + .4}" width="${c - 2 * g - .8}" height="${c - 2 * g - .8}" class="f-none s-ink2" stroke-width=".8"/>`;
+      else s += `<circle cx="${X + c / 2}" cy="${Y + c / 2}" r="${Math.max(1, c * 0.09)}" class="f-ink3"/>`; }
+    s += `<rect x="0" y="${L + x * c}" width="${W}" height="${c}" fill="transparent" class="hit" data-row="${x}"/>`;
+  }
+  let agree = 0, dis = 0; const Y0 = L + p * c + 10;
+  for (let z = 0; z < p; z++) { const pr = T[st.rowA][z] * T[st.rowB][z], X = L + z * c, g = Math.max(1, c * 0.14);
+    if (pr === 1) { agree++; s += `<rect x="${X + g}" y="${Y0}" width="${c - 2 * g}" height="${c - 2 * g}" class="f-size"/>`; }
+    else if (pr === -1) { dis++; s += `<rect x="${X + g + .5}" y="${Y0 + .5}" width="${c - 2 * g - 1}" height="${c - 2 * g - 1}" class="f-none s-size" stroke-width="1.1"/>`; }
+    else s += `<circle cx="${X + c / 2}" cy="${Y0 + c / 2 - g}" r="${Math.max(1, c * 0.09)}" class="f-ink3"/>`; }
+  $('fig1-svg').innerHTML = svg(W, H, s, 'The sign table for the chosen prime, with rows A and B shaded');
+  const sq = [...E.squares(p)].sort((a, b) => a - b);
+  $('fig1-read').innerHTML = `p = ${p}<br>squares: ${sq.join(', ')}<br>rows ${st.rowA} and ${st.rowB}:<br>agree in <b>${agree}</b> columns, disagree in <b>${dis}</b><br><span class="big sz">overlap = ${fi(agree - dis)}</span>`;
+  $('rowA-o').textContent = st.rowA; $('rowB-o').textContent = st.rowB;
+}
+
+// ---------- figure 2
+function fig2() {
+  const p = st.p, T = S(), W = 440, C = W / 2, R = 168; let s = ''; const K = st.K;
+  const P = x => { const t = -Math.PI / 2 + 2 * Math.PI * x / p; return [C + R * Math.cos(t), C + R * Math.sin(t)]; };
+  s += `<circle cx="${C}" cy="${C}" r="${R}" class="f-none s-rule" stroke-width="1"/>`;
+  let plus = 0, minus = 0;
+  for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) { const A = P(K[i]), B = P(K[j]), v = T[K[i]][K[j]]; if (v === 1) plus++; else minus++;
+    s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="s-ink" stroke-width="${v === 1 ? 2 : 1.2}" ${v === 1 ? '' : 'stroke-dasharray="3 5"'}/>`; }
+  const fs = p <= 17 ? 13 : (p <= 29 ? 10.5 : 8.5);
+  for (let x = 0; x < p; x++) { const A = P(x), inK = K.includes(x), t = -Math.PI / 2 + 2 * Math.PI * x / p;
+    s += `<circle cx="${A[0]}" cy="${A[1]}" r="${inK ? 7.5 : 4.5}" class="${inK ? 'f-ink' : 'f-paper s-ink2'}" stroke-width="1.2"/>`;
+    s += `<text x="${C + (R + 22) * Math.cos(t)}" y="${C + (R + 22) * Math.sin(t) + fs * 0.35}" text-anchor="middle" font-size="${fs}" class="mono ${inK ? 't-ink' : ''}" ${inK ? 'font-weight="600"' : ''}>${x}</text>`;
+    s += `<circle cx="${A[0]}" cy="${A[1]}" r="${Math.min(13, 2.6 * R / p * 1.1)}" fill="transparent" class="hit" data-pt="${x}" tabindex="0" role="button" aria-label="point ${x}${inK ? ', in the set' : ''}"/>`; }
+  $('fig2-svg').innerHTML = svg(W, W, s, 'Points on a ring with the chosen set and the signs between its pairs');
+  const m = K.length, Pv = 2 * (plus - minus), bound = Math.sqrt(p) * m * (1 - m / p), isPlus = minus === 0 && m >= 2;
+  const mx = Math.max(bound, Math.abs(Pv), 1e-9);
+  $('fig2-read').innerHTML = `set K = {${K.join(', ')}}, m = ${m}<br>pairs with sign +: <b>${plus}</b>, with sign −: <b>${minus}</b><br>P = 2 · (${plus} − ${minus}) = <b>${fi(Pv)}</b><div class="bar fill" style="width:${Math.max(0, Pv) / mx * 100}%"></div><span class="sz">bound √p · m · (1 − m/p) = ${fx(bound, 2)}</span><div class="bar open" style="width:${bound / mx * 100}%"></div>${m < 2 ? 'choose at least two points' : (isPlus ? `a plus-set: P = m(m − 1) = ${m * (m - 1)}` : 'not a plus-set')}`;
+  $('fig2-p').textContent = `p = ${p} (change it in Figure 1)`;
+}
+
+// ---------- figure 3
+function fig3() {
+  const p = st.p, n = (p - 1) / 2, a = st.a; let h = '', v = 1;
+  for (let k = 1; k <= n; k++) { v = v * a % p; h += `<span class="${k === n ? 'end' : ''}"><small>${k}</small>${v}</span>`; }
+  $('fig3a-strip').innerHTML = h; $('pt-a-o').textContent = a; $('fig3a-p').textContent = `p = ${p}, n = (p − 1)/2 = ${n}`;
+  const isSq = E.squares(p).has(a);
+  $('fig3a-read').innerHTML = `<span class="dv">${a}<sup>${n}</sup> = ${v === 1 ? '1' : (p - 1) + ' = −1'}</span> modulo ${p}<br>${a} is ${isSq ? 'a square' : 'not a square'}`;
+}
+
+// ---------- figure 4
+function polyStr(F) { const d = E.degree(F); if (d < 0) return '0'; const t = [];
+  for (let i = d; i >= 0; i--) { const c = F[i]; if (!c) continue; t.push((c === 1 && i > 0 ? '' : c) + (i === 0 ? '' : (i === 1 ? 'x' : `x<sup>${i}</sup>`))); } return t.join(' + '); }
+function fig4() {
+  const p = st.p, K = st.K, m = K.length, n = (p - 1) / 2;
+  $('fig4-set').textContent = `p = ${p}, K = {${K.join(', ')}}`;
+  if (m < 2 || m > n) { $('fig4-work').innerHTML = `<p class="key">Choose between 2 and ${Math.min(7, n)} points in Figure 2.</p>`; $('fig4-svg').innerHTML = ''; $('fig4-read').innerHTML = ''; return; }
+  const r = E.stepanov(p, K);
+  let t = `<div class="scroll"><table class="t"><tr><th>(a − b)<sup>n</sup></th>${K.map(b => `<th>b = ${b}</th>`).join('')}</tr>`;
+  r.collapse.forEach((row, i) => { t += `<tr><td>a = ${K[i]}</td>${row.map((v, j) => `<td class="${i !== j ? 'dv' : ''}">${i === j ? '·' : (v === 1 ? '1' : `<b>${v}</b> = −1`)}</td>`).join('')}</tr>`; });
+  t += `</table></div>`;
+  let w = `<p class="key" style="margin:.2rem 0 .3rem"><b>Step 1.</b> ${r.isPlus ? 'Every pair collapses to 1.' : 'Some pairs give −1, so the collapse fails there.'}</p>${t}`;
+  w += `<p class="key" style="margin:.9rem 0 .2rem"><b>Step 2.</b> The solved unknowns: <span class="n dv">${K.map((b, i) => `c<sub>${b}</sub> = ${r.c[i]}`).join(', ')}</span>. The small polynomial <span class="m">G</span> has coefficients <span class="n dv">${r.G.join(', ')}</span>.</p>`;
+  w += `<p class="key" style="margin:.6rem 0 .2rem"><b>F</b>, of degree ${r.deg}:</p><p class="poly">${polyStr(r.F)}</p>`;
+  $('fig4-work').innerHTML = w;
+  const W = 560, L = 6, c = (W - 2 * L) / p, base = 96, H = 132; let s = `<line x1="${L}" y1="${base}" x2="${W - L}" y2="${base}" class="s-ink" stroke-width="1"/>`;
+  const fs = Math.min(10, c * 0.62), rr = Math.min(5, c * 0.3);
+  for (let x = 0; x < p; x++) { const X = L + x * c + c / 2, z = r.zeros.find(q => q.x === x);
+    s += `<text x="${X}" y="${base + 14}" text-anchor="middle" font-size="${fs}" class="mono">${x}</text>`;
+    if (K.includes(x)) s += `<rect x="${X - c * 0.38}" y="${base + 19}" width="${c * 0.76}" height="3" class="f-ink"/>`;
+    if (z) { for (let k = 0; k < z.mult; k++) s += `<circle cx="${X}" cy="${base - 8 - k * (2 * rr + 2)}" r="${rr}" class="f-div"/>`; }
+    else s += `<text x="${X}" y="${base - 5}" text-anchor="middle" font-size="${fs}" class="mono t-ink3">${r.values[x]}</text>`; }
+  $('fig4-svg').innerHTML = svg(W, H, s, 'Values of F at every point, with roots shown as stacks of dots');
+  const onK = K.map(a => { const z = r.zeros.find(q => q.x === a); return z ? z.mult : 0; });
+  $('fig4-read').innerHTML = `roots, with multiplicity: <b class="dv">${r.total}</b> of at most ${r.deg}<br>multiplicity at the points of K: ${onK.join(', ')}<br>${r.isPlus ? `<span class="dv">m(m − 1) = ${m * (m - 1)} ≤ n = ${n}</span>` : `not a plus-set, so nothing is forced`}`;
+}
+
+// ---------- figure 5
+function fig5() {
+  const ps = [13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101, 109, 113], W = 560, rowH = 24, L = 52, top = 30, X = v => L + v * ((W - L - 20) / 11); let s = '';
+  for (let v = 0; v <= 11; v++) s += `<line x1="${X(v)}" y1="${top - 6}" x2="${X(v)}" y2="${top + ps.length * rowH}" class="s-rule2" stroke-width="1"/><text x="${X(v)}" y="${top - 12}" text-anchor="middle" font-size="10.5" class="mono">${v}</text>`;
+  ps.forEach((p, i) => { const y = top + i * rowH + rowH / 2, w = best(p).length, a = E.sizeBound(p), b = E.divBound(p);
+    s += `<text x="${L - 14}" y="${y + 4}" text-anchor="end" font-size="11.5" class="mono t-ink" ${p === st.p ? 'font-weight="600"' : ''}>${p}</text>`;
+    s += `<line x1="${X(0)}" y1="${y}" x2="${X(a)}" y2="${y}" class="s-rule" stroke-width="1"/>`;
+    s += `<line x1="${X(a)}" y1="${y - 11}" x2="${X(a)}" y2="${y + 11}" class="s-size" stroke-width="2"/>`;
+    s += `<line x1="${X(b)}" y1="${y - 8}" x2="${X(b)}" y2="${y + 8}" class="s-div" stroke-width="6"/>`;
+    s += `<circle cx="${X(w)}" cy="${y}" r="3.6" class="f-ink s-paper" stroke-width="1.2"/>`; });
+  s += `<text x="${L - 14}" y="${top - 12}" text-anchor="end" font-size="10.5">p</text>`;
+  $('fig5-svg').innerHTML = svg(W, top + ps.length * rowH + 8, s, 'Largest plus-set and the two bounds for thirteen primes');
+  const p = st.p, r1 = memo('rq' + p, () => E.rankExact(S())), r2 = memo('rm' + p, () => E.rankMod(S(), p));
+  $('fig5-read').innerHTML = `for p = ${p}:<br>largest plus-set <b>${best(p).length}</b><br><span class="sz">bound by size ${E.sizeBound(p)}</span><br><span class="dv">bound by divisibility ${E.divBound(p)}</span><br><br>rank of the table<br><span class="sz">with real numbers: ${r1}</span><br><span class="dv">as remainders mod ${p}: ${r2}</span>`;
+}
+
+// ---------- figure 6
+function fig6() {
+  const Gr = G(), M = 16, W = 300, C = W / 2, R = 118; if (st.start >= Gr.N) st.start = 0;
+  const wk = memo('walk' + st.g + st.k + '_' + st.start, () => E.walker(Gr, st.start, M)), cur = wk[st.mWalk - 1];
+  const P = v => [C + R * Gr.pos[v][0], C + R * Gr.pos[v][1]]; let s = '';
+  Gr.edges.forEach(([u, v]) => { const A = P(u), B = P(v); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="s-rule" stroke-width="1"/>`; });
+  const r0 = Math.min(11, 150 / Math.sqrt(Gr.N) * 0.36 + 3);
+  for (let v = 0; v < Gr.N; v++) { const A = P(v), rr = r0 * Math.sqrt(cur.prob[v] * Gr.N);
+    s += `<circle cx="${A[0]}" cy="${A[1]}" r="${r0}" class="f-none s-ink3" stroke-width=".8"/>`;
+    if (rr > 0) s += `<circle cx="${A[0]}" cy="${A[1]}" r="${Math.min(rr, 30)}" class="f-ink dot" fill-opacity=".82"/>`;
+    if (v === st.start) s += `<circle cx="${A[0]}" cy="${A[1]}" r="${r0 + 5}" class="f-none s-ink" stroke-width="1.4" stroke-dasharray="2 3"/>`;
+    s += `<circle cx="${A[0]}" cy="${A[1]}" r="12" fill="transparent" class="hit" data-v="${v}" tabindex="0" role="button" aria-label="start at vertex ${v}"/>`; }
+  $('fig6-graph').innerHTML = svg(W, W, s, 'The graph, with the walker\'s probability at each vertex drawn as a dot');
+  // chart
+  const cw = 300, ch = 300, l = 50, b = 36, t = 14, r = 10, X = m => l + (m - 1) * (cw - l - r) / (M - 1), Y = v => t + (-Math.log10(Math.max(v, 1e-4))) * (ch - t - b) / 4; let c = '';
+  [1, .1, .01, .001, .0001].forEach(v => { c += `<line x1="${l}" y1="${Y(v)}" x2="${cw - r}" y2="${Y(v)}" class="s-rule2" stroke-width="1"/><text x="${l - 6}" y="${Y(v) + 3.5}" text-anchor="end" font-size="11.5" class="mono">${v}</text>`; });
+  [1, 4, 8, 12, 16].forEach(m => { c += `<text x="${X(m)}" y="${ch - b + 15}" text-anchor="middle" font-size="11.5" class="mono">${m}</text>`; });
+  c += `<text x="${(l + cw - r) / 2}" y="${ch - 4}" text-anchor="middle" font-size="11.5">steps m</text>`;
+  c += `<line x1="${X(1)}" y1="${Y(1)}" x2="${X(M)}" y2="${Y(Math.pow(2, -(M - 1) / 2))}" class="s-size" stroke-width="1.4"/>`;
+  c += `<line x1="${X(st.mWalk)}" y1="${t}" x2="${X(st.mWalk)}" y2="${ch - b}" class="s-ink3" stroke-width="1" stroke-dasharray="2 3"/>`;
+  const pet = memo('walkpetersen0_0', () => E.walker(E.petersen(), 0, M)), ring = memo('walkring' + st.k + '_0', () => E.walker(E.doubleRing(st.k), 0, M));
+  const series = (data, open, strong) => { let d = '', o = ''; data.forEach((q, i) => { if (q.tv < 1e-4) return; d += (d ? 'L' : 'M') + X(q.m) + ' ' + Y(q.tv); o += `<circle cx="${X(q.m)}" cy="${Y(q.tv)}" r="${strong ? 3.6 : 2.8}" class="${open ? 'f-paper s-ink' : 'f-ink'}" stroke-width="1.3"/>`; });
+    return `<path d="${d}" class="f-none ${strong ? 's-ink' : 's-ink3'}" stroke-width="${strong ? 1.3 : .8}"/>` + o; };
+  c += series(ring, true, st.g === 'ring') + series(pet, false, st.g === 'petersen');
+  $('fig6-chart').innerHTML = svg(cw, ch, c, 'Distance from even against number of steps, for the Petersen graph and the double ring');
+  const f = E.factors(Gr), good = f.worst <= 2 * SQ2 + 1e-9;
+  $('fig6-read').innerHTML = `${Gr.name}, ${Gr.N} vertices${f.bip ? ', two-colourable' : ''}<br>after ${st.mWalk} steps: distance from even <b>${fx(cur.tv, 4)}</b><br>largest non-trivial |eigenvalue| <b>${fx(f.worst, 3)}</b><br><span class="sz">edge 2√q = 2.828</span><br>${good ? 'Ramanujan' : 'not Ramanujan'}${f.bip ? '<br><span style="color:var(--ink-3)">two-colourable: the walker alternates colours, so "even" means even over the colour it is on</span>' : ''}`;
+  $('ring-k-o').textContent = st.k; $('walk-m-o').textContent = st.mWalk;
+  document.querySelectorAll('#g-seg button').forEach(bn => bn.setAttribute('aria-pressed', bn.dataset.g === st.g));
+  $('ring-k').disabled = st.g !== 'ring';
+  const seg = $('lam-seg'); seg.innerHTML = f.list.map(x => `<button data-lam="${x.value}">${fx(x.value, 3)}${x.count > 1 ? ' ×' + x.count : ''}</button>`).join('');
+  seg.querySelectorAll('button').forEach(bn => bn.onclick = () => { st.lam = +bn.dataset.lam; $('lam').value = st.lam; fig7(); });
+}
+
+// ---------- figure 7
+function fig7() {
+  const q = 2, lam = st.lam, M = 30, sq = E.seq(lam, q, M), y = sq.w.map((v, m) => v / Math.pow(q, m / 2)), c = lam / Math.sqrt(q);
+  const W = 300, H = 300, l = 34, r = 8, t = 12, b = 30; const ymax = Math.min(12, Math.max(2, ...y.map(Math.abs))) * 1.08;
+  const X = m => l + m * (W - l - r) / M, Y = v => t + (ymax - v) * (H - t - b) / (2 * ymax); let s = '';
+  s += `<line x1="${l}" y1="${Y(0)}" x2="${W - r}" y2="${Y(0)}" class="s-ink3" stroke-width="1"/>`;
+  const tick = ymax > 6 ? 4 : (ymax > 3 ? 2 : 1); for (let v = -Math.floor(ymax / tick) * tick; v <= ymax; v += tick) s += `<text x="${l - 5}" y="${Y(v) + 3.5}" text-anchor="end" font-size="10" class="mono">${fi(v)}</text>`;
+  [0, 10, 20, 30].forEach(m => { s += `<text x="${X(m)}" y="${H - b + 15}" text-anchor="middle" font-size="10" class="mono">${m}</text>`; });
+  s += `<text x="${(l + W - r) / 2}" y="${H - 3}" text-anchor="middle" font-size="10.5">steps m</text>`;
+  let d = ''; const inR = v => Math.abs(v) <= ymax;
+  y.forEach((v, m) => { if (!inR(v)) return; d += (d && inR(y[m - 1]) ? 'L' : 'M') + X(m) + ' ' + Y(v); });
+  s += `<path d="${d}" class="f-none s-ink" stroke-width="1.1"/>`; y.forEach((v, m) => { if (inR(v)) s += `<circle cx="${X(m)}" cy="${Y(v)}" r="2.6" class="f-ink"/>`; });
+  $('fig7-wave').innerHTML = svg(W, H, s, 'The normalised eigenvalue of the m-step matrix against m');
+  // plane
+  const pts = []; for (let m = 2; m <= M; m++) pts.push([y[m - 1], y[m], m]);
+  const Q0 = y[1] * y[1] - c * y[1] * y[2] + y[2] * y[2];
+  const Rm = Math.min(9, Math.max(2, ...pts.slice(0, 10).map(pp => Math.max(Math.abs(pp[0]), Math.abs(pp[1]))))) * 1.15, Cc = 150, sc = 138 / Rm; let g = '';
+  g += `<line x1="8" y1="${Cc}" x2="292" y2="${Cc}" class="s-rule" stroke-width="1"/><line x1="${Cc}" y1="8" x2="${Cc}" y2="292" class="s-rule" stroke-width="1"/><text x="290" y="${Cc - 5}" text-anchor="end" font-size="10.5">x</text><text x="${Cc + 6}" y="16" font-size="10.5">y</text>`;
+  let path = '', pen = false;
+  for (let i = 0; i <= 720; i++) { const ph = i * Math.PI / 360, den = 1 - c * Math.sin(2 * ph) / 2, r2 = Q0 / den;
+    if (r2 > 0 && Math.sqrt(r2) < Rm * 1.6) { const rr = Math.sqrt(r2); path += (pen ? 'L' : 'M') + (Cc + sc * rr * Math.cos(ph)).toFixed(1) + ' ' + (Cc - sc * rr * Math.sin(ph)).toFixed(1); pen = true; } else pen = false; }
+  g += `<clipPath id="cp7"><rect x="6" y="6" width="288" height="288"/></clipPath><g clip-path="url(#cp7)"><path d="${path}" class="f-none s-size" stroke-width="1.6"/>`;
+  pts.forEach(pp => { if (Math.abs(pp[0]) < Rm * 1.5 && Math.abs(pp[1]) < Rm * 1.5) { const xx = Cc + sc * pp[0], yy = Cc - sc * pp[1]; g += `<circle cx="${xx}" cy="${yy}" r="3" class="f-ink"/>`; if (pp[2] <= 7) g += `<text x="${xx + 5}" y="${yy - 5}" font-size="9.5" class="mono t-ink">${pp[2]}</text>`; } });
+  g += `</g>`;
+  $('fig7-plane').innerHTML = svg(300, 300, g, 'Consecutive pairs of values in the plane, with the curve of constant Q');
+  let txt; if (Math.abs(c) < 2 - 1e-9) { const th = Math.acos(c / 2); txt = `<b>wave.</b> each step turns the pair by<br>θ = ${fx(th, 4)} (${fx(th * 180 / Math.PI, 1)}°) round a closed oval`; }
+  else if (Math.abs(c) > 2 + 1e-9) { const sf = (Math.abs(c) + Math.sqrt(c * c - 4)) / 2; txt = `<b>growth.</b> each step stretches by ×${fx(sf, 4)} in one direction and shrinks by the same factor in another`; }
+  else txt = `<b>the edge.</b> the oval has become a pair of parallel lines`;
+  $('fig7-read').innerHTML = `λ = ${fx(lam, 3)}, q = 2<br>c = λ/√q = ${fx(c, 4)}<br><span class="sz">Q = ${fx(Q0, 4)} at every step</span><br>${txt}`;
+  $('lam-o').textContent = fx(lam, 3);
+}
+
+// ---------- figure 8
+function fig8() {
+  const Gr = G(), M = 12, rows = memo('pow' + st.g + st.k, () => E.powering(Gr, M)), W = 560, ph = 92, l = 150, r = 14, cap = 2.4; let s = '';
+  const names = [['all walks', 'A to the power m', 'ord', 'ordBest'], ['never turning back', 'the matrix W', 'sph', 'sphBest'], ['power-sum matrix', 'the matrix T', 'tr', 'trBest']];
+  const bw = (W - l - r) / M;
+  names.forEach(([n1, n2, a, bkey], i) => { const y0 = 10 + i * (ph + 14), Y = v => y0 + ph - Math.min(v, cap) / cap * ph;
+    s += `<text x="0" y="${y0 + 16}" font-size="12" class="t-ink" font-weight="600">${n1}</text><text x="0" y="${y0 + 32}" font-size="10.5">${n2}</text>`;
+    s += `<line x1="${l}" y1="${y0 + ph}" x2="${W - r}" y2="${y0 + ph}" class="s-ink3" stroke-width="1"/>`;
+    rows.forEach((row, j) => { const ratio = row[a] / row[bkey], x = l + j * bw + bw * 0.18, w = bw * 0.64, over = ratio > 1 + 1e-9, sel = row.m === st.mPow;
+      if (sel) s += `<rect x="${l + j * bw}" y="${y0}" width="${bw}" height="${ph}" class="f-paper2"/>`;
+      s += over ? `<rect x="${x + .7}" y="${Y(ratio) + .7}" width="${w - 1.4}" height="${Math.max(0, y0 + ph - Y(ratio) - .7)}" class="f-none s-ink" stroke-width="1.4"/>` : `<rect x="${x}" y="${Y(ratio)}" width="${w}" height="${y0 + ph - Y(ratio)}" class="f-ink"/>`;
+      if (ratio > cap) s += `<path d="M${x + w / 2 - 4} ${y0 + 6}L${x + w / 2} ${y0}L${x + w / 2 + 4} ${y0 + 6}" class="f-none s-ink" stroke-width="1.4"/>`;
+      if (i === 2) s += `<text x="${l + j * bw + bw / 2}" y="${y0 + ph + 14}" text-anchor="middle" font-size="10" class="mono">${row.m}</text>`; });
+    s += `<line x1="${l}" y1="${Y(1)}" x2="${W - r}" y2="${Y(1)}" class="s-size" stroke-width="1.4"/><text x="${l - 6}" y="${Y(1) + 3.5}" text-anchor="end" font-size="10" class="t-size mono">1</text>`; });
+  s += `<text x="${l + (W - l - r) / 2}" y="${10 + 3 * (ph + 14) + 14}" text-anchor="middle" font-size="10.5">power m</text>`;
+  $('fig8-svg').innerHTML = svg(W, 10 + 3 * (ph + 14) + 20, s, 'Largest non-trivial eigenvalue over the tree benchmark, for three kinds of power');
+  const row = rows[st.mPow - 1], wt = memo('wt' + st.g + st.k, () => E.walkTables(Gr.A, Gr.q, M)), u = 0, v = Gr.edges[0][1], bm = wt.B[st.mPow][u][v], am = wt.Pw[st.mPow][u][v];
+  const line = (nm, a, bst) => `${nm}: <b>${fx(a, a > 99 ? 0 : 2)}</b> <span class="sz">/ ${fx(bst, 1)}</span> = ${fx(a / bst, 3)}${a / bst > 1 + 1e-9 ? ' over' : ''}`;
+  $('fig8-read').innerHTML = `m = ${st.mPow}<br>${line('all walks', row.ord, row.ordBest)}<br>${line('never back', row.sph, row.sphBest)}<br>${line('power-sum', row.tr, row.trBest)}<br><br><span class="dv">from vertex ${u} to vertex ${v}:<br>never-back walks of ${st.mPow}, ${st.mPow - 2}, … steps: ${bm}<br>all walks of ${st.mPow} steps: ${am}<br>difference ${fi(bm - am)} = ${Gr.q} × ${fi((bm - am) / Gr.q)}</span>`;
+  $('fig8-g').textContent = Gr.name; $('pow-m-o').textContent = st.mPow;
+}
+
+// ---------- figure 9
+const redGraph = () => memo('R' + st.red, () => st.red === 'petersen' ? E.petersen() : E.doubleRing(st.red === 'cube' ? 4 : 8));
+function fig9() {
+  const Gr = redGraph(); if (!st.signs || st.signs.length !== Gr.edges.length) st.signs = Gr.edges.map(() => 1);
+  const W = 240, C = W / 2, R = 96, P = v => [C + R * Gr.pos[v][0], C + R * Gr.pos[v][1]]; let s = '';
+  Gr.edges.forEach(([u, v], i) => { const A = P(u), B = P(v), sg = st.signs[i];
+    s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="s-ink" stroke-width="${sg > 0 ? 2 : 1.6}" ${sg > 0 ? '' : 'stroke-dasharray="3 4"'}/>`; });
+  for (let v = 0; v < Gr.N; v++) { const A = P(v); s += `<circle cx="${A[0]}" cy="${A[1]}" r="4.5" class="f-ink"/>`; }
+  Gr.edges.forEach(([u, v], i) => { const A = P(u), B = P(v); s += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="transparent" stroke-width="14" class="hit" data-edge="${i}" tabindex="0" role="button" aria-label="edge ${u} to ${v}, sign ${st.signs[i] > 0 ? 'plus' : 'minus'}"/>`; });
+  $('fig9-base').innerHTML = svg(W, W, s, 'The graph with a sign on each edge');
+  const D = E.doubled(Gr, st.signs), W2 = 380, H2 = 240, R2 = 78, P2 = v => { const c = v < Gr.N ? 0 : 1, b = v % Gr.N; return [100 + c * 180 + R2 * Gr.pos[b][0], H2 / 2 + R2 * Gr.pos[b][1]]; }; let d = '';
+  D.edges.forEach(([u, v]) => { const A = P2(u), B = P2(v), cross = (u < Gr.N) !== (v < Gr.N); d += `<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="${cross ? 's-ink3' : 's-ink'}" stroke-width="${cross ? .8 : 1.3}"/>`; });
+  for (let v = 0; v < 2 * Gr.N; v++) { const A = P2(v); d += `<circle cx="${A[0]}" cy="${A[1]}" r="3.2" class="${v < Gr.N ? 'f-ink' : 'f-paper s-ink'}" stroke-width="1.2"/>`; }
+  d += `<text x="100" y="${H2 - 4}" text-anchor="middle" font-size="10.5">first copies</text><text x="280" y="${H2 - 4}" text-anchor="middle" font-size="10.5">second copies</text>`;
+  $('fig9-double').innerHTML = svg(W2, H2, d, 'The doubled graph');
+  const oldE = E.jacobi(Gr.A).values, newE = E.jacobi(D.As).values, WL = 560, HL = 112, X = v => 50 + (v + 3) * (WL - 74) / 6, y0 = 56; let n = '';
+  n += `<rect x="${X(-2 * SQ2)}" y="${y0 - 34}" width="${X(2 * SQ2) - X(-2 * SQ2)}" height="68" class="f-sizet"/>`;
+  n += `<line x1="${X(-3)}" y1="${y0}" x2="${X(3)}" y2="${y0}" class="s-ink" stroke-width="1"/>`;
+  for (let v = -3; v <= 3; v++) n += `<line x1="${X(v)}" y1="${y0 - 3}" x2="${X(v)}" y2="${y0 + 3}" class="s-ink" stroke-width="1"/><text x="${X(v)}" y="${HL - 4}" text-anchor="middle" font-size="10.5" class="mono">${fi(v)}</text>`;
+  n += `<text x="${X(-2 * SQ2)}" y="14" text-anchor="middle" font-size="10" class="t-size mono">−2√q</text><text x="${X(2 * SQ2)}" y="14" text-anchor="middle" font-size="10" class="t-size mono">2√q</text>`;
+  const stack = (vals) => { const seen = {}; return vals.map(v => { const k = Math.round(v * 200); seen[k] = (seen[k] || 0) + 1; return [v, seen[k] - 1]; }); };
+  stack(oldE).forEach(([v, k]) => { n += `<line x1="${X(v) + k * 2.2}" y1="${y0 - 8}" x2="${X(v) + k * 2.2}" y2="${y0 - 26}" class="s-ink2" stroke-width="1.5"/>`; });
+  stack(newE).forEach(([v, k]) => { const out = Math.abs(v) > 2 * SQ2 + 1e-9; n += `<circle cx="${X(v)}" cy="${y0 + 11 + k * 5.2}" r="3.2" class="${out ? 'f-paper s-ink' : 'f-ink'}" stroke-width="1.4"/>`; });
+  n += `<text x="0" y="${y0 - 13}" font-size="11">old</text><text x="0" y="${y0 + 19}" font-size="11">new</text>`;
+  $('fig9-line').innerHTML = svg(WL, HL, n, 'Eigenvalues of the original graph and of the signed matrix on a number line');
+  const all = E.jacobi(D.A2).values.sort((a, b) => a - b), merged = oldE.concat(newE).sort((a, b) => a - b), match = all.every((v, i) => Math.abs(v - merged[i]) < 1e-7);
+  const conn = E.connected(D.A2), f2 = E.factors({ A: D.A2, q: Gr.q }), mxNew = Math.max(...newE.map(Math.abs)), minus = st.signs.filter(x => x < 0).length;
+  let verdict; if (!conn) verdict = 'these signs can be undone by renaming copies: the doubled graph is two separate copies of the original';
+  else verdict = (f2.worst <= 2 * SQ2 + 1e-9 ? '<b>doubled graph: Ramanujan</b>' : '<b>doubled graph: not Ramanujan</b>') + (f2.bip && Math.abs(mxNew - (Gr.q + 1)) < 1e-8 ? '<br>(the new −3 is the trivial eigenvalue of a two-colourable graph)' : '');
+  $('fig9-read').innerHTML = `${Gr.name}: ${Gr.edges.length} edges, ${minus} with sign −<br>largest new |eigenvalue| <b>${fx(mxNew, 4)}</b><br><span class="sz">edge 2√q = 2.8284</span><br>doubled graph's eigenvalues = old and new together: ${match ? 'yes' : 'NO'}<br>${verdict}`;
+  document.querySelectorAll('#r-seg button').forEach(bn => bn.setAttribute('aria-pressed', bn.dataset.r === st.red));
+  $('s-unwrap').hidden = st.red !== 'ring8';
+}
+
+// ---------- figure 10
+function fig10() {
+  const p = st.p10; if (st.w > p - 1) st.w = p - 1; if (st.w < 2) st.w = 2;
+  const all = memo('T1_' + p, () => { const o = []; for (let w = 2; w < p; w++) o.push(E.signSum(p, 1, [0, 1, w])); return o; });
+  const W = 560, H = 120, edge = 2 * Math.sqrt(p), lim = Math.ceil(edge) + 1, X = v => 24 + (v + lim) * (W - 48) / (2 * lim), y0 = 84; let s = '';
+  s += `<rect x="${X(-edge)}" y="14" width="${X(edge) - X(-edge)}" height="${y0 - 14}" class="f-sizet"/><line x1="${X(-lim)}" y1="${y0}" x2="${X(lim)}" y2="${y0}" class="s-ink" stroke-width="1"/>`;
+  const stepT = lim > 9 ? 4 : 2; for (let v = -Math.floor(lim / stepT) * stepT; v <= lim; v += stepT) s += `<line x1="${X(v)}" y1="${y0}" x2="${X(v)}" y2="${y0 + 4}" class="s-ink" stroke-width="1"/><text x="${X(v)}" y="${y0 + 17}" text-anchor="middle" font-size="10.5" class="mono">${fi(v)}</text>`;
+  s += `<text x="${X(-edge)}" y="10" text-anchor="middle" font-size="10" class="t-size mono">−2√p</text><text x="${X(edge)}" y="10" text-anchor="middle" font-size="10" class="t-size mono">2√p</text><text x="${W / 2}" y="${H - 2}" text-anchor="middle" font-size="10.5">the sum T for each third point</text>`;
+  const seen = {}; let selMark = '';
+  all.forEach((v, i) => { const w = i + 2, k = (seen[v] = (seen[v] || 0) + 1) - 1, cy = y0 - 7 - k * 8.5; const mk = `<circle cx="${X(v)}" cy="${cy}" r="3.4" class="${w === st.w ? 'f-ink' : 'f-paper s-ink'}" stroke-width="1.2"/>`; if (w === st.w) selMark = mk; else s += mk; });
+  s += selMark;
+  $('fig10-svg').innerHTML = svg(W, H, s, 'The sign sums for every choice of the third point');
+  const pts = [0, 1, st.w], T1 = all[st.w - 2], T2 = memo(`T2_${p}_${st.w}`, () => E.signSum(p, 2, pts)), T3 = memo(`T3_${p}_${st.w}`, () => E.signSum(p, 3, pts));
+  const t1 = -T1, t2 = t1 * t1 - 2 * p, t3 = t1 * t2 - p * t1;
+  const rowsT = [[1, T1, T1], [2, T2, -t2], [3, T3, -t3]];
+  $('fig10-table').innerHTML = `<tr><th>number system</th><th>elements</th><th>sum, sign by sign</th><th>two-term rule</th><th class="sz">2√(elements)</th></tr>` + rowsT.map(([m, a, b]) => `<tr><td>m = ${m}</td><td>${Math.pow(p, m)}</td><td><b>${fi(a)}</b></td><td>${m === 1 ? '(start)' : fi(b) + (a === b ? ' ✓' : ' ✗')}</td><td class="sz">${fx(2 * Math.pow(p, m / 2), 1)}</td></tr>`).join('');
+  const cth = t1 / (2 * Math.sqrt(p)), th = Math.acos(Math.max(-1, Math.min(1, cth)));
+  const sumsq = all.reduce((a, v) => a + v * v, 0);
+  $('fig10-read').innerHTML = `p = ${p}, marked points 0, 1, ${st.w}<br>T = <b>${fi(T1)}</b>; pairs (x, y): ${p} + (${fi(T1)}) = ${p + T1}<br><span class="sz">2√p = ${fx(edge, 3)}</span><br>λ = t₁ = ${fi(t1)}: a wave with angle θ = ${fx(th, 4)}<br><br>sum of T² over the ${p - 2} third points: ${sumsq}<br>p(p − 2) − 3 = ${p * (p - 2) - 3}: about p each, as fair coins would give`;
+  $('w10-o').textContent = st.w; $('w10').max = p - 1; $('w10').value = st.w;
+}
+
+// ---------- wiring
+function segInit(id, vals, get, set) { const el = $(id); el.innerHTML = vals.map(v => `<button data-v="${v}">${v}</button>`).join('');
+  const sync = () => el.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === get()));
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { set(+b.dataset.v); sync(); }); sync(); }
+function setP(p) { st.p = p; st.rowA = 0; st.rowB = Math.min(5, p - 1); st.K = best(p).slice(0, 3); st.a = Math.min(st.a, p - 1);
+  for (const id of ['rowA', 'rowB']) $(id).max = p - 1; $('rowA').value = st.rowA; $('rowB').value = st.rowB; $('pt-a').max = p - 1; $('pt-a').value = st.a;
+  fig1(); fig2(); fig3(); fig4(); fig5(); }
+function setK(K) { st.K = K.slice().sort((a, b) => a - b); fig2(); fig4(); }
+const onAct = (el, sel, attr, f) => { const h = ev => { const t = ev.target.closest(sel); if (!t) return; if (ev.type === 'keydown') { if (ev.key !== 'Enter' && ev.key !== ' ') return; ev.preventDefault(); } f(+t.getAttribute(attr)); }; el.addEventListener('click', h); el.addEventListener('keydown', h); };
+
+function init() {
+  specimens();
+  segInit('p-seg', PRIMES, () => st.p, setP);
+  segInit('p10-seg', PRIMES, () => st.p10, p => { st.p10 = p; fig10(); });
+  $('rowA').oninput = e => { st.rowA = +e.target.value; fig1(); }; $('rowB').oninput = e => { st.rowB = +e.target.value; fig1(); };
+  onAct($('fig1-svg'), '[data-row]', 'data-row', r => { if (st.lastRow === 'B') { st.rowA = r; st.lastRow = 'A'; } else { st.rowB = r; st.lastRow = 'B'; } $('rowA').value = st.rowA; $('rowB').value = st.rowB; fig1(); });
+  onAct($('fig2-svg'), '[data-pt]', 'data-pt', x => { const K = st.K.slice(), i = K.indexOf(x); if (i >= 0) K.splice(i, 1); else if (K.length < 7) K.push(x); setK(K); });
+  $('k-best').onclick = $('k-best2').onclick = () => setK(best(st.p));
+  $('k-clear').onclick = () => setK([]);
+  $('k-rand').onclick = () => { const K = []; while (K.length < 4) { const x = Math.floor(Math.random() * st.p); if (!K.includes(x)) K.push(x); } setK(K); };
+  $('k-bad').onclick = () => { const K = best(st.p).slice(), T = S(); for (let x = 0; x < st.p; x++) { if (K.includes(x)) continue; if (T[x][K[0]] === -1) { K[K.length - 1] = x; break; } } setK(K); };
+  $('pt-a').oninput = e => { st.a = +e.target.value; fig3(); };
+  document.querySelectorAll('#g-seg button').forEach(b => b.onclick = () => { st.g = b.dataset.g; st.start = 0; fig6(); fig8(); });
+  $('ring-k').oninput = e => { st.k = +e.target.value; st.start = 0; fig6(); if (st.g === 'ring') fig8(); };
+  $('walk-m').oninput = e => { st.mWalk = +e.target.value; fig6(); };
+  onAct($('fig6-graph'), '[data-v]', 'data-v', v => { st.start = v; fig6(); });
+  $('lam').oninput = e => { st.lam = +e.target.value; fig7(); };
+  $('pow-m').oninput = e => { st.mPow = +e.target.value; fig8(); };
+  document.querySelectorAll('#r-seg button').forEach(b => b.onclick = () => { st.red = b.dataset.r; st.signs = null; fig9(); });
+  onAct($('fig9-base'), '[data-edge]', 'data-edge', i => { st.signs[i] *= -1; fig9(); });
+  $('s-plus').onclick = () => { st.signs = st.signs.map(() => 1); fig9(); }; $('s-minus').onclick = () => { st.signs = st.signs.map(() => -1); fig9(); };
+  $('s-rand').onclick = () => { st.signs = st.signs.map(() => Math.random() < 0.5 ? 1 : -1); fig9(); };
+  $('s-unwrap').onclick = () => { const Gr = redGraph(); st.signs = Gr.edges.map(([a, b]) => ((a === 0 && b === 1) || (a === 8 && b === 9)) ? -1 : 1); fig9(); };
+  $('w10').oninput = e => { st.w = +e.target.value; fig10(); };
+  // a signing of the Petersen graph to open with
+  st.signs = E.petersen().edges.map((e, i) => (i % 4 === 1 ? -1 : 1));
+  fig1(); fig2(); fig3(); fig4(); fig5(); fig6(); fig7(); fig8(); fig9(); fig10();
+}
+init();
+})();
+</script>
+</body>
+</html>

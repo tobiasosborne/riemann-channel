@@ -1,0 +1,10 @@
+p=5; number of 'primes' (irreducible polynomials) of degree 1..6: [5, 10, 40, 150, 624, 2580]
+
+(1) collapse: uniform counts and vanishing character sums checked at n=3,4: True   (63 sectors; trivial sector gives 64, 320)
+(2) sectors new at this level (all three components nontrivial): 27; of these 21 'odd', 6 'even'
+    odd sectors: two reciprocal roots each; |root| ranges over [2.236068, 2.236068];  sqrt(p) = 2.236068
+    even sectors: smaller root in [1.000000, 1.000000], larger root in [2.236068, 2.236068]
+    size-p^2 sum on odd sectors has absolute value in [5.000000, 5.000000]  (p = 5)
+    size-p sum on odd sectors: largest absolute value 2.0000; 2 sqrt(p) = 4.4721
+(3) sectors that come from a smaller level (some component trivial): 36; their size-p^2 sums are not of absolute value p: range [1.000, 2.236]
+(4) weighted prime-power sum = -trace(step^n) for n=1..6, all 63 nontrivial sectors, max discrepancy 0.00e+00

@@ -1,0 +1,51 @@
+== table: clique number of the Paley graph, two upper bounds ==
+ p   n=(p-1)/2  true  eigenvalue bound floor(sqrt p)  Stepanov bound max m with m(m-1)<=n
+  13      6        3            3                          3
+  17      8        3            4                          3
+  29     14        4            5                          4
+  37     18        4            6                          4
+  41     20        5            6                          5
+  53     26        5            7                          5
+  61     30        5            7                          6
+  73     36        5            8                          6
+  89     44        5            9                          7
+  97     48        6            9                          7
+ 101     50        5           10                          7
+ 109     54        6           10                          7
+ 113     56        7           10                          8
+
+== p=17: the sign matrix S[x][y] = +1 if x-y is a nonzero square, -1 if not, 0 on the diagonal ==
+S@S == p*I - J : True
+eigenvalues of S over the reals: {-4.123106: 8, 0.0: 1, 4.123106: 8}  sqrt(17)=4.123106
+rank of S over the rationals: 16   rank of S mod 17: 9
+S mod p equals the table of (x-y)^n mod p: True
+
+a largest clique K = [0, 1, 2]
+coefficients c_b = (9, 16, 9)
+small polynomial G = [1] (should be the constant 1)
+big polynomial F = sum c_b (x-b)^10 - 1; written out it has degree 8 ; coefficients [0, 0, 3, 5, 16, 11, 8, 14, 11]
+  F vanishes at x=0 to order 2   (in K)
+  F vanishes at x=1 to order 2   (in K)
+  F vanishes at x=2 to order 2   (in K)
+  F vanishes at x=5 to order 1
+  F vanishes at x=14 to order 1
+total zeros with multiplicity: 8  <= degree 8
+
+== three-fold sums  T(u,v,w) = sum_x chi((x-u)(x-v)(x-w)), u,v,w distinct ==
+ p=13: max |T| = 6,  2*sqrt(p) = 7.211
+ p=17: max |T| = 6,  2*sqrt(p) = 8.246
+ p=29: max |T| = 10,  2*sqrt(p) = 10.770
+ p=37: max |T| = 10,  2*sqrt(p) = 12.166
+ p=41: max |T| = 10,  2*sqrt(p) = 12.806
+
+== signed closed walks that never turn straight back, complete graph on p=13 points ==
+ length  1: all walks              0   (plus)-(minus)          0   formula from eigenvalues of S         -0.0   p*q^(m/2) =       43.1
+ length  2: all walks              0   (plus)-(minus)          0   formula from eigenvalues of S         -0.0   p*q^(m/2) =      143.0
+ length  3: all walks           1716   (plus)-(minus)          0   formula from eigenvalues of S          0.0   p*q^(m/2) =      474.3
+ length  4: all walks          17160   (plus)-(minus)      -1560   formula from eigenvalues of S      -1560.0   p*q^(m/2) =     1573.0
+ length  5: all walks         154440   (plus)-(minus)          0   formula from eigenvalues of S          0.0   p*q^(m/2) =     5217.1
+ length  6: all walks        1752036   (plus)-(minus)      27924   formula from eigenvalues of S      27924.0   p*q^(m/2) =    17303.0
+ length  7: all walks       19579560   (plus)-(minus)          0   formula from eigenvalues of S         -0.0   p*q^(m/2) =    57387.6
+ length  8: all walks      214482840   (plus)-(minus)     -10920   formula from eigenvalues of S     -10920.0   p*q^(m/2) =   190333.0
+ length  9: all walks     2356807596   (plus)-(minus)          0   formula from eigenvalues of S         -0.0   p*q^(m/2) =   631263.1
+ length 10: all walks    25937202720   (plus)-(minus)   -3644160   formula from eigenvalues of S   -3644160.0   p*q^(m/2) =  2093663.0

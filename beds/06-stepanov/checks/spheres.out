@@ -1,0 +1,38 @@
+== overlap rule: (m-step table)^2 = (q+1)q^(m-1) I + sum_j (q-1)q^(m-j-1) (2j-step table) + (2m-step table)
+   Petersen : True
+   prism on 40 points : True
+
+largest nontrivial eigenvalue: Petersen 2.0000, prism(20) 2.9021, band edge 2*sqrt(q) = 2.8284
+
+ m   sphere size   sqrt(size)   Petersen: norm/q^(m/2)   prism(20): norm/q^(m/2)    m+1
+ 1          3        1.73              1.414                  2.052          2
+ 2          6        2.45              1.000                  2.711          3
+ 3         12        3.46              1.414                  3.511          4
+ 4         24        4.90              1.500                  4.495          5
+ 5         48        6.93              1.414                  5.712          6
+ 6         96        9.80              1.000                  7.227          7
+ 7        192       13.86              0.707                  9.119          8
+ 8        384       19.60              1.500                 11.486          9
+ 9        768       27.71              1.414                 14.451         10
+10       1536       39.19              1.250                 18.169         11
+11       3072       55.43              1.237                 22.834         12
+12       6144       78.38              1.500                 28.688         13
+
+== one eigenvector at a time: the wave  x_m = (eigenvalue of m-step table)/q^(m/2)
+   Petersen, eigenvalue 1 : [1.0, 0.71, -1.0, -1.41, 0.0, 1.41, 1.0, -0.71, -1.5, -0.35, 1.25]
+      2x2 step matrix: (step)^T H (step) = q H: True ; eigenvalues of H: [0.793 2.207] ; |eigenvalues of step| = [1.414 1.414] sqrt(q)=1.414
+   Petersen, eigenvalue -2 : [1.0, -1.41, 0.5, 0.71, -1.5, 1.41, -0.5, -0.71, 1.5, -1.41, 0.5]
+      2x2 step matrix: (step)^T H (step) = q H: True ; eigenvalues of H: [0.382 2.618] ; |eigenvalues of step| = [1.414 1.414] sqrt(q)=1.414
+   prism(20), eigenvalue 2.902 : [1.0, 2.05, 2.71, 3.51, 4.49, 5.71, 7.23, 9.12, 11.49, 14.45, 18.17]
+      2x2 step matrix: (step)^T H (step) = q H: True ; eigenvalues of H: [-0.035  3.035] ; |eigenvalues of step| = [1.126 1.776] sqrt(q)=1.414
+
+== signed version: complete graph on 13 points with the square/non-square signs
+ m   number of walks from a point   largest |eigenvalue| of signed m-step table   that / q^(m/2)
+ 1                     12                            3.6                  1.087
+ 2                    132                           12.0                  1.091
+ 3                   1452                           36.1                  0.988
+ 4                  15972                          141.0                  1.165
+ 5                 175692                          111.8                  0.279
+ 6                1932612                         1452.0                  1.091
+ 7               21258732                         5368.7                  1.216
+ 8              233846052                        15972.0                  1.091

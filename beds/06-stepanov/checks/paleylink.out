@@ -1,0 +1,4 @@
+
+p=17, the all-squares sector: size-p sum = 6 (three-fold sum from before: 6), size-p^2 sum = 17 , size-p^3 sum = 0
+Negative traces of powers 1, 2, 3: [6, -2, -90]
+M^T H M = 17 H with H = [[17, -3], [-3, 1]] and det H = 8

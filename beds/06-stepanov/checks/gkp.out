@@ -1,0 +1,19 @@
+===== Petersen
+image of one step = {(a,b): b = -A a mod q} (graph-state stabilisers, dimension q): True
+mod q the step sends stabiliser with label b to the one with label A b: True
+rank of A mod q: 6
+ m=1: q^m*grid inside image: True; evolved stabilisers commute (form = q^m * integer): True; elementary divisors of step^m: {1: 10, 2: 10}
+ m=2: q^m*grid inside image: True; evolved stabilisers commute (form = q^m * integer): True; elementary divisors of step^m: {1: 6, 2: 8, 4: 6}
+ m=3: q^m*grid inside image: True; evolved stabilisers commute (form = q^m * integer): True; elementary divisors of step^m: {1: 6, 2: 4, 4: 4, 8: 6}
+ m=4: q^m*grid inside image: True; evolved stabilisers commute (form = q^m * integer): True; elementary divisors of step^m: {1: 6, 4: 8, 16: 6}
+===== prism40
+image of one step = {(a,b): b = -A a mod q} (graph-state stabilisers, dimension q): True
+mod q the step sends stabiliser with label b to the one with label A b: True
+rank of A mod q: 40
+ m=1: q^m*grid inside image: True; commute: True
+ m=2: q^m*grid inside image: True; commute: True
+ m=3: q^m*grid inside image: True; commute: True
+ m=4: q^m*grid inside image: True; commute: True
+===== two-sheeted cover, one vertex, one quadrature
+points (s,d)/sqrt2 with s,d integers: all have s = d mod 2: True ; every such pair occurs: True
+so lattice = (sqrt2 Z)^2 + multiples of (1,1)/sqrt2: code lattice of two dimension-2 GKP modes plus the joint shift X(x)X; same for momentum gives Z(x)Z

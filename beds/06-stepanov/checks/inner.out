@@ -1,0 +1,12 @@
+p=17: |N_u|=8, overlap of two neighbourhoods: joined pair [3], unjoined pair [4];  min eigenvalue of overlap table 2.4384
+   (S/sqrt p) preserves lengths on zero-sum vectors: True
+   three-fold sums T(0,1,w): sum of squares over w = 254,  p(p-2)-1 = 254;  root-mean-square = 3.865, sqrt(p) = 4.123, max = 6, 2 sqrt(p) = 8.246
+   matrix S D S / p: largest entry 0.3529  (2/sqrt p = 0.4851); eigenvalues rounded: {-1.0: 7, -0.243: 1, 0.0: 1, 0.243: 1, 1.0: 7}
+p=29: |N_u|=14, overlap of two neighbourhoods: joined pair [6], unjoined pair [7];  min eigenvalue of overlap table 4.8074
+   (S/sqrt p) preserves lengths on zero-sum vectors: True
+   three-fold sums T(0,1,w): sum of squares over w = 782,  p(p-2)-1 = 782;  root-mean-square = 5.193, sqrt(p) = 5.385, max = 10, 2 sqrt(p) = 10.770
+   matrix S D S / p: largest entry 0.3448  (2/sqrt p = 0.3714); eigenvalues rounded: {-1.0: 13, -0.186: 1, 0.0: 1, 0.186: 1, 1.0: 13}
+p=37: |N_u|=18, overlap of two neighbourhoods: joined pair [8], unjoined pair [9];  min eigenvalue of overlap table 6.4586
+   (S/sqrt p) preserves lengths on zero-sum vectors: True
+   three-fold sums T(0,1,w): sum of squares over w = 1294,  p(p-2)-1 = 1294;  root-mean-square = 5.914, sqrt(p) = 6.083, max = 10, 2 sqrt(p) = 12.166
+   matrix S D S / p: largest entry 0.2703  (2/sqrt p = 0.3288); eigenvalues rounded: {-1.0: 17, -0.164: 1, -0.0: 1, 0.164: 1, 1.0: 17}

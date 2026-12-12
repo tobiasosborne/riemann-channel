@@ -1,0 +1,8 @@
+ m | ordinary power: degree, 2nd eigenvalue, benchmark 2*sqrt(deg-1) | never-turn-back power: degree, 2nd eigenvalue, benchmark
+ 1 |         3      2.0      2.8 ok    |      3     2.0     2.8 ok
+ 2 |         9      4.0      5.7 ok    |      6     2.0     4.5 ok
+ 4 |        81     16.0     17.9 ok    |     24     6.0     9.6 ok
+ 6 |       729     64.0     54.0 over  |     96     8.0    19.5 ok
+ 8 |      6561    256.0    162.0 over  |    384    24.0    39.1 ok
+10 |     59049   1024.0    486.0 over  |   1536    40.0    78.4 ok
+12 |    531441   4096.0   1458.0 over  |   6144    96.0   156.8 ok

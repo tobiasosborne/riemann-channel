@@ -1,0 +1,59 @@
+===== Petersen
+step^m blocks = (-q ball_{m-2}, -ball_{m-1}; q ball_{m-1}, ball_m): True
+sphere_m (direct walk count) = ball_m - ball_{m-2}: True ; ball = sum of spheres: True
+overlap identity ball_m^2 - ball_{m+1} ball_{m-1} = q^m I: True
+product rule ball_m ball_k = sum q^j ball_{m+k-2j}: True
+ball_m == A^m mod q: True
+Omega on image of step, all divisible by q: True
+ m | tr step^m | closed never-turn-back walks tr B^m | difference | (edges-vertices)(1+(-1)^m) | min entry of T_m | max|T_m|/(2 q^(m/2)) nontrivial | max|sphere_m|/(2 sqrt(deg-1)) nontrivial
+ 1 | 0 | 0 | 0 | 0 | 0 | 0.7071 | 0.7071
+ 2 | -10 | 0 | 10 | 10 | -1 | 0.7500 | 0.4472
+ 3 | 0 | 0 | 0 | 0 | -1 | 0.8839 | 0.6030
+ 4 | -10 | 0 | 10 | 10 | -1 | 1.0000 | 0.6255
+ 5 | 120 | 120 | 0 | 0 | 2 | 0.9723 | 0.5835
+ 6 | 110 | 120 | 10 | 10 | 5 | 0.5625 | 0.4104
+ 7 | 0 | 0 | 0 | 0 | 0 | 0.7071 | 0.2894
+ 8 | 230 | 240 | 10 | 10 | 12 | 1.0000 | 0.6132
+ 9 | 360 | 360 | 0 | 0 | 36 | 0.7071 | 0.5777
+10 | 1310 | 1320 | 10 | 10 | 93 | 0.8906 | 0.5105
+===== prism 40
+step^m blocks = (-q ball_{m-2}, -ball_{m-1}; q ball_{m-1}, ball_m): True
+sphere_m (direct walk count) = ball_m - ball_{m-2}: True ; ball = sum of spheres: True
+overlap identity ball_m^2 - ball_{m+1} ball_{m-1} = q^m I: True
+product rule ball_m ball_k = sum q^j ball_{m+k-2j}: True
+ball_m == A^m mod q: True
+Omega on image of step, all divisible by q: True
+ m | tr step^m | closed never-turn-back walks tr B^m | difference | (edges-vertices)(1+(-1)^m) | min entry of T_m | max|T_m|/(2 q^(m/2)) nontrivial | max|sphere_m|/(2 sqrt(deg-1)) nontrivial
+ 1 | 0 | 0 | 0 | 0 | 0 | 1.0261 | 1.0261
+ 2 | -40 | 0 | 40 | 40 | -1 | 1.1056 | 1.2125
+ 3 | 0 | 0 | 0 | 0 | 0 | 1.2427 | 1.4973
+ 4 | 120 | 160 | 40 | 40 | 0 | 1.4445 | 1.8744
+ 5 | 0 | 0 | 0 | 0 | 0 | 1.7217 | 2.3566
+ 6 | 200 | 240 | 40 | 40 | 0 | 2.0885 | 2.9660
+ 7 | 0 | 0 | 0 | 0 | 0 | 2.5642 | 3.7325
+ 8 | 760 | 800 | 40 | 40 | 0 | 3.1734 | 4.6951
+ 9 | 0 | 0 | 0 | 0 | 0 | 3.9480 | 5.9033
+10 | 3560 | 3600 | 40 | 40 | 0 | 4.9284 | 7.4198
+===== signings of Petersen
+free edges (classes of signings up to relabelling the two sheets): 64
+classes strictly inside the band (|eig|<2sqrt2): 62 of 64
+best : signed eigenvalues [-2.236 -2.236 -2.236 -0.    -0.    -0.     0.     2.236  2.236  2.236]
+   cover step = old step (+) signed step: True ; symplectic form splits the same way: True
+   signed step scales form by q: True
+   stretch per step in new sector: max 1.0000 ; modes stretched: 0
+   m=1: trace on cover 0 = old 0 + new 0
+   m=2: trace on cover -20 = old -10 + new -10
+   m=3: trace on cover 0 = old 0 + new 0
+   m=4: trace on cover -20 = old -10 + new -10
+   m=5: trace on cover 120 = old 120 + new 0
+   m=6: trace on cover -20 = old 110 + new -130
+worst non-trivial : signed eigenvalues [-2.778 -2.    -1.    -1.    -1.     0.289  1.     2.     2.     2.489]
+   cover step = old step (+) signed step: True ; symplectic form splits the same way: True
+   signed step scales form by q: True
+   stretch per step in new sector: max 1.0000 ; modes stretched: 0
+   m=1: trace on cover 0 = old 0 + new 0
+   m=2: trace on cover -20 = old -10 + new -10
+   m=3: trace on cover 0 = old 0 + new 0
+   m=4: trace on cover -20 = old -10 + new -10
+   m=5: trace on cover 80 = old 120 + new -40
+   m=6: trace on cover 124 = old 110 + new 14

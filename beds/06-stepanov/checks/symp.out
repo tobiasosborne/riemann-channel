@@ -1,0 +1,28 @@
+== Petersen: 10 vertices, phase space of dimension 20
+  step^T Om step == q Om (integer matrix, scales the symplectic form by q): True
+  step == (edge shear p -> p - A x) . (Fourier (x,p)->(-p,x)) . (scale x by q): True
+  shear and Fourier preserve Om exactly: True True
+  step^T sigma step == q sigma: True
+  sigma on nontrivial modes: smallest eigenvalue 0.3820  -> positive definite
+  nontrivial modes above the band in absolute value: 0, largest normalised radius 1.000000 (0.00 dB)
+  complex structure J = Om^-1 sigma / sqrt(q - A^2/4):  J^2 = -1 on non-uniform modes: True ; J commutes with step: True
+  rotation angles theta (step = sqrt(q) x rotation by theta): {1.2094: 5, 2.3562: 4}
+== prism on 40 points: 40 vertices, phase space of dimension 80
+  step^T Om step == q Om (integer matrix, scales the symplectic form by q): True
+  step == (edge shear p -> p - A x) . (Fourier (x,p)->(-p,x)) . (scale x by q): True
+  shear and Fourier preserve Om exactly: True True
+  step^T sigma step == q sigma: True
+  sigma on nontrivial modes: smallest eigenvalue -0.0348  -> indefinite
+  nontrivial modes above the band in absolute value: 4, largest normalised radius 1.255796 (1.98 dB)
+
+== syndromes fixed by the step, Petersen
+  number of spanning trees (determinant of Laplacian with one vertex removed): 2000
+  group structure (Smith normal form diagonal): [1, 1, 1, 1, 1, 2, 10, 10, 10]
+  for x solving (Laplacian) x = e_j - e_0, the point (x,-x) of the torus is fixed by the step: True ; orders of these points: [10]
+  fixed by the m-th power on the zero-sum subtorus  = prod over eigenvalues of (1 + q^m - R_m):
+    m=1: 20000   (Ramanujan window: 1.288e-07 .. 7.762e+06)   = 10 x spanning trees
+    m=2: 20480000   (Ramanujan window: 1.000e+00 .. 3.874e+08)
+    m=3: 336140000   (Ramanujan window: 5.217e+04 .. 3.122e+10)
+    m=4: 409600000000   (Ramanujan window: 3.874e+08 .. 3.815e+12)
+    m=5: 2013137500000   (Ramanujan window: 1.061e+12 .. 6.589e+14)
+    m=6: 9830906408960000   (Ramanujan window: 1.628e+15 .. 1.501e+17)
