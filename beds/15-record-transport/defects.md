@@ -117,3 +117,30 @@ Bed 14 (4),(6). Thus instability can occur on normalized differences
 of genuine images, without taking single-translate probes. It is
 compatible with (8) on reference-unit inputs in **both** directions.
 We do not infer any obstruction to other choices of correspondence.
+
+## The full commutator even in the forward direction
+
+On the entire marked space the crude bound is
+\(\|TS-S'T\|_{+\to+}\le2\sqrt{(1+\log P')\Gamma}\)
+by the ordinary contractions and [geometry (4)](geometry.md#sizes-without-packets).
+There is a positive lower bound along the well separated increasing
+sequence, despite [forward stability of the transport](stability.md).
+
+Take any fixed fitting ordinary unit \(f\) and
+\(w=\sqrt d\,J_{i_2=d-1}f\). By Bed 14 §§3–4 its ordinary norm
+tends to one and its positive norm stays bounded, with
+\(\|w\|_+^2\le Z(Z+K_F+\sqrt{d\epsilon_2})\).
+But \(Sw=0\). Transport selects exactly those target denominators
+with \(i'_2\equiv d-1\pmod d\) before the second doubling.
+After that doubling the selected denominators are precisely \(O\)
+from (7), the positive multiples of \(d\). Thus
+\[
+ (TS-S'T)w=-\sqrt d\,\mathbf1_O S'TJ f .
+\]
+Here the mask just describes where the actual map places its
+coefficients. In ordinary norm the result differs from
+\(-\sqrt d J'_O Uf\) by at most \(\sqrt d\,\Delta\) by (7).
+Since \(dq\to1\), its ordinary norm tends to one. This proves
+failure of uniform commutation on even the positive unit ball of
+the marked space. The input concentrated on the top layer changes
+with the record.

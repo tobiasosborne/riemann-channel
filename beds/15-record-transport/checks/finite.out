@@ -1,5 +1,6 @@
 B,P 10,1201 -> 20,1601   window [1,12)/16   labels 72 -> 132   arrows 102   rank 64
   sigma=0.75987523   ||T||0=1.51975047   empty rows=30   q=0.333333
+  all marked inputs, positive operator norms   T=1.622103876   square=1.094703697
   state    norm0=1.5631058   norm+ in [1.9467025,2.6126277]   full D off-window Frobenius=1.1952778
            exact spectral calculation 2.400651919
   square   norm0=1.7195254   norm+ in [2.0276636,2.8377648]   full D off-window Frobenius=1.2079497

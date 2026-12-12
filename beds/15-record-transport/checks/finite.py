@@ -205,6 +205,22 @@ def compare(x, y, dense=False):
     correction = mask[:, None]*y.packet(2)
     if dense:
         vals, vecs = y.dense()
+        # Every marked input, before restriction to packets. Compress only
+        # after taking the absolute value of each FULL spectral operator.
+        src_val, src_vec = x.dense()
+        def positive(values, vectors, positions):
+            v = vectors[positions]
+            return (v*(1+abs(values))) @ v.T
+        gx = positive(src_val, src_vec, x.t)
+        gy = positive(vals, vecs, y.t)
+        def size(matrix):
+            a = matrix.toarray()
+            return sqrt(top(a.T @ gy @ a, gx))
+        size_t = size(transport)
+        size_comm = size(transport @ x.s-y.s @ transport)
+        assert size_t <= sqrt(1+log(y.p))*norm(transport.toarray(), 2)
+        assert size_comm <= 2*sqrt(1+log(y.p))*norm(transport.toarray(), 2)
+        print(f"  all marked inputs, positive operator norms   T={size_t:.9f}   square={size_comm:.9f}")
     for name, small in (("state", tj-intended), ("square", tx-sx)):
         columns = y.full(small)
         derivative = y.derivative(small)
