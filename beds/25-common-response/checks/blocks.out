@@ -1,0 +1,11 @@
+Synthetic level B=35 P=20837251 denominator blocks=4
+q=1  coherent and separate for flat, cancelling, one layer, mixed
+  (0.693177100, 0.693177100)   (0.000000000, 0.693177100)   (0.173294275, 0.693177100)   (0.389912119, 0.693177100)
+q=5  coherent and separate for flat, cancelling, one layer, mixed
+  (0.000000163, 0.000000163)   (0.000000000, 0.000000163)   (0.000000041, 0.000000163)   (0.000000092, 0.000000163)
+q=7  coherent and separate for flat, cancelling, one layer, mixed
+  (0.000000000, 0.000000000)   (0.000000000, 0.000000000)   (0.000000000, 0.000000000)   (0.000000000, 0.000000000)
+Correlated divisor states on 1120 layers, 256 prime steps
+Smallest sampled first harmonic / scalar ratio 5.257019
+Uniform lower bound 1.06066017, escape fraction 0.05719096
+PASS  vacuum invariance on packets, boundary defects and ordinary motion

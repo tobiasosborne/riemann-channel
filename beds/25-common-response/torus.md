@@ -80,7 +80,7 @@ logarithms. The dyadic bounds on the root mean square sum to
 \]
 Thus
 \[
- \lim_{m\to\infty}\limsup_{T\to\infty}\ 
+ \lim_{m\to\infty}\limsup_{T\to\infty}
  \sup_{|I|=T} T^{-1/2}\|P_N-P_m\|_{L^2(I)}=0 .                   \tag{4}
 \]
 The full \(P_N\) also has uniformly bounded root mean square.

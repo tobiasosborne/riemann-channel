@@ -1,0 +1,9 @@
+One missing coefficient at 2, sharp scalar threshold 0.9802581435
+length      zeta energy      minimum scalar from this wave
+     4      0.0001541371         0.8546866859
+     8      0.0000150729         0.9462342572
+    12      0.0000018201         0.9647802173
+    14      0.0000008105         0.9688138400
+Fraction detected 0.988325
+Two missing powers, same prime  0.866433976  separate maxima 1.673405324
+PASS  direct compact waves, independent pole integral and local harmonic budget
