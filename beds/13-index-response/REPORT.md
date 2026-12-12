@@ -62,11 +62,32 @@ available frequency layers by flags of the same restrictions gives
 agreement with the inferred upper triangle within \(42h\log12+E\)
 per entry, before scaling.
 
+## What the cells cannot distinguish
+
+[The two ends of a block](origins.md#1-two-origins-at-doubling)
+give the same limiting doubling matrix. Yet their adjoints send the
+first normalized packet to orthogonal vectors at every level. Each
+choice leaves half the squared length outside the cell span in the
+limit. This ambiguity would be invisible in all 20 probes.
+
+There is a further criterion that selects among these choices. Take a
+normalized mixture of the \(n\) restrictions to the cosets of the
+index-\(n\) inclusion in one block. For \(2\le n\le6\) the limiting
+squared length outside the span after applying its adjoint to the first
+packet is \(\sum_{q=0}^{n-1}|w_q-1/n|^2\). Thus **equal weights are
+forced** within this class if the adjoint is to preserve the span
+in the limit. [Equations (27)–(30)](origins.md#2-a-compatible-average-at-every-index)
+show that the averages compose exactly and that their adjoints converge
+on all 36 cells before projection. They give the same limiting logarithmic
+response. The forward discarded squared norm still tends to \(7/26\)
+on cell 13 at doubling. These statements use the unvaried metric.
+
 **Scope.** The index is in the pre-reduction lattices of the four-row
 parameter. The reduced group has order \(P\), and the construction
 does not identify an index-\(n\) subgroup there or an index-\(n\)
 inclusion of the full twisted module. It needs the marked window and
-block origins. We have no uniqueness or general Hecke action result.
+block convention. We have no uniqueness beyond the specified mixtures
+or general Hecke action result.
 Only primes dividing \(B\) can occur. For example, on a wider window
 requiring index 13 this fixed family would miss it entirely. The
 proof is for the stated compression and character.
@@ -79,6 +100,7 @@ From the repository root with Python 3.10+, NumPy and SciPy, run
 python3 -B beds/13-index-response/checks/certificate.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/13-index-response/checks/indices.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/13-index-response/checks/rotation.py
+OPENBLAS_NUM_THREADS=1 python3 -B beds/13-index-response/checks/origins.py
 ~~~
 
 * [Rational certificate](checks/certificate.out) bounds logarithms by
@@ -105,6 +127,15 @@ OPENBLAS_NUM_THREADS=1 python3 -B beds/13-index-response/checks/rotation.py
   sizes. All-residue integrals at six moduli agree with (7) within
   \(10^{-11}\), and all limiting directed entries agree with the
   independent Bed 10 scorer within \(10^{-12}\).
+* [Origin checks](checks/origins.out) verify the 64 products of the
+  averaged restrictions at indices 1 through 8 by clearing denominators.
+  At \(B=210\) the 384 arrows at index 7 illustrate the boundary term
+  in (29). The two leakage columns give the discarded squared lengths
+  under the adjoint of the right endpoint and the mean at doubling.
+  The adjoint error column measures the difference of the squared error
+  operator in the proof of (30) from its leading term, maximized over
+  indices. The last column compares the averaged cut response with the
+  all-residue integral on the 20 scaled probes.
 
 These are checks of the finite formulas. No full automorphic chain
 was run numerically and the upstream Lean project was not rebuilt.
