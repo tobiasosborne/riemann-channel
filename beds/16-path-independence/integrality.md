@@ -173,3 +173,62 @@ nonzero packet this destroys the uniform return assertion, and
 appending a forward leg gives different endpoints of the walk
 with the same failure against the shortcut. Finite-place
 integrality alone does not ensure path independence.
+
+## Units chosen once per record
+
+The drift in (26) can be removed entirely. This is a separate
+normalization test. Keep all packet encodings and label maps
+unchanged. At each record set
+\[
+ A_R=P_R M_R^2,\quad h_R=A_R^{1/4},\qquad
+ v_R=\left(\frac{A_R+\sqrt{A_R^2-4}}2\right)^{1/4}>1 .
+\]
+Here \(h_R\) denotes the reciprocal sampling mass up to the common
+factor \(\sqrt{2\mu}\), only in this section. The positive root
+is fixed before choosing any route. Use
+\(\widehat T_{R'R}=(v_R/v_{R'})N_{R'R}\). For every path, including
+every prefix and every return, we get
+\[
+ \widehat T_\pi=\frac{v_0}{v_n}N_\pi
+          =\frac{\beta_0}{\beta_n}T_\pi,\qquad
+ \beta_R=v_R/h_R,\qquad
+ \left|\frac{\beta_0}{\beta_n}-1\right|
+   \le \frac{2}{\min(A_0,A_n)^2}.
+ \tag{29}
+\]
+Indeed \(h_0/h_n\) is the original exact mass ratio in (3), and
+the new factors telescope in the same way. Since \(A_R\ge3\),
+\[
+ 1-\beta_R^4=\frac{2}{A_R^2(1+\sqrt{1-4/A_R^2})}\le 2/A_R^2 .
+\]
+Also \(1+\beta_R+\beta_R^2+\beta_R^3>2\), so
+\(1-A_R^{-2}<\beta_R<1\). This proves the claimed ratio bound.
+
+* **Route comparisons.** With common ends every difference is
+  multiplied by exactly the same positive factor in (29), even
+  when the routes use disjoint intermediate records. All exact
+  return identities in [walks](walks.md) survive. For a state
+  bound \(e\) against \(J_n\) in any of the norms, use
+  \((1+\varepsilon)e+\varepsilon\|J_n\|\) with
+  \(\varepsilon=2/\min(A_0,A_n)^2\). The packet norms are bounded
+  on fixed input spaces by Bed 14 §4. Thus all the forward and
+  return rates persist with no count of visits. The same scalar
+  multiplies both orders in the doubling commutator of Bed 15.
+  The failures on arbitrary inputs persist too.
+* **Indices.** Both \(v_R\) and its inverse satisfy the monic
+  polynomial \(X^8-A_R X^4+1\). Thus every arrow scalar is an
+  algebraic unit. On the raw marked modules every prefix has
+  zero domain and saturated image cost. So does every difference
+  with common endpoints, by the minor argument for (24). For the
+  externally scaled lattices the valuations \(v_p(s_0/s_j)\)
+  still apply. In particular at a new larger prime the earlier
+  \((\log P_n)/4\) scaled cost remains. A reversible choice of
+  scalars integral in both directions on the raw modules must
+  have zero valuation, so cannot absorb a nonzero scaled cost.
+* **Field and size.** Each path scalar, taken alone, has degree
+  at most \(8^2=64\) over the rationals, independently of length
+  and record size. Its conjugate moduli are at most \(v_0v_n\),
+  since each conjugate of a vertex factor has modulus \(v_R\)
+  or \(v_R^{-1}\). This permits growth at other embeddings.
+  The degree bound is for one product scalar. A field containing
+  all the individual steps of a large diagram can be much larger.

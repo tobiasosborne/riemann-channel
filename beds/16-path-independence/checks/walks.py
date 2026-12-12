@@ -131,6 +131,34 @@ def unit_check():
     print(f"PASS  exact return mass 1, unit variant (1+sqrt(2))^({exponent})")
 
 
+def vertex_units():
+    # x = v^4 is the larger root of x^2-A*x+1. Bracket x exactly,
+    # then multiply fourth powers in Z[x]/(x^2-A*x+1) for each vertex.
+    sizes = [p*len(div)**2 for p, div in zip(PRIME, DIV)]
+    for a in sizes:
+        lower = a*(1-Q(1, a*a))**4
+        assert Q(a, 2) < lower < a and lower**2-a*lower+1 < 0
+
+    def product_fourth(path):
+        state = [(1, 0)]*len(sizes)
+        for i, j in zip(path, path[1:]):
+            u, v = state[i]
+            state[i] = -v, u+sizes[i]*v            # multiply by x
+            u, v = state[j]
+            state[j] = sizes[j]*u+v, -u            # multiply by A-x
+        return state
+
+    identity = [(1, 0)]*len(sizes)
+    direct = product_fourth((0, 3))
+    assert direct == [(0, 1), (1, 0), (1, 0), (sizes[3], -1)]
+    for j in (1, 2):
+        assert product_fourth((0, j, 3)) == direct
+    loop = (0,)+(3, 1, 2, 3, 2, 1, 3, 0)*1024
+    assert product_fourth(loop) == identity
+    assert product_fourth(loop+(3,)) == direct
+    print("PASS  vertex units, exact root bounds, both routes and 8192-step return mass 1")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to run the checks")
@@ -138,3 +166,4 @@ if __name__ == "__main__":
     words()
     prefix_costs()
     unit_check()
+    vertex_units()
