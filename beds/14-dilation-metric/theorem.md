@@ -182,13 +182,26 @@ supported on \(S\), including 5.
 
 **Relative statements.** Use an ordinary orthonormal basis of the
 actual packet span. If \(G=G_S\) and \(\lambda=\lambda_{\min}(G)>0\)
-there, then \(\lambda_{\min}(J^*DJ)\ge\lambda-a_k-\epsilon_1\),
-and Bed 10's \(\eta\le(a_k+\epsilon_1)/\lambda\).
+there, then \(\lambda_{\min}(J^*DJ)\ge\lambda-a_k-\epsilon_1\)
+and Bed 10's score satisfies
+\[
+ \eta=\|G^{-1/2}(J^*DJ-G)G^{-1/2}\|_{\rm op}
+        \le (a_k+\epsilon_1)/\lambda .
+\]
 The general strict sign under Dirichlet GRH and sharper unconditional
 finite certificates are [proved separately](signs.md).
 For unit reference superpositions divide vector bounds by
 \(\sqrt\lambda\) and form or squared bounds by \(\lambda\).
 For two input spaces use the geometric mean of their lower bounds.
+In particular, with \(\lambda\) now on the fitting source space, the
+four [Bed 10 scores](../10-lift-tests/REPORT.md#4b-does-the-geometric-dilation-preserve-the-arithmetic-metric)
+are bounded in order by
+\[
+ \sqrt{\frac{\rho_n Z^2+b^2}{\lambda}},\qquad
+ \frac{\rho_n H_F+e+\epsilon_1}{\lambda},\qquad
+ \frac{\rho_n H_F+e}{\lambda},\qquad
+ \frac{\rho_n H_F+e}{\lambda}.
+\]
 If \(\lambda_R>0\) is a lower bound for \(J^*DJ\) on the input,
 the relative isometry defect in that **measured** input form is
 \[
@@ -350,7 +363,11 @@ If \(\delta_n\) is the relative isometry defect in §1, then
 \]
 Indeed subtract \(\alpha_n Q(J\cdot,J\cdot)\) first, then use the
 reverse triangle inequality in the positive input form.
-For fixed \(n\) and a positive reference this is \(O_F(k^{-2})\)
+For the reference-unit isometry score the same estimate holds with
+\(\lambda\) in the denominator and an additional
+\(\rho_n(a_k+\epsilon_1)\) in the numerator, by replacing
+\(\rho_n Q(J\cdot,J\cdot)\) by \(\rho_n G\).
+For fixed \(n\) and \(G=G_S>0\) both bounds are \(O_F(k^{-2})\)
 since the reciprocal side lengths change by \(O_n(k^{-2})\)
 and the power tails decay exponentially. In particular the leading
 defect comes from the actual loss of divisor layers.
