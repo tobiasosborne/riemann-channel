@@ -426,7 +426,9 @@ details table{font-size:13px}
 .coda{margin-top:44px}
 blockquote{margin-top:18px;font-size:1.75em;line-height:1.04;color:var(--blue);letter-spacing:-.025em}
 .books a{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--rule);padding:12px 0;gap:8px;line-height:1.15}
-.books span{font:13px var(--sans);color:var(--red);white-space:nowrap}
+.books .edition{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid var(--rule);gap:14px}
+.books .edition a{border:0}
+.books span,.books .edition a+a{font:13px var(--sans);color:var(--red);white-space:nowrap}
 .credit{margin-top:28px;color:var(--muted)}
 footer{border-block:1px solid var(--ink);margin-bottom:20px}
 @media(max-width:900px){
@@ -452,7 +454,7 @@ footer{border-block:1px solid var(--ink);margin-bottom:20px}
  .hint{font-size:14px}footer .word{font-size:19px}footer a{font-size:12px}
  button{padding:8px 9px}#layers{gap:0}
 }
-@media(max-width:390px){.instrument button{padding:8px 5px}h2{font-size:39px}.caps{font-size:10px}.books span{font-size:11px}button{padding:8px 6px}}
+@media(max-width:390px){.instrument button{padding:8px 5px}h2{font-size:39px}.caps{font-size:10px}.books span,.books .edition a+a{font-size:11px}button{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{padding:0}section{display:block}.lab,.platekey,.opening{break-inside:avoid}.rail,.mast nav,.start,button[aria-pressed=false],.plain,#step{display:none}.aside{margin-top:1em}.lab{grid-template-columns:65fr 31fr}.big{font-size:34px}}
 </style></head>
@@ -570,7 +572,9 @@ footer{border-block:1px solid var(--ink);margin-bottom:20px}
   <div class="rail"><span class="num">§</span><div class="caps">Sources</div></div>
   <div class="copy">
   <h2>Read further</h2>
-  <div class="books"><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/summary/summary.pdf">Illustrated summary <span>PDF ↓</span></a><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/paper/paper.pdf">The mathematical paper <span>PDF ↓</span></a><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/beds/RESEARCH.md">The research notebook <span>28 beds ↗</span></a><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/beds/VERIFICATION.md">Reproduction notes <span>26 checks ↗</span></a></div>
+  <div class="books">
+    <div class="edition"><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/summary/summary.pdf">Illustrated guide <span>PDF ↗</span></a><a href="https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/summary/summary.html" aria-label="Download the illustrated guide in HTML">HTML ↓</a></div>
+    <div class="edition"><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/paper/paper.pdf">Research paper <span>PDF ↗</span></a><a href="https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/paper/paper.html" aria-label="Download the research paper in HTML">HTML ↓</a></div><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/beds/RESEARCH.md">The research notebook <span>28 beds ↗</span></a><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/beds/VERIFICATION.md">Reproduction notes <span>26 checks ↗</span></a></div>
   <p class="credit">This is an account of AI-assisted research in the Riemann Channel repository. Geometric statements use specified upstream lifting results. The spectral identification takes GRH in the relevant sector as input. The numerical examples do not evaluate a full admissible chain.</p>
   </div>
   <div class="aside">The cover and every interactive figure are drawn from the formulas. Set in EB Garamond, Garamond Math and Inter. <a href="https://github.com/tobiasosborne/riemann-channel/blob/master/DESIGN.md">Design notes ↗</a></div>
@@ -774,9 +778,21 @@ el('wheel').onclick=e=>{
   start=(Math.round(Math.atan2(x,-y)*257/tau)+257)%257
   step=0;rotate()
 }
+function components(q,idx){
+  const base=abs(q),sg=q<0?-1:1,r=1+idx/400
+  const [,,,real,pole]=readings.tables[base][idx]
+  const chi=({1:[1],5:[0,1,2,-2,-1],7:[0,1,1,-1,1,-1,-1]})[base]
+  const terms=[['Real place + log q',real,0],['Poles',pole,0]]
+  for(let m of [2,3,4,5,7]){
+    const f=chi[m%base],z=abs(log(r/m))
+    const b=-log(m===4?2:m)/sqrt(m)*Math.max(0,Math.exp(-z/2)-.5*Math.exp(z/2))
+    terms.push(['× '+m,abs(f)===1?b*f:0,abs(f)===2?sg*b*f/2:0])
+  }
+  return terms
+}
 function move(){
   let idx=Number(el('ratio').value),r=1+idx/400,sg=q<0?-1:1,base=abs(q)
-  const data=readings.tables[base], d=data[0][0], [re,im0,ordinary,real,pole]=data[idx],im=sg*im0
+  const data=readings.tables[base], d=data[0][0], [re,im0,ordinary]=data[idx],im=sg*im0
   set('packets',packets(r));set('overlaps',overlap(readings,base,idx,sg))
   set('rvalue',fixed(r,4));choose('snaps',idx)
   el('ratio').setAttribute('aria-valuetext','Scale '+r)
@@ -786,13 +802,7 @@ function move(){
     7:'The quadratic character modulo 7 gives real overlaps and vanishes on multiples of 7.'})[q])
   set('magnitude',fixed(hypot(re,im)/d,6))
   list('readout',{'Ordinary':fixed(2*ordinary,6),'Real part':fixed(re/d,6),'Imaginary part':fixed(im/d,6),'Diagonal':fixed(d,6)})
-  const chi=({1:[1],5:[0,1,2,-2,-1],7:[0,1,1,-1,1,-1,-1]})[base]
-  const terms=[['Real place + log q',real,0],['Poles',pole,0]]
-  for(let m of [2,3,4,5,7]){
-    const f=chi[m%base],z=abs(log(r/m))
-    const b=-log(m===4?2:m)/sqrt(m)*Math.max(0,Math.exp(-z/2)-.5*Math.exp(z/2))
-    terms.push(['× '+m,abs(f)===1?b*f:0,abs(f)===2?sg*b*f/2:0])
-  }
+  const terms=components(q,idx)
   const dec=x=>abs(x)<1e-8?'—':fixed(x,5)
   set('terms',terms.map(([l,x,y])=>'<tr><td>'+l+'</td><td>'+dec(x)+'</td><td>'+dec(y)+'</td></tr>').join(''))
   return terms

@@ -30,9 +30,21 @@ el('wheel').onclick=e=>{
   start=(Math.round(Math.atan2(x,-y)*257/tau)+257)%257
   step=0;rotate()
 }
+function components(q,idx){
+  const base=abs(q),sg=q<0?-1:1,r=1+idx/400
+  const [,,,real,pole]=readings.tables[base][idx]
+  const chi=({1:[1],5:[0,1,2,-2,-1],7:[0,1,1,-1,1,-1,-1]})[base]
+  const terms=[['Real place + log q',real,0],['Poles',pole,0]]
+  for(let m of [2,3,4,5,7]){
+    const f=chi[m%base],z=abs(log(r/m))
+    const b=-log(m===4?2:m)/sqrt(m)*Math.max(0,Math.exp(-z/2)-.5*Math.exp(z/2))
+    terms.push(['× '+m,abs(f)===1?b*f:0,abs(f)===2?sg*b*f/2:0])
+  }
+  return terms
+}
 function move(){
   let idx=Number(el('ratio').value),r=1+idx/400,sg=q<0?-1:1,base=abs(q)
-  const data=readings.tables[base], d=data[0][0], [re,im0,ordinary,real,pole]=data[idx],im=sg*im0
+  const data=readings.tables[base], d=data[0][0], [re,im0,ordinary]=data[idx],im=sg*im0
   set('packets',packets(r));set('overlaps',overlap(readings,base,idx,sg))
   set('rvalue',fixed(r,4));choose('snaps',idx)
   el('ratio').setAttribute('aria-valuetext','Scale '+r)
@@ -42,13 +54,7 @@ function move(){
     7:'The quadratic character modulo 7 gives real overlaps and vanishes on multiples of 7.'})[q])
   set('magnitude',fixed(hypot(re,im)/d,6))
   list('readout',{'Ordinary':fixed(2*ordinary,6),'Real part':fixed(re/d,6),'Imaginary part':fixed(im/d,6),'Diagonal':fixed(d,6)})
-  const chi=({1:[1],5:[0,1,2,-2,-1],7:[0,1,1,-1,1,-1,-1]})[base]
-  const terms=[['Real place + log q',real,0],['Poles',pole,0]]
-  for(let m of [2,3,4,5,7]){
-    const f=chi[m%base],z=abs(log(r/m))
-    const b=-log(m===4?2:m)/sqrt(m)*Math.max(0,Math.exp(-z/2)-.5*Math.exp(z/2))
-    terms.push(['× '+m,abs(f)===1?b*f:0,abs(f)===2?sg*b*f/2:0])
-  }
+  const terms=components(q,idx)
   const dec=x=>abs(x)<1e-8?'—':fixed(x,5)
   set('terms',terms.map(([l,x,y])=>'<tr><td>'+l+'</td><td>'+dec(x)+'</td><td>'+dec(y)+'</td></tr>').join(''))
   return terms

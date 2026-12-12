@@ -88,9 +88,36 @@ for(const ed of ['summary','paper']){
   console.log(ed,result.map(([k,g,o])=>k+':'+g+(o?'!'+o:'')).join(' '))
   if(result.some(([k,g,o])=>g<0||o))throw Error('Typesetting overflow in '+ed)
   const pdf=await page.pdf({printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
-  // Skia writes two wall-clock fields. Keep an existing print when only those fields changed.
-  const comparable=bytes=>bytes.toString('latin1').replace(/\/(CreationDate|ModDate) \(D:[^)]+\)/g,'')
+  // Compare without wall-clock fields and Chrome's session-specific structure
+  // identifiers. Retain the identity relationships between the tagged nodes.
+  // Leave the actual tagged PDF produced by Chrome intact.
+  function comparable(bytes){
+    const ids=new Map()
+    return bytes.toString('latin1')
+      .replace(/\/(CreationDate|ModDate) \(D:[^)]+\)/g,'')
+      .replace(/\(node\d+\)/g,key=>{
+        if(!ids.has(key))ids.set(key,ids.size)
+        return '(node'+ids.get(key)+')'
+      })
+  }
   if(!existsSync(out+'.pdf')||comparable(file(out+'.pdf'))!==comparable(pdf))write(out+'.pdf',pdf)
   await page.emulateMedia({media:'screen'})
+}
+if(wanted('readme')){
+  mkdirSync('design/readme',{recursive:true})
+  const cover=await browser.newPage({viewport:{width:1250,height:500},deviceScaleFactor:1.6})
+  await cover.setContent(html('Riemann Channel',typeset(read('design/readme.html')),read('design/readme.css')))
+  await cover.evaluate(()=>document.fonts.ready)
+  await cover.screenshot({path:'design/readme/cover.png',fullPage:true})
+  for(const [ed,ids] of [['summary',['contents','wave','pole']],['paper',['front','form','launch']]]){
+    await load(ed+'/'+ed+'.html')
+    await page.setViewportSize({width:2292,height:1000})
+    await page.addStyleTag({content:'main{display:flex;gap:26px;padding:35px 48px;background:#e6e5e0}.leaf{flex:none;margin:0;box-shadow:0 4px 11px #161c2a22}'})
+    await page.evaluate(ids=>{
+      const leaves=ids.map(id=>document.getElementById(id))
+      document.querySelector('main').replaceChildren(...leaves)
+    },ids)
+    await page.locator('main').screenshot({path:'design/readme/'+ed+'.png'})
+  }
 }
 await browser.close()

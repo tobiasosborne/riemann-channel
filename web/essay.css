@@ -71,7 +71,9 @@ details table{font-size:13px}
 .coda{margin-top:44px}
 blockquote{margin-top:18px;font-size:1.75em;line-height:1.04;color:var(--blue);letter-spacing:-.025em}
 .books a{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--rule);padding:12px 0;gap:8px;line-height:1.15}
-.books span{font:13px var(--sans);color:var(--red);white-space:nowrap}
+.books .edition{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid var(--rule);gap:14px}
+.books .edition a{border:0}
+.books span,.books .edition a+a{font:13px var(--sans);color:var(--red);white-space:nowrap}
 .credit{margin-top:28px;color:var(--muted)}
 footer{border-block:1px solid var(--ink);margin-bottom:20px}
 @media(max-width:900px){
@@ -97,6 +99,6 @@ footer{border-block:1px solid var(--ink);margin-bottom:20px}
  .hint{font-size:14px}footer .word{font-size:19px}footer a{font-size:12px}
  button{padding:8px 9px}#layers{gap:0}
 }
-@media(max-width:390px){.instrument button{padding:8px 5px}h2{font-size:39px}.caps{font-size:10px}.books span{font-size:11px}button{padding:8px 6px}}
+@media(max-width:390px){.instrument button{padding:8px 5px}h2{font-size:39px}.caps{font-size:10px}.books span,.books .edition a+a{font-size:11px}button{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{padding:0}section{display:block}.lab,.platekey,.opening{break-inside:avoid}.rail,.mast nav,.start,button[aria-pressed=false],.plain,#step{display:none}.aside{margin-top:1em}.lab{grid-template-columns:65fr 31fr}.big{font-size:34px}}
