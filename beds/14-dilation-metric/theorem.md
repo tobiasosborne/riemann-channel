@@ -89,7 +89,7 @@ second moment of \(D\) one may compute on the full \(P\)-array.
 There is no reason to truncate the result to the marked window.
 
 Use \(V_0\) with all independent labels
-\((a,c,l,\epsilon)\), \(a\mid B,\ 0<c<B,\ (c,B)=1,\ \epsilon=\pm1\),
+\((a,c,l,\epsilon)\), \(a\mid B,\ 0<c<B,\ (c,B)=1,\ l\ge1,\ \epsilon=\pm1\),
 \(r=\epsilon(Bl-c)\), \(|r|/\sqrt P\in W\). The centered numerator
 \(d=Br/a\) determines \(a\) by \(\gcd(d,B)=B/a\), so there are no
 collisions. All adjoints in the action are taken on this \(V_0\) in
@@ -174,7 +174,7 @@ the **entire complex** ordinary unit balls in the indicated spaces.
   in the lifted space. Neither bound uses a new adjoint for (3).
 
 For indices supported on \(S\), \(\rho_n\le\sum_{p\mid n}v_p(n)/\ell_p\).
-Thus the action and both norms in (6) tend to zero in error at
+Thus the action error and both norms in (6) tend to zero at
 \(O_F(k^{-1/2})\) for fixed indices, the forms at \(O_F(k^{-1})\).
 The constants in the displayed inequalities include the mesh losses.
 Every integer \(n\) fitting nonzero supports when \(v/u\le13\) is

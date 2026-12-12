@@ -1,0 +1,13 @@
+PASS  full triple above 0.16 and last two packets without 2 above 0.46
+Missing 2-layer relative to the ordinary packet norm
+  minimum eigenvalue in -.1366953963 -.1366953962
+PASS  cross term below 0.0795 before mesh losses and positive 5-column bound
+Bed 10 quadrature, three eigenvalues -0.1366953963 1.0232417891 1.7563596657
+Bed 10 quadrature, original witness quotient -0.0994876749
+Window [1,12), 66 columns, all fitting indices
+  k      max entry error    sqrt(k) * operator error
+  28       0.50187595               9.75535947
+  94       0.27410983               9.01035702
+ 358       0.14047973               8.57616197
+1414       0.07068797               8.35220973
+PASS  inclusion-exclusion agrees with direct fixed valuations at k=28
