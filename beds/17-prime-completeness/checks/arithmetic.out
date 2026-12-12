@@ -1,0 +1,14 @@
+Synthetic 13,17 transfers, exact valuations per surviving coordinate
+  p            R-A      R-C      R-H     max prefix need    R-H after 221
+        2     -3/2     -5/2       -4                4               -4
+        3     -1/2        0     -1/2              1/2             -1/2
+        5        0        0        0                0                0
+       13      1/2        0      1/2                0                0
+       17        0      1/2      1/2                0                0
+     1601      1/4      1/4      1/4                0              1/4
+    16901     -1/4        0        0              1/4                0
+    28901        0     -1/4        0              1/4                0
+  4884101        0        0     -1/4              1/4             -1/4
+PASS  density, unit bracketing, exact mass and action valuations on both routes
+PASS  masked exponent losses on 1350 paths
+PASS  32720 residue tests for actions after a transport

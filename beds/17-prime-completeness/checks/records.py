@@ -94,6 +94,8 @@ def markers(path):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
     records()
     if len(sys.argv) > 1:
         markers(sys.argv[1])
