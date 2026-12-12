@@ -13,7 +13,7 @@ the quotient modulo 5 to their multiples by \(n\). On the function
 \(\chi\) on this quotient, extended by zero at 0, the pullback is
 \(\chi(n)\chi\). This is the character line selected **before** the
 envelope in (1). For \(5\nmid n\) one can implement its pullback by
-the inverse of the block permutation of [Bed 11, §1](../11-doubling/REPORT.md#character-selection)
+the inverse of the block permutation of [Bed 11, §1](../11-doubling/REPORT.md#1-prescription-before-comparison)
 for any unit modulo \(B\) lifting \(n\bmod 5\). For \(5\mid n\) the
 pullback on this line is zero. It would be wrong to extend by zero on
 nonunits modulo \(B\) for this step, since it would kill 2 and 3.
@@ -136,6 +136,11 @@ For a general index keep all its successive steps. Explicitly
       \mathbf1_{v_p(an)+v_p(w)\le m_p}\right)
                (\mathcal R_n v')_{a,c,l,\epsilon}.               \tag{23}
 \]
+Equivalently keep an arrow precisely when
+\(\gcd(n,anw/\gcd(B,anw))=1\). Indeed a prime dividing \(n\)
+divides this quotient exactly for an excess valuation. This test
+uses only integers from the inclusion and the residue, without a
+list of primes.
 The empty product is 1. The original maps are the \(w=1\) case.
 Only moving primes are tested, just as a log in one variable uses
 the identity in the others. At each moving prime the last step has

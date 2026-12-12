@@ -33,7 +33,7 @@ antilinear. Then \(e_t=X(t)v\) for \(t\in\mathbb F_P\) are orthonormal by
 (G2)–(G4). The column map \(J\) has columns
 \[
  Y(b_j)=\frac{P^{-1/4}}{\sqrt{2M\mu}}
- \sum_{a\mid B}\sum_{\substack{0<|u|<P/2\\(u,B)=1}}
+ \sum_{a\mid B}\sum_{\substack{0<|u|<P/2\\ \gcd(u,B)=1}}
       \chi(u)\operatorname{sgn}(u)b_j(|u|/\sqrt P)e_{u/a}.
  \tag{1}
 \]

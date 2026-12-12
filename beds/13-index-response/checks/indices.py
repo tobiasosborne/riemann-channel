@@ -97,6 +97,32 @@ def pullback_sample(v, n):
     return (samples(x) @ samples(y).T) * b/(phi(b)*sqrt(p))
 
 
+def count_layers(b, steps):
+    """Solve (17) on the denominator indices using just gcd for the cut.
+
+    All paths a -> a*n in (10) have the same block pullback l -> n*l.
+    Compute their coefficient first, then apply (14) for that pullback.
+    """
+    ds = divisors(b)
+    weights = np.zeros(7, complex)
+    for w in range(b):
+        m = np.eye(len(ds), dtype=complex)
+        dm = np.zeros_like(m)
+        edges = []
+        for i, a in enumerate(ds):
+            for j, d in enumerate(ds):
+                n, remainder = divmod(d, a)
+                if remainder or not 1 < n < 7 or gcd(n, d*w//gcd(b, d*w)) != 1:
+                    continue
+                edges.append((i, j, n))
+                m[i, j] = CHI[n % 5]
+                dm[i, j] = m[i, j]*log(n)
+        response = np.linalg.solve(m.T, dm.T).T
+        for i, j, n in edges:
+            weights[n] += response[i, j]
+    return sum(weights[n]*steps[n] for n in range(2, 7))/(b*len(ds))
+
+
 def check(b, p):
     v = Level(b, p)
     maps = {n: map_labels(v, n) for n in range(1, 8)}
@@ -107,6 +133,8 @@ def check(b, p):
     for w, count in counts.items():
         got, _, _ = response(v, flag(v, maps, w))
         cut += (count/b)*got
+    samples = {n: pullback_sample(v, n) for n in range(1, 8)}
+    assert maximum(count_layers(b, samples)-cut) < 1e-12
     cells = {}
     h = b/sqrt(p)
     delta = 1526*h/(1-14*h)
@@ -114,7 +142,7 @@ def check(b, p):
     for n in range(1, 8):
         q = (v.J.getH() @ ops[n] @ v.J).toarray()
         alpha = np.mean(b % (n*np.unique(v.a)) == 0)
-        assert maximum(q - alpha*pullback_sample(v, n)) < 1e-12
+        assert maximum(q - alpha*samples[n]) < 1e-12
         cells[n] = np.linalg.solve(v.H, q)
     assert norm(cells[5]) > 0
     e22 = cells[2] @ cells[2] - cells[4]
@@ -140,7 +168,7 @@ def check(b, p):
     for n in range(1, 8):
         target = scorer["transfer"](n, 6, 42)
         alpha = np.mean(b % (n*np.unique(v.a)) == 0)
-        assert maximum(pullback_sample(v, n)-target) <= 42*h
+        assert maximum(samples[n]-target) <= 42*h
         assert norm(cells[n]-alpha*target) <= alpha*delta + 1e-12
         for m in range(1, 8):
             error = cells[n] @ cells[m]-cells[min(7, n*m)]
@@ -174,6 +202,8 @@ def fine(p):
     ds = np.array(divisors(b))
     t = {n: np.linalg.solve(steps[1], steps[n])*np.mean(b % (n*ds) == 0) for n in range(1, 7)}
     vals = [norm(t[2]@t[2]-t[4]), norm(t[2]@t[3]-t[6]), norm(t[3]@t[2]-t[6]), norm(t[5])]
+    real = background()
+    vals.append(maximum(scaled(count_layers(b, steps)-np.triu(real-integral(b, real), 1))))
     print(f"{p:16} {sqrt(p)/b:10.1f}", *(f"{v:12.9f}" for v in vals))
     return vals
 
@@ -188,9 +218,9 @@ if __name__ == "__main__":
     print("PASS  independent pullback sums and repeated-compression identity within 1e-12")
     print("PASS  bounds on the commutator, transfer, composition and cut vs integral")
     print("B=60 fixed, finer meshes by direct summation")
-    print("               P        1/h          2,2          2,3          3,2      norm T5")
+    print("               P        1/h          2,2          2,3          3,2      norm T5    cut vs S2")
     for prime in [3686401, 58986001, 943718401, 15099519601, 241591939201,
                   3865470609601, 61847529105601]:
         final = fine(prime)
-    assert maximum(np.array(final)-[1/18, 0, 0, 1/(2*sqrt(5))]) < 0.0001
+    assert maximum(np.array(final)-[1/18, 0, 0, 1/(2*sqrt(5)), 0]) < 0.0001
     print("PASS  finest mesh vs the fixed-B limits within 0.0001")

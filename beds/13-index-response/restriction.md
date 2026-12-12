@@ -79,6 +79,16 @@ restriction to a sublattice on each translated block lattice. The
 translation of origins is essential. We do not assert literal restriction
 of the full unit-supported function on \(A_{an}\).
 
+There is a characterization independent of packets. In generator
+coordinates let \(S\) shift a function by \((Sf)(l)=f(l-1)\).
+On a pair of recentered lattices, before windowing, the unique pullback
+\(R\) preserving evaluation at 0 and satisfying \(RS^{ns}=S^sR\)
+for all integers \(s\) is \(Rf(l)=f(nl)\). Evaluate the identity at
+0 with \(s=-l\). These shifts are translations by the same element
+of \(L_a\) in the two coordinates. In the actual window the identity
+applies wherever both shifts stay inside. This explains the choice
+of incidence in (10) without using a choice of cell basis.
+
 ## 2. Action on the actual lifted vectors
 
 Let \(t'=t_{an,c,nl,\epsilon}\), \(t=t_{a,c,l,\epsilon}\) over the
