@@ -51,8 +51,14 @@ def columns(b, p, scales, value_at_two):
             labels = n*pow(a, -1, p) % p
             assert not np.any(row[labels])
             row[labels] = factor * sqrt(r) * chi[n % 5] / n
-    assert not np.any(cols[0] * cols[1]) and not np.any(cols[0] * cols[2])
-    assert np.vdot(cols[1], cols[2]).real > 0
+    # Check the unvaried metric including the common numerator range on 23.
+    original = cols.conj() @ cols.T
+    for i, r in enumerate(scales):
+        for j, s in enumerate(scales):
+            low, high = isqrt(max(r, s)**2*p), isqrt(4*min(r, s)**2*p)
+            shared = sum(1/n**2 for n in range(low+1, high+1) if gcd(n, b) == 1)
+            assert abs(original[i, j] - sqrt(r*s*p)*b/units*shared) < 1e-12
+    assert original[0, 1] == original[0, 2] == 0 and original[1, 2].real > 0
     return cols
 
 
@@ -209,6 +215,7 @@ def check_finite():
             print(f"{b:2} {p:7} {rho:4} {eigen:10.6f} {z.real:10.6f} {z.imag:+10.6f} "
                   f"{entry_errors[-1]:17.6f} {loop_errors[-1]:12.6f}")
     assert max(conjugate_errors) < 2e-11
+    print("PASS  unvaried entries vs shared numerator sums within 1e-12")
     print("PASS  polarization vs direct entries and character conjugation within 2e-11")
     print(f"Maximum common-doubling loop difference {max(doubling_errors):.6f}")
     print(f"Maximum errors vs (9)  entries {max(entry_errors):.6f}  loops {max(loop_errors):.6f}")

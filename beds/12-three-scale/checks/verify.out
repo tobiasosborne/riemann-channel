@@ -13,6 +13,7 @@ Small congruent levels, nine real measurements per triple
 30 1843201    2   0.370491   0.007700  +0.001941          0.017647     0.000333
 60 3686401    1   0.384552   0.005996  -0.000795          0.128428     0.002901
 60 3686401    2   0.366085   0.007553  -0.000291          0.075591     0.001280
+PASS  unvaried entries vs shared numerator sums within 1e-12
 PASS  polarization vs direct entries and character conjugation within 2e-11
 Maximum common-doubling loop difference 0.001637
 Maximum errors vs (9)  entries 0.128428  loops 0.002901

@@ -63,8 +63,8 @@ common factor \(P^{1/4}/(C_P\sqrt{2M\mu})\), with
 \(\chi(n)\sqrt{\rho r}\,C_P/n\) on their supports. They are algebraic
 integers, so the resulting representatives belong to \(I\). Only the
 complex span is used for metric measurements. Every integer cell resolution
-\(N\ge1\) gives the same function and column, including on the common cell
-of packets 2 and 3 for \(\rho=1\).
+\(N\ge1\) gives the same function and column, including on the shared
+interval of packets 2 and 3 for \(\rho=1\).
 
 **Variation.** On each \(Z(1/B)\)-eigenvalue take the log of \(\sqrt P\)
 times the order of the nearest \(B^2\)-th root times the angular distance
@@ -104,7 +104,7 @@ use the function
  \varphi_p(y)=(1-p^{-1})^{-1/2}\mathbf1_{\mathbb Z_p^\times}(y)\chi_p(y)
 \]
 with \(\chi_5=\chi\) on units and the other unit characters trivial.
-The finite coordinates are constant modulo \(B\prod\mathbb Z_p\) on
+The function is constant in the finite coordinates modulo \(B\prod\mathbb Z_p\) on
 \(B^{-1}\prod\mathbb Z_p\). At most one divisor is selected by the
 valuations there. For \(x_p=j/B\), the condition is precisely
 \(j=(B/a)n\), \((n,B)=1\).
@@ -147,8 +147,16 @@ cancellation of the real and finite dilation factors. Thus
  T=\begin{pmatrix}1/2&0&0\\0&1/2&u\\0&u&1/2\end{pmatrix},
  \quad u=\sqrt6/12.                                                \tag{4}
 \]
-In fact slots 12 and 13 are exactly zero there, and slot 23 is real,
-from the common labels on \([3\rho,4\rho)\).
+More explicitly, equal labels force the same divisor and numerator.
+The \(M\) choices of divisor and two choices of sign give exactly
+\[
+ H_R^{(\rho)}(0)_{rs}=\frac{\rho\sqrt{rsP}}{\mu}
+ \sum_{\substack{\rho\max(r,s)\sqrt P\le n<2\rho\min(r,s)\sqrt P\\(n,B)=1}}
+      \frac1{n^2}.
+\]
+Thus slots 12 and 13 vanish exactly. Slot 23 comes from the common
+labels on \([3\rho,4\rho)\) and is real and positive on the records
+by (4) and \(8Bh<E<10^{-6}\).
 
 ## 3. Finite coordinates and the order correction
 
@@ -193,7 +201,7 @@ the log coefficient is \(-p^{-j/2}\log p\).
 valuation \(1/(p-1)\) when the numerator is zero modulo \(p^{2m_p}\).
 Thus restoring the actual height adds
 \[
- \sum_p\frac{\log p}{p-1}\mathbf1_{p^{m_p}\mathbb Z_p}(y_p).
+ \sum_{p\in S}\frac{\log p}{p-1}\mathbf1_{p^{m_p}\mathbb Z_p}(y_p).
 \]
 It vanishes in position, and in frequency at 5. For \(p\ne5\) the
 frequency functions on that ball are \(p^{i/2}\sqrt{d_p}\) for
@@ -209,8 +217,9 @@ In particular its same-index contribution summed over places is
 \]
 It would be incorrect to add only \(C_k I\) on this triple.
 
-**Directed shifts.** For \(j>0\) with \(n=p^j\), changing \(a\) to \(an\)
-in the second slot contributes the phase \(\chi(n)\) and the real factor
+**Directed shifts.** For \(p\in S\setminus\{5\}\), \(j>0\) and \(n=p^j\),
+changing \(a\) to \(an\) in the second slot contributes the phase
+\(\chi(n)\) and the real factor
 \[
  \sqrt n\,B_n(r,s),\qquad
  B_n(r,s)=\int_0^\infty f_{\rho r}(x) f_{\rho s}(nx)\,dx
@@ -260,12 +269,12 @@ following real symmetric form \(R\). Put
 \]
 Let \(Q(a,b)\) be the value of \(R\) on \(x^{-1}\mathbf1_{[a,b)}\)
 paired with itself for \(0<a<b\), with the odd extension as in (1).
-Set \(Q(b,a)=Q(a,b)\), \(Q(a,a)=0\). For \(A=1/a,\ D=1/b\),
+Set \(Q(b,a)=Q(a,b)\), \(Q(a,a)=0\). For \(A=1/a\ge D=1/b\),
 \[
- \begin{split}
+ \begin{aligned}
  Q(a,b)={}&(A-D)c_0+L(A)-L(D)-L(A-D)\\
-          &+\tfrac12\{L(2A)+L(2D)-2L(A+D)\}.                      \tag{7}
- \end{split}
+          &+\tfrac12\{L(2A)+L(2D)-2L(A+D)\}.
+ \end{aligned}                                                      \tag{7}
 \]
 
 Indeed use the regularized Fourier kernel of

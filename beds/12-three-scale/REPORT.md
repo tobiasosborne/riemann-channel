@@ -54,7 +54,7 @@ image by \(\widetilde G_R^{(\rho)}\), and set
 \]
 Let \(K_k\) be the explicit comparison matrix in
 [entries (9)](entries.md#5-evaluated-entries), and \(K_\infty\) its
-limit. Our bounds are
+limit. With \(W_\infty=W(K_\infty)\) our bounds are
 \[
  \boxed{\begin{aligned}
  |W_R^{(\rho)}-W(K_k)|&\le5E,\\
@@ -112,7 +112,7 @@ we have
  0\le1-w\le3/(4k+1).
 \]
 Indeed \(\sum_{p=2,3,7,11,9239}(\log p)/(p-1)<2\), and the losses in
-(6) are at most \((j+1/(p-1))/\ell_p\). With the entrywise error \(E\)
+entries (6) are at most \((j+1/(p-1))/\ell_p\). With the entrywise error \(E\)
 of [entries (3)](entries.md#2-uniform-comparison-for-both-triples), this
 gives the following single box for the measured matrices, \(K_k\) and
 \(K_\infty\). Write their entries in the form
@@ -156,7 +156,7 @@ applies after conjugation.
 
 ### Error of the loop
 
-In (9), put \(L_p=\log p\). Since \(\ell_2\ge3(k+1)\), the absolute
+In entries (9), put \(L_p=\log p\). Since \(\ell_2\ge3(k+1)\), the absolute
 entry errors of \(K_k\) from \(K_\infty\), multiplied by \(k+1\), are
 bounded on the three edges by
 \[
@@ -178,7 +178,7 @@ Combining with the sampling error proves (1).
 ## 3. Controls and normalization
 
 **Character.** At the very same level, changing \(\chi\) to \(\bar\chi\)
-conjugates every coefficient of (1) in the translate basis because the
+conjugates every coefficient of entries (1) in the translate basis because the
 envelopes are real. In [entries (2)](entries.md#1-exact-measurement),
 \(F\bar u(t)=\overline{Fu(-t)}\) and \(A(-t)=A(t)\). Thus the entire
 derived matrix and its loop conjugate exactly. No real structure on
@@ -190,14 +190,15 @@ normalized common real dilation. The same \(C_k,t,v_3,w\) therefore
 apply to both triples, even at finite \(k\). At the actual prime level
 the intervals sample different sets of unit numerators. Multiplying
 a numerator by 2 even takes it outside the unit set since \(2\mid B\).
-There is no exact such relabeling in (1). The difference that can remain
+There is no exact such relabeling in the encoding. The difference that can remain
 in the two loops is bounded by \(10E\), independently of the divisor
 and finite-order errors.
 
 **Scalar normalization.** Constant nonzero rescalings of the individual
-columns cancel from \(W\). A scalar depending on the deformation
+columns by \(c_1,c_2,c_3\) multiply the numerator and denominator of
+\(W\) by the same \(|c_1 c_2 c_3|^2\). A scalar depending on the deformation
 parameter has a different effect, as in [Bed 11, §4.1](../11-doubling/REPORT.md#41-what-survives-a-scalar-change-of-metric).
-Write \(H_R(z)\) for the unvaried family in [entries §1](entries.md#1-exact-measurement).
+Write \(H_R(z)\) for the metric family in [entries §1](entries.md#1-exact-measurement).
 Replacing it by \(e^{2az}H_R(z)\) would add \(2aH_R(0)\) to the
 derivative. Exactly at finite level this changes the three diagonals
 and the real 23 entry, leaving 12 and 31 fixed. By entries (4), for
@@ -213,6 +214,18 @@ imaginary part between \(-0.002074\) and \(-0.002073\). The certificate
 checks these inequalities separately. In particular positivity alone
 cannot select the sign. We use **\(a=0\)** as fixed in Bed 11 throughout
 the test, with no adjustment based on its result.
+
+The scalar-invariant response of Bed 11 §4.1 also extends to the
+overlapping pair. A positive common scalar cancels before differentiation
+in the following expression. By entries (4), (9) and the quotient rule,
+\[
+ \left.\frac{d}{dz}\right|_{0}
+ \frac{H_R(z)_{rs}}{\sqrt{H_R(z)_{rr} H_R(z)_{ss}}}
+ \longrightarrow 2(z_{rs}-2d T_{rs}).
+\]
+The subtraction inside the parentheses is \(2du\) on edge 23 and zero
+on 12 and 31. This is a separate diagnostic. The loop in (1) uses the
+derivatives of the original entries.
 
 ## 4. Rational certificate
 
@@ -243,17 +256,17 @@ OPENBLAS_NUM_THREADS=1 python3 -B beds/12-three-scale/checks/finite.py
 [The check](checks/finite.py) and [saved results](checks/verify.out)
 separate four comparisons.
 
-1. For three small congruent prime examples, the script builds (1) and
+1. For three small congruent prime examples, the script builds the columns in entries (1) and
    rounds the actual eigenangles to the nearest roots by integer arithmetic.
    It uses the two terms in entries (2) to measure the three diagonals and
    the six squared norms for \(v_i+v_j,\ v_i+i v_j\) on the directed edges.
-   In particular the latter norm is \(G_{ii}+G_{jj}-2\Im G_{ij}\).
+   In particular the latter squared norm is \(G_{ii}+G_{jj}-2\Im G_{ij}\).
    The recovered entries agree with direct pairing within \(2\cdot10^{-11}\).
    Both controls are measured afresh. Conjugation agrees within the same
    tolerance. The largest common-doubling loop difference is about \(0.001637\).
 2. The script integrates (S2) at six small moduli using **all** \(B^2\)
-   residues, their cyclic Fourier transform, the log of the subgroup
-   orders and the ordinary real overlaps. It computes the real place by
+   residues, their cyclic Fourier transform, the residue heights
+   \(\log(B/\gcd(\lambda,B^2))\) and the ordinary real overlaps. It computes the real place by
    quadrature in log coordinates from Bed 07 (10). This avoids the
    local coefficients (5)–(6) and interval calculation (7)–(8) in the
    independent evaluation. The maximum absolute entry discrepancy from
