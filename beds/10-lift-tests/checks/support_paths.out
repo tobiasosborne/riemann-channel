@@ -1,0 +1,10 @@
+levels (40151, 16071901, 16068401, 923094901)  signed target rows 1689328
+  direct vs via13  terminal 0.70035729  positive upper bound 3.25822311
+  direct vs via17  terminal 1.03104123  positive upper bound 4.79664077
+  via13  vs via17  terminal 1.09693330  positive upper bound 5.10318583
+levels (640151, 256035001, 256328551, 14410537051)  signed target rows 6674672
+  direct vs via13  terminal 0.40003841  positive upper bound 1.97568865
+  direct vs via17  terminal 0.50818213  positive upper bound 2.50978317
+  via13  vs via17  terminal 0.57834629  positive upper bound 2.85630620
+PASS  both orders, all marked rows, zero extension and telescoping masses
+PASS  relative amplitude loss without density correction 0.0679172351
