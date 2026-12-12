@@ -88,12 +88,12 @@ recursion. The bounds on the growth give uniformly in the length
 For \(n\ge1\) the extra normalized 2-diagonal weight is at most
 \((\log 2)d/d_n\) by geometric summation. The other prime sides
 are full. Thus [Bed 14 (7)](../14-dilation-metric/theorem.md#2-restricting-the-divisor-sum-in-the-proof)
-on (19) gives the following limits in ordinary input coordinates:
+on (19) gives, in ordinary input coordinates,
 \[
  \begin{array}{c|c|c}
    &\text{ordinary Gram}&\text{signed Gram}\\ \hline
- (T_\pi X,T_\pi Z)& I\oplus I+o(1)&
-               G\oplus G_{\ne2}+o(1)
+ (T_\pi X,T_\pi Z)& (I\oplus I)+o(1)&
+               (G\oplus G_{\ne2})+o(1)
  \end{array}
  \qquad
  G_{\ne2}=R-(\log3)(\chi(3)B_3+\overline{\chi(3)}B_3^*).

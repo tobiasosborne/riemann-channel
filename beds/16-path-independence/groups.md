@@ -83,12 +83,11 @@ is \(f(y_0)\) or zero by (2)–(3). Extend this list as a function
 offset prescribed by the final residue and with clipping to \(W\).
 This uses modulus \(c_i=a_{r_i}B_{r_i}\), dividing every later
 block modulus and \(a_n B_n\), since all later depths are larger.
-In particular \(c_i\mid c_{i+1}\). Put \(F_0=f\) for the initial
+Thus \(c_i\mid c_{i+1}\) for \(i+1<h\). Put \(F_0=f\) for the initial
 profile in this proof only. All four BV and integral bounds on
 \(F_i\) are at most
 \[
- V_i=8C(1+v)^2 P_{r_i},\qquad V_0=8C(1+v)^2
- \quad\text{(use the latter for \(F_0\))}.
+ V_i=8C(1+v)^2 P_{r_i}\quad(1\le i<h),\qquad V_0=8C(1+v)^2.
 \]
 Indeed values are bounded by \(C\) and there are at most
 \(v\sqrt{P_{r_i}}+2\) blocks meeting \(W\) in any one residue.

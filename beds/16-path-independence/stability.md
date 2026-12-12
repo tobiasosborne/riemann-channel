@@ -169,6 +169,17 @@ one direct block. For the difference exactly one term survives at
 each counted disagreement, with either sign. Sum squares and use
 (12) to finish (11).
 
+The **necessary** conditions extend to all strictly depth-increasing
+paths, even with arbitrary changes of prime. Indeed apply masked
+[packets (8)](packets.md) directly to the same \(w\). The actual
+output equals \(\sqrt{M_0}J_{n,\gamma_\pi^{-1}(a)} f\) up to
+graph error \(\sqrt{M_0}\,e(\pi)\). This tends uniformly to zero
+since \(M_0=(4k_0+1)(k_0+1)^5\). For two routes use the symmetric
+difference of the two preimages with their respective signs.
+Thus the lower bounds persist with an additive \(o(1)\), by exact
+ordinary orthogonality of the masks. The upper bounds of (11)
+still use prime separation.
+
 ## Bounded products and bounded products of norms
 
 For one exponent side the ratio of the maximum copy count to

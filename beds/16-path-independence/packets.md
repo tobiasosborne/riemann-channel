@@ -118,7 +118,7 @@ is zero. All four bounds of Bed 15 height are at most \(A_0\) for
 both \(H_j\) and \(F_n-f\), including the absolute integrals with
 weights \(1,y\). In particular \(\|H_j\|_2\le A_0\sqrt{\delta_j}\).
 
-Here is the useful form of the full derivative estimate:
+Keeping the endpoint quadrature cost separate gives
 \[
  \begin{split}
  \mathcal N_n(T_\pi J_0 f-J_n f)\le A_0\bigg[&

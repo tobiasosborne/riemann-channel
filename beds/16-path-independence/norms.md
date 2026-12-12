@@ -81,7 +81,7 @@ Suppose there were a sequence with \(k\to\infty,\ k'>k\) and
 operator norms bounded above by \(1+o(1)\). Pass to subsequences
 as follows.
 
-* First suppose \(k'/k\to\infty\). Put \(d=4k+1\) and use
+* First suppose \(k'/k\to\infty\). Put \(d=4k+1,\ d'=4k'+1\) and use
   \[
     w=\sqrt{d/2}\big(J_{i_2=d-1}f_c+iJ_{i_2=0}U_2 f_c\big).
   \]
