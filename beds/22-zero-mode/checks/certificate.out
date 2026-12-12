@@ -1,0 +1,25 @@
+q=1, N=6, 36 cells, fixed base 18480*9239
+  minimum eigenvalue in .0032866411 .0032866412
+  752 < (k+1) eta < 756.51 and (k+1) error > -G/10
+  eta < 1 iff k >= 752, positive for all k >= 28
+  if k=28, measured
+  minimum eigenvalue in .0224409540 .0224409541
+q=1, N=8, 48 cells, fixed base 18480*9239
+  minimum eigenvalue in .0021298352 .0021298353
+  1123 < (k+1) eta < 1129.38 and (k+1) error > -G/10
+  eta < 1 iff k >= 1123, positive for all k >= 28
+  if k=28, measured
+  minimum eigenvalue in .0186641309 .0186641310
+q=7, N=6, 36 cells, fixed base 18480*9239
+  minimum eigenvalue in .0120940943 .0120940944
+  94 < (k+1) eta < 95.36 and (k+1) error > -G/10
+  eta < 1 iff k >= 94, positive for all k >= 28
+  if k=28, measured
+  minimum eigenvalue in .0515917116 .0515917117
+q=7, N=8, 48 cells, fixed base 18480*9239
+  minimum eigenvalue in .0086880787 .0086880788
+  131 < (k+1) eta < 133.02 and (k+1) error > -G/10
+  eta < 1 iff k >= 131, positive for all k >= 28
+  if k=28, measured
+  minimum eigenvalue in .0482812061 .0482812062
+PASS  rational cell certificates, negative bare zeta directions and quadrature comparison

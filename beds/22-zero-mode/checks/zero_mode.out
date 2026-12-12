@@ -1,0 +1,9 @@
+P=20837251, window H=65.19678, correction norm 73.5808420
+  q=1  entry (1,1) 0.6931771005  maximum error 1.657e-04
+  q=5  entry (1,1) 0.0000001630  maximum error 1.630e-07
+  q=7  entry (1,1) 0.0000000000  maximum error 8.489e-09
+P=122507351, window H=65.19678, correction norm 73.6560289
+  q=1  entry (1,1) 0.6930077075  maximum error 1.395e-04
+  q=5  entry (1,1) 0.0000000061  maximum error 1.584e-08
+  q=7  entry (1,1) 0.0000000044  maximum error 1.627e-08
+PASS  independent angles, both signs, full window, zero mode and norm derivative
