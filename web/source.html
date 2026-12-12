@@ -1,0 +1,120 @@
+<header id="top">
+  <div class="mast"><a class="word" href="#top">[[mark]] Riemann Channel</a>
+    <nav aria-label="Essay sections"><a href="#overlap">Overlap</a><a href="#clock">Clock</a><a href="#phase">Phase</a><a href="#twist">Twist</a><a href="#read">Reading</a></nav>
+    <a class="repo" href="[[repo]]">GitHub ↗</a></div>
+  <div class="opening">
+    <div class="title">
+      <div class="caps issue">An interactive essay  /  December 2026</div>
+      <h1>Riemann<br><i>Channel</i></h1>
+      <p class="deck">Can a change of scale tell us where the zeros of an <i>L</i>-function lie?</p>
+      <p class="intro">Begin with two waves on the line. Double the scale of one and they cease to overlap. Change how you measure them, and a signal appears.</p>
+      <a class="start" href="#overlap">Move the first wave <span>↓</span></a>
+    </div>
+    <figure class="instrument">
+      <div id="wheel" title="Choose any point on the circumference to follow its orbit">[[wheel]]</div>
+      <div class="controls"><div id="multipliers" class="choices" role="group" aria-label="Multiplier"><button data-v="2" aria-pressed="true">× 2</button><button data-v="3">× 3</button><button data-v="4">× 4</button><button data-v="5">× 5</button><button data-v="6">× 6</button><button data-v="13">× 13</button></div><button id="step">Step →</button></div>
+      <div class="ruler"><span id="orbittext" aria-live="polite"></span><button class="plain" id="reset">Reset</button></div>
+    </figure>
+  </div>
+  <div class="platekey"><span class="caps">Frontispiece &nbsp; / &nbsp; 257 labels</span><p>The <span class="blue">blue chords</span> multiply each label by the chosen number, wrapping around at 257. The <span class="red">red path</span> follows one orbit for up to 16 steps. Touch the rim to change its starting point. This finite permutation illustrates the label arithmetic. The clock below uses a different, truncated action.</p></div>
+</header>
+
+<main>
+<section id="overlap">
+  <div class="rail"><span class="num">01</span><div class="caps">The experiment</div></div>
+  <div class="copy">
+    <h2>When the waves part</h2>
+    <p class="lead">Place a wave of height \(1/x\) between 1 and 2. Move a copy to the interval from \(r\) to \(2r\). The copy gets shorter as it gets wider, so its ordinary squared length stays fixed.</p>
+    <p>At doubling, the two intervals just touch. The ordinary overlap is zero. But a prime can shift one wave back into the other. In log position, multiplying by 2 is a translation through \(\log 2\).</p>
+  </div>
+  <div class="aside">The arithmetic measurement combines a real integral with shifts by logarithms of prime powers. A character assigns a phase to each shift. Start with the one that sends 2 to <i>i</i>.<br>[[bed:09-dilation/dilation.md|The formula ↗]]</div>
+  <figure class="wide lab">
+    <div>
+      <div id="packets">[[packets]]</div>
+      <label class="scale" for="ratio"><span>Scale <i>r</i></span><input id="ratio" type="range" min="0" max="1200" value="400"><output id="rvalue" for="ratio">2.0000</output></label>
+      <div class="controls"><span>Jump to</span><div id="snaps" class="choices" role="group" aria-label="Scale presets"><button data-v="0">1</button><button data-v="200">3/2</button><button data-v="400">2</button><button data-v="800">3</button><button data-v="1200">4</button></div></div>
+      <div id="overlaps">[[overlap]]</div>
+      <figcaption class="key"><span class="dashed">Ordinary</span><span class="blue">Real part</span><span class="red">Imaginary part</span></figcaption>
+    </div>
+    <div class="measure">
+      <h3>Choose a character</h3>
+      <div id="sector" class="choices" role="group" aria-label="Character"><button data-v="5">5, +i</button><button data-v="-5">5, −i</button><button data-v="7">7</button><button data-v="1">ζ</button></div>
+      <p class="hint" id="note"></p>
+      <span class="caps">Normalized magnitude</span>
+      <div class="big" id="magnitude"></div>
+      <dl class="rows" id="readout"></dl>
+      <details><summary>What adds up to this?</summary>
+        <p>Before normalization, the two parts of the arithmetic reading are</p><table><thead><tr><th>Term</th><th>Real</th><th>Imag.</th></tr></thead><tbody id="terms"></tbody></table>
+        <p>Divide their complex sum by the diagonal reading. A blank shift has zero weight or falls outside the overlap window.</p>
+      </details>
+    </div>
+    <figcaption class="legend"><b>1</b> Each curve is divided by its own value at scale one. The 1,201 positions per sector come from numerical quadrature of the limiting arithmetic formula. The conjugate character reflects the imaginary part. [[bed:10-lift-tests/checks/targets.out|Check the anchors ↗]]</figcaption>
+  </figure>
+</section>
+<section id="clock">
+  <div class="rail"><span class="num">02</span><div class="caps">The spectrum</div></div>
+  <div class="copy">
+    <h2>A clock from two primes</h2>
+    <p class="lead">Eight doublings take you to 256. Five triplings take you to 243. Going forward by one route and back by the other makes a small tick.</p>
+    <p>Closer pairs of powers give finer ticks. Move a smooth wave, retain the input and output of each step, and measure how they overlap. A finite Hermitian matrix built from those readings supplies the energies.</p>
+    <p>The six positions below were computed <em>before</em> comparing them with sign changes of the phase-corrected Dirichlet function modulo 5. Try a coarser clock. The discrepancies are easiest to see in the last column.</p>
+  </div>
+  <div class="aside">The raw step eventually runs off the finite array. Its eigenvalues are all zero. The measured overlaps of the moving wave carry the useful information.<br>[[bed:18-rational-clock/spectrum.md|Read the construction ↗]]</div>
+  <figure class="wide lab">
+    <div><div class="controls"><span>States</span><div class="choices" id="size" role="group" aria-label="Clock size"><button data-v="0">41</button><button data-v="1">91</button><button data-v="2">193</button><button data-v="3">451</button></div></div>
+    <div id="spectrum">[[eigen]]</div>
+    <table class="numbers"><thead><tr><th>Energy</th><th>Reference</th><th>Absolute error</th></tr></thead><tbody id="energies"></tbody></table></div>
+    <div class="measure"><span class="caps">Largest of six errors</span><div class="big" id="error"></div><dl class="rows" id="ticks"></dl>
+      <p class="hint">All four runs use the complete arithmetic integral in place of sampling an automorphic chain. The proof of convergence uses the generalized Riemann hypothesis (GRH) for the chosen character.</p>
+    </div>
+    <figcaption class="legend"><b>2</b> The open circles mark the reference ordinates. Each distinct ordinate has one energy direction in the limiting space. The order of a zero is carried by its weight. [[bed:18-rational-clock/checks/spectrum.out|Original run ↗]]</figcaption>
+  </figure>
+</section>
+<section id="phase">
+  <div class="rail"><span class="num">03</span><div class="caps">The launch</div></div>
+  <div class="copy">
+    <h2>The missing fifty</h2>
+    <p class="lead">A wave is prepared on many copies, one for each denominator. Can a test of neighboring copies tell whether the whole wave is in phase?</p>
+    <p>Give consecutive layers equal amplitudes and let the phase wind once around the circle. Make the layers finer. Neighbors agree more and more closely, but the mean of all the arrows is exactly zero.</p>
+    <p>The coherent measurement reads the squared length of that mean. In the zeta sector it controls two terms at the poles. Losing them costs exactly 50 on one specially chosen theta wave in the limit.</p>
+  </div>
+  <div class="aside">The local shift loses its bottom input. Even the flat state has error \(1/\sqrt N\) at finite depth. The last red segment ends at the vector average, starting from the centre.<br>[[bed:28-coherent-pole/geometry.md|Derive the test ↗]]</div>
+  <figure class="wide lab">
+    <div>
+      <div id="phases">[[phases]]</div>
+      <label for="winding" class="scale">Turns<input id="winding" type="range" min="0" max="100" value="100"><output id="turns" for="winding"></output></label>
+      <div class="controls"><span>Layers</span><div class="choices" id="layers" role="group" aria-label="Number of layers"><button data-v="8">8</button><button data-v="32">32</button><button data-v="64">64</button><button data-v="256">256</button><button data-v="1024">1,024</button></div></div>
+    </div>
+    <div class="measure"><span class="caps">Pole contribution lost</span><div class="big" id="penalty"></div><dl class="rows" id="phaseValues"></dl><p class="hint">At zero turns the copies agree. At one turn the arrows cancel. The pole loss shown here is one contribution to the signed test, which also includes a scalar and prime terms.</p></div>
+    <figcaption class="legend"><b>3</b> The finite shift error and mean are computed directly. The pole loss uses the full theta wave. In a separate synthetic test with 1,048,576 layers, a compact approximation gave a reading of −49.99985 for one turn and +0.00015 for the flat control. [[bed:28-coherent-pole/checks/coherence.out|Direct calculation ↗]]</figcaption>
+  </figure>
+</section>
+<section id="twist">
+  <div class="rail"><span class="num">04</span><div class="caps">The counterexample</div></div>
+  <div class="copy">
+    <h2>A hidden conductor</h2>
+    <p class="lead">Suppose you test three sectors, at conductors 1, 5 and 7. All three are positive and all three have discrete spectra. Have you found the right clock?</p>
+    <p>Mix in a quadratic character modulo 13. At every tested conductor the mixture can still look like a pair of ordinary discrete clocks. At the quartic character modulo 13 itself, the extra conductor charge has nowhere to go. It leaves continuous spectral weight.</p>
+  </div>
+  <div class="aside">This example assumes GRH for the constituent characters and allows scalar drift. The hidden prime is chosen after the list of tests.<br>[[bed:28-coherent-pole/twist.md|The construction ↗]]</div>
+  <figure class="wide lab">
+    <div>
+    <label class="scale" for="share">Mixture<input id="share" type="range" min="0" max="100" value="25"><output id="fraction" for="share"></output></label>
+    <table><thead><tr><th>Conductor</th><th>After twisting</th><th>Residual</th></tr></thead><tbody id="twists"></tbody></table>
+    </div>
+    <div class="measure"><span class="caps">Extra scalar at 13</span><div class="big" id="drift"></div><p class="hint" id="twistText"></p></div>
+    <figcaption class="legend"><b>4</b> The scalar is the mixing fraction times log 13. The residual is what remains after paying for the change in conductor. At 13 both characters are nonprincipal of conductor 13.</figcaption>
+  </figure>
+  <div class="copy coda"><p>That leaves a question the finite experiment cannot answer.</p><blockquote>Would the same measurement pass at <em>every</em> conductor?</blockquote></div>
+</section>
+<section id="read">
+  <div class="rail"><span class="num">§</span><div class="caps">Sources</div></div>
+  <div class="copy">
+  <h2>Read further</h2>
+  <div class="books"><a href="[[summary]]">Illustrated summary <span>PDF ↓</span></a><a href="[[paper]]">The mathematical paper <span>PDF ↓</span></a><a href="[[guide]]">The research notebook <span>28 beds ↗</span></a><a href="[[checks]]">Reproduction notes <span>26 checks ↗</span></a></div>
+  <p class="credit">This is an account of AI-assisted research in the Riemann Channel repository. Geometric statements use specified upstream lifting results. The spectral identification takes GRH in the relevant sector as input. The numerical examples do not evaluate a full admissible chain.</p>
+  </div>
+  <div class="aside">The cover and every interactive figure are drawn from the formulas. Set in EB Garamond, Garamond Math and Inter. [[design]]</div>
+</section>
+</main>
+<footer><span class="word">[[mark]] Riemann Channel</span><a href="#top">Return to the first plate ↑</a></footer>

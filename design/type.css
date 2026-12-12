@@ -1,0 +1,30 @@
+@font-face{font-family:Book;src:url(FONT-roman) format("woff2");font-style:normal}
+@font-face{font-family:Book;src:url(FONT-italic) format("woff2");font-style:italic}
+@font-face{font-family:Labels;src:url(FONT-labels) format("woff2");font-weight:100 900}
+@font-face{font-family:Equations;src:url(FONT-math) format("woff2")}
+:root{--ink:#161c2a;--blue:#183f95;--red:#b5361b;--muted:#4d5460;--rule:#b4b6b2;--stock:#fcfaf4;--sans:Labels,Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--stock);color:var(--ink);font-family:Book,Georgia,serif;font-size:20px;line-height:1.425;font-feature-settings:"kern","liga";font-synthesis:none}
+body,figure,h1,h2,h3,h4,p,ol,ul,blockquote,table,dl,dd{margin:0}
+::selection{background:#d6def5;color:#111a33}
+strong,b,h1,h2,h3,h4,th{font-weight:400}
+a{color:inherit;text-decoration-line:underline;text-decoration-thickness:1px;text-decoration-color:#8b96af;text-underline-offset:.18em}
+a:hover{color:var(--blue);text-decoration-color:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text,.sans,.caps,figcaption,small,th,td,button,output,summary{font-family:var(--sans);font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum","tnum"}
+.caps{font-size:.55rem;letter-spacing:.13em;line-height:1.45;text-transform:uppercase}
+em,i{font-style:italic}
+.blue{color:var(--blue)}.red{color:var(--red)}
+math{font-family:Equations,math;font-size:1.02em;font-weight:400;font-style:normal;line-height:normal;letter-spacing:0;font-feature-settings:normal;text-transform:none;text-indent:0}
+math mtext{font-family:Book,serif}
+.mathline{margin:1em auto;text-align:center;line-height:1.4}
+.mathline math{display:block math}
+p+p{margin-top:.73em}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:.73em}
+th,td{text-align:right;border-top:1px solid var(--rule);padding:.56em .12em}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;text-align:center}
+.strip small{display:block;font-size:.7em;color:var(--muted)}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

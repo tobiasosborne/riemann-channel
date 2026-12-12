@@ -34,7 +34,7 @@ function wheel(n=2,start=7,step=0,detail=true) {
       g+=label(x,y+4,j,'middle',13,C.ink)
     }
   }
-  // Draw up to sixteen successive chords, ending at the chosen step's destination.
+  // Draw up to sixteen successive chords, starting at the chosen label.
   for(let i=0;i<Math.min(16,orb.length);i++){
     let j=orb[(step+i)%orb.length]
     g+=line(...circlePt(j),...circlePt(n*j),C.red,1.95)
