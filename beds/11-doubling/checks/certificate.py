@@ -29,6 +29,8 @@ def certify():
     lo, hi = Q(751656047478980, 10**15), Q(751656047478981, 10**15)
     assert lo**2 < sq_lo/d_hi**2 < sq_hi/d_lo**2 < hi**2
     print("PASS  0.751656047478980 < c < 0.751656047478981")
+    assert Q(5641468618, 10**10)**2 < 4*sq_lo < 4*sq_hi < Q(5641468619, 10**10)**2
+    print("PASS  0.5641468618 < normalized mixed response magnitude < 0.5641468619")
 
     # Upper and lower bounds on alpha, beta. For k>=28 the ratio (k+1)/(4k+1)
     # is at most 29/113. All inequalities are rational.

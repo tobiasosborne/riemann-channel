@@ -104,6 +104,28 @@ def weights(p, b):
     return weight
 
 
+def check_variation(cols, size, gram):
+    """Differentiate the actual finite metric numerically, before and after rescaling."""
+    original = cols.conj().T @ cols
+    predicted = gram[0, 1] / sqrt(original[0, 0].real * original[1, 1].real)
+
+    def metric(t, offset):
+        scale = np.exp(t * size / 2)[:, None]
+        fields = scale * ifft(scale * cols, axis=0, norm="ortho")
+        return np.exp(2 * offset * t) * (fields.conj().T @ fields)
+
+    def normalized(matrix):
+        return matrix[0, 1] / sqrt(matrix[0, 0].real * matrix[1, 1].real)
+
+    step = 1e-5
+    for offset in (0, 0.5):
+        plus, minus = metric(step, offset), metric(-step, offset)
+        derivative = (plus - minus) / (2 * step)
+        assert np.max(abs(derivative - (gram + 2 * offset * original))) < 1e-7
+        response = (normalized(plus) - normalized(minus)) / (2 * step)
+        assert abs(response - predicted) < 1e-7
+
+
 def measure(p, b, *, rounded=False):
     """Only finite characters, the two packet envelopes, the rotation and (3)."""
     assert prime(p) and (p - 1) % b**2 == 0 and b % 30 == 0 and b / sqrt(p) <= 1 / 16
@@ -146,6 +168,8 @@ def measure(p, b, *, rounded=False):
     rotated = ifft(cols, axis=0, norm="ortho")
     assert np.max(abs(rotated.conj().T @ rotated - cols.conj().T @ cols)) < 1e-10
     gram += rotated.conj().T @ (size[:, None] * rotated)
+    if not rounded and b == 30 and p == 236701:
+        check_variation(cols, size, gram)
     return gram
 
 
@@ -222,6 +246,7 @@ def main():
         print(f"{b:2} {p:7} {gram[0,0].real:10.6f} {gram[1,1].real:10.6f} "
               f"{gram[0,1].real:10.6f} {gram[0,1].imag:10.6f} {overlap(gram):10.6f} {error:11.6f}")
     print("PASS  coefficient sizes and added error in the rounded version")
+    print("PASS  metric derivatives and normalized mixed response at two scalar offsets")
     print("Formal exponent pattern of the records, analytic values before error (6)")
     print("   k      c from (10)   absolute error from limit")
     limit = overlap(reference({}))

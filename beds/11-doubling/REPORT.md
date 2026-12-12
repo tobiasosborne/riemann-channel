@@ -4,6 +4,8 @@
 
 This is a **derived Archimedean metric**. In the unchanged terminal norm the two columns constructed below are orthogonal. The heights, the rule for encoding a packet by unipotent characters, and the selection of four rows are specified choices. The chain does not come with a uniqueness assertion for them. The result uses the actual chain's level symmetry, central projection, nonvanishing and simultaneous integrality. It does not evaluate the individual Rallis eigenvalues. The paper proof uses the pinned declarations described in [the geometric argument](geometry.md).
 
+**What the overlap tests.** The limiting ratio depends on the scalar normalization of the *family* of metrics. The mixed derivative relative to the original column lengths gives a second prediction that survives this freedom. See [the normalization check](#41-what-survives-a-scalar-change-of-metric).
+
 ## 1. Prescription, before comparison
 
 Use \(q_0=18480\), \(d_0=9239\) (prime by trial division through 96). These satisfy the [parameter conditions](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/FieldsAndPlaces.lean#L58-L74). Take any admissible record with \(x\ge e\). There are such records at every sufficiently large integer \(x\) by [`eventually_exists_data`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/Existence.lean#L890-L906). Put
@@ -31,6 +33,8 @@ Here is an implementation on the columns. For the centered label \(n\) the eigen
              e^{-2\pi i n/B} e^{2\pi i n/(BP)} .
 \]
 The nearest \(B\)-th root reads off \(n\bmod B\) exactly. Keep the unit residues. For an explicit character projection, partition each of the positive and negative centered integers into consecutive blocks of length \(B\), possible since \(2B\mid P-1\). Multiplication by a unit \(u\) on the residues permutes each block. It is implemented there by \(X(n'-n)\) on the \(n\)-eigenspace, where \(n'\equiv un\pmod B\) in the block. On the span of the \(X(n)v\) these are integral basis permutations \(R_u\), also expressible using the spectral projections of \(Z\). Acting on the sum of the vectors with residue 1 by \(\sum_u\chi(u) R_u\) selects the \(\bar\chi\)-eigenspace for this pushforward action and gives coefficients \(\chi(n)\). Now apply the real envelope and the dilations in (1). The resulting rule is independent of how the complete residue blocks were grouped. It does not require a homomorphism from \(\mathbb F_P^\times\) given by reducing its representatives modulo 5.
+
+Here the permutations preserve the integer span of the displayed translates. We make no claim that the normalized character projectors preserve the full simultaneous lattice. Integrality of the packet representatives follows directly from the next formula.
 
 **Integral representatives.** Let \(C_P=\operatorname{lcm}(1,\ldots,(P-1)/2)\). For the two packets use the actual columns
 \[
@@ -193,6 +197,29 @@ For the second bound use \((|D_k|+C_k)/d<4/(k+1)\). In particular the limit is \
 \]
 by expanding the modulus and denominator. All record dependence in the main term is through \(k\). The unipotent character order, the finite size rule and the first variation are extra choices on the available lifted data. This proves existence for the variation option in test 1 only.
 
+### 4.1 What survives a scalar change of metric?
+
+Write \(H_R(t)\) for the two-by-two matrix inside the derivative in (4), including division by \(\|\Theta_\xi v\|^2\), with t the real deformation parameter. Put \(H=H_R(0)\), so \(H_R'(0)=\widetilde G\). For (1) the unvaried metric satisfies
+\[
+ H_{12}=0,\qquad |H_{rr}-1/2|\le 8Bh,\qquad h=B/\sqrt P .
+\]
+Disjoint labels give the first statement. For the second, the ordinary squared norm of (5) is \(1/2\) by disjoint valuation shells and cancellation of the real and finite dilation factors. In each residue class the variation of \(|g_\lambda|^2\) is at most 8. The rectangular rule of [the sampling lemma](sampling.md#2-a-sampling-lemma-with-a-growing-residue-quotient) costs at most \(8h\) per class, with \(B^2\) classes of mass \(1/B\) each.
+
+For any real a, replacing \(H_R(t)\) by \(e^{2at}H_R(t)\) leaves the unvaried form unchanged and sends its derivative to \(\widetilde G+2aH\). Thus the limiting diagonal becomes \(d+a\), while the mixed entry remains z. For \(a>|z|-d\) the limiting derivative is positive definite, and its normalized absolute overlap is \(|z|/(d+a)\). This ranges through \((0,1)\). Such a change would be a different prescription from the equal-unit rule (3). In particular, calibrating a on the desired overlap would empty that test of content.
+
+A more discriminating quantity, at the fixed logarithmic speed in (3)–(4), is the derivative of the **normalized original** pairing. Since \(H_{12}=0\),
+\[
+ \left.\frac{d}{dt}\right|_{0}
+ \frac{H_R(t)_{12}}{\sqrt{H_R(t)_{11}H_R(t)_{22}}}
+ =\frac{\widetilde G_{12}}{\sqrt{H_{11}H_{22}}}
+ \ \longrightarrow\ 2z .
+\]
+The normalized pairing cancels any positive common scalar function of t. The magnitude of this derivative also survives independent rephasing of the two states. Its prediction is \(2|z|=0.5641468618\ldots\). By (10) the complex error in the prescribed phases is at most
+\[
+ \frac{E+|D_k|+16|z|Bh}{1/2-8Bh}
+\]
+whenever \(8Bh<1/2\). This checks that the rotation produces a genuine mixed response even though the diagonal scale of the derivative is a choice. It does not establish uniqueness of the angular weights, the deformation speed or the packet encoding.
+
 ## 5. An integral version with smaller coefficients
 
 There is also a way to avoid the large common multiple in (2). In the same sum replace \(C_P/n\) by
@@ -223,4 +250,5 @@ python3 -B beds/11-doubling/checks/sources.py
   The differences tend to zero and so have positive and negative signs respectively.
 * [The rotation check](checks/rotation.py) tests (G2)–(G5) with actual four-row matrices and their permutations in a regular representation where the rotated seed leaves the initial span. It integrates (S2) independently using all \(B^2\) residues, the cyclic Fourier transform and real quadrature. This agrees with (10), using the corresponding exponents, within \(10^{-11}\) for \(B=30,60,90,150\).
 * The same script computes (1), (3), (G5) for three small congruent prime examples before scoring them. It checks the extra error bound of §5 separately. The largest observed entry discrepancy from the integral is about \(0.257\) at \(B=60,P=921601\). These examples have coarse sampling, far outside the record size bounds. A separate table evaluates the analytic main term (10) with the exponent pattern of the records. Neither table represents numerical evaluation of a full automorphic chain. The uniform error for actual records is proved in §4.
+* For \(B=30,P=236701\), the rotation check also differences the finite metric at \(t=\pm10^{-5}\), with scalar offsets 0 and \(1/2\). Both the unnormalized derivative and the normalized complex response in §4.1 agree with their respective finite formulas to within \(10^{-7}\). The rational certificate bounds the limiting response magnitude separately.
 * [The source check](checks/sources.py) verifies the revision, line ranges and named markers in the upstream files. It checks references only. The geometric inputs, including the existence of the short integral source and the primitive label vanishing, are used as stated in those sources.
