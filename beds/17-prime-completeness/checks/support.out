@@ -5,11 +5,11 @@ Synthetic 13,17 diamond, W = [1/7,6/7), three ordinary unit scale packets
      5 ->   85     296 live of   360 signed pairs
     85 -> 1105    2408 live of  8800 signed pairs
   full derivative check, squared length outside marked rows 2.05993825
-  ordinary input Gram, positive error lower and upper bounds
-  direct vs via13   ordinary 1.04434051    [2.28733240, 2.39889426]
-  direct vs via17   ordinary 1.03754479    [2.28259490, 2.38603076]
-  direct vs target  ordinary 1.11238226    [2.47197217, 2.57883587]
-  via13  vs via17   ordinary 0.72636007    [1.54588556, 1.65243185]
-  via13  vs target  ordinary 1.12887913    [2.47605470, 2.59786909]
-  via17  vs target  ordinary 1.12999363    [2.48961994, 2.59779734]
+  reference input Gram, terminal error and positive error bounds
+  direct vs via13   terminal 2.20037344    [4.94152872, 5.12663066]
+  direct vs via17   terminal 2.20934347    [4.97980267, 5.15479607]
+  direct vs target  terminal 1.81178514    [4.05447820, 4.23597062]
+  via13  vs via17   terminal 1.56593936    [3.50636377, 3.65295013]
+  via13  vs target  terminal 2.33060620    [5.17905181, 5.36267526]
+  via17  vs target  terminal 2.36188261    [5.25393965, 5.44144387]
 PASS  every final row, full first and second derivative moments, all six comparisons

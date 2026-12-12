@@ -89,6 +89,32 @@ def moments(level, array):
     return h, q, m
 
 
+def reference():
+    """Bed 12 (7)-(8) and directed overlaps, only for scoring assembled arrays."""
+    def entropy(t):
+        return t*log(t) if t else 0
+
+    def interval(a, b):
+        x, y = sorted([1/a, 1/b], reverse=True)
+        return ((x-y)*(log(5/(2*np.pi))-np.euler_gamma)+entropy(x)-entropy(y)
+                - entropy(x-y)+(entropy(2*x)+entropy(2*y))/2-entropy(x+y))
+
+    g = np.zeros((3, 3), complex)
+    for r in range(1, 4):
+        for s in range(r, 4):
+            z = sqrt(r*s)/2*(interval(r, 2*s)+interval(2*r, s)
+                             - interval(r, s)-interval(2*r, 2*s))
+            for n, p in ((2, 2), (3, 3), (4, 2)):
+                hits = max(0, 1/max(r, s/n)-1/min(2*r, 2*s/n))
+                z -= log(p)*CHI[n]*sqrt(r*s)*hits/n
+            g[r-1, s-1] = z
+            g[s-1, r-1] = z.conjugate()
+    assert eigvalsh(g)[0] > .04
+    loop = g[0, 1]*g[1, 2]*g[2, 0]/np.prod(g.diagonal())
+    assert abs(loop-(.170541868297355+.028281106038910j)) < 1e-13
+    return 2*g  # The three packet amplitudes have been multiplied by sqrt(2).
+
+
 def check():
     print("Synthetic 13,17 diamond, W = [1/7,6/7), three ordinary unit scale packets")
     r, a, c, end = [Marked(*args) for args in ((5, 1601), (65, 16901), (85, 28901), (1105, 4884101))]
@@ -99,13 +125,12 @@ def check():
     outputs = [r.send(x, end), a.send(r.send(x, a), end), c.send(r.send(x, c), end)]
     joined = np.hstack([z-target for z in outputs])
     moments_all = moments(end, joined)
-    gram = np.eye(3)
-    gram[1, 2] = gram[2, 1] = 1/sqrt(6)
+    gram = reference()
 
     def norm2(mat):
         return eigvalsh(mat, gram)[-1]
 
-    print("  ordinary input Gram, positive error lower and upper bounds")
+    print("  reference input Gram, terminal error and positive error bounds")
     slices = list(np.split(np.eye(9), 3, axis=1))+[np.zeros((9, 3))]
     for i, j in combinations(range(4), 2):
         t = slices[i]-slices[j]
@@ -113,7 +138,7 @@ def check():
         lower = max(norm2(h+q), norm2(h-q), norm2(h+m/log(end.p)))
         upper = norm2(h)+sqrt(norm2(h)*norm2(m))
         assert 0 < norm2(h) < lower <= upper < (1+log(end.p))*norm2(h)
-        print(f"  {names[i]:6s} vs {names[j]:6s}  ordinary {sqrt(norm2(h)):.8f}"
+        print(f"  {names[i]:6s} vs {names[j]:6s}  terminal {sqrt(norm2(h)):.8f}"
               f"    [{sqrt(lower):.8f}, {sqrt(upper):.8f}]")
     print("PASS  every final row, full first and second derivative moments, all six comparisons")
 
