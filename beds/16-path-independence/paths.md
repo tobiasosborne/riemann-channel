@@ -9,8 +9,8 @@ Use the geometric and existence inputs of
 [Bed 14 §1](../14-dilation-metric/theorem.md#1-data-and-theorem)
 with either admissible level prime. Write
 \[
- b_0=18480\cdot9239,\quad S=\{2,3,5,7,11,9239\},\quad
- B=b_0^k,\quad \ell_p=1+v_p(B),\quad M=\prod_{p\in S}\ell_p,
+ Q_0=18480\cdot9239,\quad S=\{2,3,5,7,11,9239\},\quad
+ B=Q_0^k,\quad \ell_p=1+v_p(B),\quad M=\prod_{p\in S}\ell_p,
  \quad \mu=\varphi(B)/B .
 \]
 Thus \(\ell_2=4k+1\) and the other five sides equal \(k+1\).
