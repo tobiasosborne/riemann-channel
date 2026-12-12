@@ -1,0 +1,64 @@
+%% front|An illustrated guide
+<h1>Riemann<br><i>Channel</i></h1>
+<p class="caption"><span>Plate I &nbsp; / &nbsp; Doubling</span>Multiply by two on a circle<br>of 257 labels. One orbit in<br>red returns in sixteen steps.</p>
+<figure class="art">[[wheel]]</figure>
+<div class="subtitle">What can two disjoint waves tell us about the zeros of an <i>L</i>-function?<small>Eight pages from the Riemann Channel research notebook</small></div>
+%% contents|The question|03 05 09 10
+<h2>What moves, what is measured</h2>
+<p class="lede">Mark a tape 1, 2, 4, 8, 16 at equal intervals. Doubling moves a number one step to the right.</p>
+<p>Compare a sound with a shifted copy. Once they are far enough apart, their ordinary overlap vanishes.</p>
+<p>Now add echoes at distances set by the primes. A shift of just one step brings the signal back.</p>
+<figure>[[strip]]<figcaption><b>Plate II</b> Each blue line joins a number to its multiple modulo 257. Red follows up to sixteen steps from 7. In the actual experiment the motion can run off the edge.</figcaption></figure>
+<nav class="toc"><a href="#wave"><span>03</span>Two ways of hearing an overlap<small>The measurement</small></a><a href="#clock"><span>04</span>A clock from two primes<small>The construction</small></a><a href="#read"><span>05</span>Six lines in the spectrum<small>The experiment</small></a><a href="#pole"><span>06</span>The missing fifty<small>The choice of state</small></a><a href="#twist"><span>07</span>A test that can be fooled<small>The counterexample</small></a><a href="#next"><span>08</span>Where to look next<small>Sources</small></a></nav>
+%% wave|The measurement|09:dilation.md 11 12
+<h2><i>1</i> Two disjoint waves</h2>
+<p>Take a wave of height \(1/x\) from 1 to 2. Double its width and reduce its height to preserve its squared length. The two waves now meet only at a single point.</p>
+<figure>[[packets]]<figcaption><b>Above</b> The ordinary overlap is zero at doubling. <b>Below</b> Follow the copy from scale 1 to 4. Each measurement is divided by its own reading at scale 1.</figcaption></figure>
+<figure>[[overlap]]<figcaption><b>Plate III</b> The dashed curve gives the ordinary reading. The <span class="blue">blue</span> and <span class="red">red</span> curves give the real and imaginary parts of the arithmetic reading. The vertical line marks doubling.</figcaption></figure>
+<p>Why a complex number? Each prime is assigned a phase. In this example the residues of 2 and 3 modulo 5 give opposite quarter turns. Their echoes partly cancel. The magnitude that survives at doubling is <span class="blue">0.751656</span>.</p>
+%% clock|The construction|11 14 18:ratios.md 18:time.md
+<h2><i>2</i> A clock from two primes</h2>
+<p class="lede">Double eight times. Triple five times. You reach 256 by one route and 243 by the other.</p>
+<p>Go forward along the first route and back along the second. The resulting tick is the distance from 243 to 256 on our tape. Larger powers can make the tick as small as we like.</p>
+<figure>[[trace]]<figcaption><b>Plate IV</b> Read from top to bottom. For each of the first 23 powers of two, the blue point gives its signed distance in log position from the nearest power of three. Rows 8 and 19 come particularly close to the red line.</figcaption></figure>
+<h3>Why we record the journey</h3>
+<p>On a finite array every forward journey eventually reaches the edge. The step matrix has only zero eigenvalues. Reading those eigenvalues would give a remarkably dull clock.</p>
+<p>Instead we send a shaped pulse through the array and record how its successive positions overlap. Those readings determine a different matrix, whose eigenvalues are the energies overleaf.</p>
+%% read|The experiment|18:spectrum.md 18:checks/spectrum.out
+<h2><i>3</i> Six lines in the spectrum</h2>
+<p>First the arithmetic measurement gives six energies. Only then do we look for zeros of the corresponding Dirichlet <i>L</i>-function. At the finest resolution the two sets of marks nearly coincide.</p>
+<figure>[[eigen]]<figcaption><b>Plate V</b> Filled marks show the matrix calculation. Open marks locate independent sign changes of a real, phase-adjusted function on the critical line.</figcaption></figure>
+<table><thead><tr><th>States</th><th>Tick in log position</th><th>Largest of six errors</th></tr></thead><tbody>
+<tr><td>41</td><td>0.05211600</td><td>0.4846</td></tr>
+<tr><td>91</td><td>0.01355103</td><td>0.03222</td></tr>
+<tr><td>193</td><td>0.00208813</td><td>0.000813</td></tr>
+<tr><td>451</td><td>0.00102224</td><td>0.000195</td></tr></tbody></table>
+<p>The experiment uses the arithmetic integral directly. The theorem goes further, starting from lifted arrays. It assumes the generalized Riemann hypothesis (GRH) for this character and specified results about the lifts. Each distinct zero height supplies one limiting energy. Repeated zeros add weight to that energy.</p>
+%% pole|The choice of state|22 28:test.md 28:launch.md
+<h2><i>4</i> The missing fifty</h2>
+<p>To run the clock we prepare copies of the wave on many layers, one for each denominator. Each copy carries an arrow giving its phase. Suppose every arrow turns just a little from the previous one, making one full turn in all.</p>
+<figure>[[phases]]<figcaption><b>Plate VI</b> The 64 arrows nearly agree with their neighbors. Add them at one sixty-fourth of their length, head to tail in red. The path closes. Their mean is zero.</figcaption></figure>
+<p>As the layers get finer a local comparison sees less and less error. But the zeta function has poles in its completed formula. The squared length of the mean arrow weights their contribution. A full turn wipes it out.</p>
+<p>One specially chosen wave loses exactly <span class="red">50</span> in the limit. With just over a million layers the signed test reads −49.99985. Aligned arrows give +0.00015 in the same finite calculation.</p>
+<h3>How to choose the arrows</h3>
+<p>Maximize the overlap of two short, disjoint waves. No prime echo can reach from one to the other. The poles pick out the aligned state, up to a common phase and a vanishing error.</p>
+%% twist|The counterexample|20 24 25 28:twist.md
+<h2><i>5</i> A test that can be fooled</h2>
+<p class="lede">A clock can have a discrete spectrum and still get the arithmetic wrong.</p>
+<p>In one precise model the prime echoes can even be silenced at any finite list of initial primes. The price is a change to the overall level of the measurement. Fix that level exactly, keep the same multiplier for all powers of each prime, and positivity alone identifies every echo in the order-four example modulo 5.</p>
+<h3>How much does a second listener know?</h3>
+<p>Try several characters at once. Mix one quarter of a second signal into each, using a pattern that repeats modulo 13. For conductors 1, 5 and 7, the extra level exactly pays for the larger conductor of the added signal. At 13 it has nowhere to go.</p>
+<table><thead><tr><th>Conductor tested</th><th>After twisting</th><th>Level left over</th></tr></thead>
+<tbody><tr><td>1</td><td>13</td><td>0</td></tr><tr><td>5</td><td>65</td><td>0</td></tr><tr><td>7</td><td>91</td><td>0</td></tr><tr><td>13, order four</td><td>13</td><td class="red">0.641237</td></tr></tbody></table>
+<p>That leftover produces continuous spectral weight. Assuming the relevant GRH statements, any <em>finite</em> list can be fooled by placing the extra pattern at a fresh prime.</p>
+<blockquote>Can one choice pass every conductor at once?</blockquote>
+%% next|Sources and limits|06:discussion.md 18 26 27 28
+<h2>Where to look next</h2>
+<p class="lede">The movement is easy to describe. The unsettled question is what selects the measurement.</p>
+<p>The work began with graph walks. A later determinant argument lost the very term needed to compare two scales. A variation of the metric on lifted columns recovers the missing overlap. The original terminal metric gives zero.</p>
+<p>We can now select a starting state given a coherent measurement. Deriving the measurement from geometry alone remains open.</p>
+<h3>Three ways into the work</h3>
+<nav class="toc"><a href="[[repo]]"><span>01</span>Run the interactive essay<small>Download index.html ↗</small></a><a href="[[paper]]"><span>02</span>Read the mathematical paper<small>PDF ↗</small></a><a href="[[guide]]"><span>03</span>Follow the research notebook<small>28 studies ↗</small></a></nav>
+<p>On a single oscillator a full finite clock costs exponentially in inverse accuracy. For selected waves over fixed times a different construction has polynomial cost.</p>
+<div class="note"><b>Scope</b> This is a guide to AI-assisted work in the Riemann Channel repository. The arguments are research notes. The <a href="[[checks]]">numerical checks</a> do not execute a full admissible chain or rebuild its Lean dependencies. Spectral identification uses GRH as an input.</div>
+<div class="note"><b>Edition</b> Typeset in HTML with EB Garamond, Garamond Math and Inter. The diagrams are generated from the same formulas as the interactive edition. [[design]]</div>
