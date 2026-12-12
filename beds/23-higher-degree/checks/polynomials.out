@@ -1,0 +1,7 @@
+K= 6  7 rational traces, exact identities through r=19
+K=10  7 rational traces, exact identities through r=31
+K=22  7 rational traces, exact identities through r=67
+K=42  7 rational traces, exact identities through r=127
+Finite power correction -0.0045390877, independent Gaussian integral agrees within 1e-13
+Error if subtracted with reversed sign 0.009078175
+PASS  local polynomials, power sums, Lipschitz bounds, coefficient envelope and sign
