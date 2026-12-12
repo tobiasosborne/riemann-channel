@@ -1,0 +1,25 @@
+Synthetic marked arrays only, the levels are below admissible size
+PASS  5184 words with partial divisor masks
+B=30, P=6301, W=[1,13)/60, even labels 32, ratio 3/2
+  ordinary action errors (common, up first, down first) 0.84245463 0.78087305 0.78087305
+  measured three-time Gram minimum -0.00722818
+  V^2=0, relative Cayley error in full positive norm within [0.28799844, 0.40735532]
+  full even dimension 3151, negative modes 419
+  spectral range [-6.40186746, 6.60964924]
+  relative Cayley error by full even diagonalization 0.34275247
+B=30, P=153001, W=[1,13)/12, even labels 832, ratio 3/2
+  ordinary action errors (common, up first, down first) 0.44947598 0.47546374 0.48606270
+  measured three-time Gram minimum 0.01928906
+  measured compression polar correction 0.27948779
+  V^2=0, relative Cayley error in full positive norm within [0.24424439, 0.28208374]
+B=180, P=1425601, W=[1,13)/24, even labels 2844, ratio 3/2
+  ordinary action errors (common, up first, down first) 0.63782616 0.59061481 0.58054068
+  measured three-time Gram minimum 0.00693934
+  measured compression polar correction 0.26408418
+  V^3=0, relative Cayley error in full positive norm within [0.35959266, 0.42179087]
+B=360, P=5184001, W=[1,13)/78, even labels 2256, ratio 9/8
+  ordinary action errors (common, up first, down first) 0.49045903 0.49054264 0.49054264
+  measured three-time Gram minimum 0.02826218
+  measured compression polar correction 0.10846305
+  V^2=0, relative Cayley error in full positive norm within [0.17029136, 0.22726324]
+PASS  integer arrows, adjoints, nilpotence, full D and Cayley pairs
