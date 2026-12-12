@@ -85,6 +85,25 @@ Indeed different rows have disjoint supports, with at most \(n\) entries
 of size \(1/n\) per row. The same proof works with each residue cut
 (23) because that condition depends only on the denominators and index.
 
+**Why equal weights?** Write \(R_{n,q}\) for the single offset
+in (27), without the factor \(1/n\). For any fixed \(2\le n\le6\)
+and complex weights with \(\sum_q w_q=1\),
+\[
+ \lim_{x\to\infty}
+ \left\|(1-\Pi)\left(\sum_q w_q R_{n,q}\right)^*v_6\right\|^2
+ =\sum_q |w_q|^2-\frac1n
+ =\sum_q|w_q-1/n|^2 .
+\]
+Indeed the adjoint supports are disjoint by block number modulo \(n\).
+Each squared norm tends to one. The denominator survival fraction
+\(\alpha_n\) tends to one, and any additional loss on cell 6 is confined
+to the final strip of width \(h\) at its upper endpoint. At most two
+mesh points per residue are lost there, of total squared mass at most
+\(14h/H_{66}\) after averaging. Each offset has the same compressed limit
+by the estimate below, and the first row of \(T_n\) has squared length
+\(1/n\). This proves uniqueness among fixed normalized mixtures of these
+representatives at every nontrivial index with \(T_n\ne0\).
+
 For \(Q_n^C=J^*C_nJ\), replace the shifted second factor in (14) by
 the mean of \(b_r(y_{n,q}(x_l))\). Each shift has absolute value at
 most \((n-1)h\), so the same variation estimate gives
@@ -96,10 +115,23 @@ This includes index 7. Equations (15)–(16) follow with the same constants
 for the averaged maps. The logarithmic derivative (17)–(18) now has one
 additional possible term, \(\chi(7)(\log 7) C_7\). The cut in (23)
 counts the same fraction of denominators for each offset in (27).
-Consequently (20) and (24) hold for this variant with \(\log 84\) in
-place of \(\log12\) in their error bounds, by (29) and \(T_7=0\).
-This concerns the logarithmic derivative using the index weight
-\(n^z\). The exact commutator with \(O\) from (17) uses just \(q=0\).
+In (20) and (24) use \(\mathcal P\cup\{(7,1)\}\) and the averaged
+mesh factors. By (29) and \(T_7=0\) the same targets follow with
+\(\log 84\) in place of \(\log12\) in the error bounds.
+
+The exact commutator with \(O\) from (17) uses just \(q=0\), but
+the commutator with the frozen height still works up to a uniform error.
+On an arrow of (27) the log height change differs from \(\log n\)
+by \(\log(y_{n,q}(x)/(nx))\), of absolute value at most \(h/(1-h)\).
+Disjoint row supports give the same operator norm bound on
+\([C_n,A_Z]-(\log n)C_n\), also for each cut. Form \(\mathcal M\)
+as in (17) using these maps. The commutator error for \(\mathcal M\)
+has at most five nonzero summands, from \(2,3,4,6,7\), and the
+Möbius inverse has at most five terms of norm at most one. Therefore
+\[
+ \|([\mathcal M(0),A_Z]-\mathcal M'(0))\mathcal M(0)^{-1}\|
+ \le 25h/(1-h)<26h .
+\]
 
 ## 3. The adjoints agree on the whole cell span in the limit
 

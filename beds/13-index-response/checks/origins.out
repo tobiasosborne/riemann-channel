@@ -1,0 +1,8 @@
+  B          P  # at 7    alpha_2   one leak  mean leak  adjoint err  cut vs S2
+ 30     921601       0   0.500000   0.387736   0.132139   0.0509220   0.0548790
+ 60    3686401       0   0.666667   0.468513   0.121596   0.0592540   0.0376722
+210   45378901     384   0.500000   0.391156   0.134926   0.0550103   0.0756770
+PASS  all 64 integer products, including both orders and the boundary at 7
+PASS  exact disjoint supports and squared lengths at both origins within 1e-12
+PASS  all offsets at indices 2 through 6 have separate support and bounded mass loss
+PASS  cut response, frozen commutator, full adjoint error and forward comparison bounds
