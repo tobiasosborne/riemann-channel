@@ -17,7 +17,7 @@ the limiting dynamics.
 | 4c–4d | [One extra finite operation](../22-zero-mode/REPORT.md) gives the zeta pole terms and predicts conductor 7. It preserves the old fixed nonprincipal limits. |
 | 5a–5c | [Transfer](../15-record-transport/REPORT.md), [asymptotic path independence](../16-path-independence/REPORT.md) and [prime completeness](../17-prime-completeness/REPORT.md) on specified refinements. Counterexamples bound the scope of path independence. |
 | 5d–6 | [The rational clock](../18-rational-clock/REPORT.md) gives continuous motion and a measured cyclic Hamiltonian. Spectral identification uses GRH in the selected sector. |
-| 7 | [Finite-energy states](../26-grid-code/REPORT.md) with one squeezed oscillator and finite cyclic digits give a uniform approximation to the measured clock with high resource cost. |
+| 7 | [Finite-energy states](../26-grid-code/REPORT.md) with one squeezed oscillator and finite cyclic digits give a uniform approximation to the measured clock with high resource cost. A [fixed packet window](../27-local-grid/REPORT.md) permits a cheaper realization. |
 
 [Bed 19](../19-unmarked/REPORT.md) removes frame choices from the
 measurements using a trace. An invariant metric on the original
@@ -282,6 +282,16 @@ at fixed clock is exponential in \(2\pi T/\epsilon\) for the
 stronger state-norm requirement with joint stabilizers. This
 does not determine the price of selected scalar overlaps or
 of fault-tolerant error correction.
+
+**Fixed observation horizon.** [Bed 27](../27-local-grid/REPORT.md)
+uses a single measured lag row and a bounded log-length waveform.
+For a fixed family and horizon, normalized overlaps, norm error
+to the encoded translates, leakage and joint displacement residuals
+on the packets can all be \(O(\epsilon)\) with polynomial physical
+resources. The [split construction](../27-local-grid/bands.md)
+bounds mean oscillator excitation on these packets by
+\(O(\epsilon^{-2}\log^4(1/\epsilon))\). The log support constant
+and the size of the upstream record can be enormous.
 
 ## Reproduce the reference tests
 

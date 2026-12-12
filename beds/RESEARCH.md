@@ -30,7 +30,7 @@ not equal the dimension of that energy space.
 | Can one actually move the waves? | [Rational steps, continuous time and the measured clock](18-rational-clock/REPORT.md). The spectral theorem concerns the measured cyclic space. Reading raw finite eigenvalues fails. |
 | Which choices can be removed? | [A frame-independent trace and two selection tests](19-unmarked/REPORT.md). An invariant form directly on the original columns has zero doubling overlap. The angular height follows in a specified local comparison class. |
 | Where do the poles and different conductors enter? | [One finite vacuum operation](22-zero-mode/REPORT.md) and [an extension to arbitrary divisor amplitudes](25-common-response/layers.md). |
-| Can a physical squeeze implement the measured clock? | [Oscillator and digit code](26-grid-code/REPORT.md). The clock is in the state preparation. The physical evolution is independent of it. The [sharp leading cost](26-grid-code/optimum.md) is exponential in inverse state error. |
+| Can a physical squeeze implement the measured clock? | [Oscillator and digit code](26-grid-code/REPORT.md). The clock is in the state preparation. The physical evolution is independent of it. The [sharp leading cost](26-grid-code/optimum.md) is exponential in inverse state error for a full finite clock. The [fixed observation window](27-local-grid/REPORT.md) permits polynomial resources on the selected packets. |
 
 ## Which assumptions actually force the arithmetic?
 
@@ -60,10 +60,11 @@ of the operator results uses this implication.
   invariant trace keeps a family of operations correlated with
   the columns. It does not construct an automorphism-invariant
   metric on the same columns that passes the doubling test.
-* Find an economical implementation of the physical matrix
-  elements when only a finite packet family needs to agree.
-  The state-norm lower bound uses approximate eigenvectors and
-  need not apply to that weaker task.
+* Control the constants in the fixed-window construction. In
+  the first three-packet benchmark the sufficient taper length
+  still grows across every tested resolution. Determine the
+  actual cost of a practical implementation and the sharp
+  power of the logarithm in the packet excitation bound.
 * Independently review the infinite-dimensional arguments, in
   particular the proposed high-degree functions, before treating
   them as established mathematics.

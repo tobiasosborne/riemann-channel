@@ -3,7 +3,7 @@
 Work in log position with the metric \(E\) of
 [Bed 09 (1)](../09-dilation/dilation.md#1-what-goes-into-a-matrix-element)
 for a fixed primitive character. Assume GRH in this sector.
-Use the same pinned geometric inputs and cofinal records as
+Use the same pinned geometric inputs and increasing cofinal records as
 [Bed 18](../18-rational-clock/REPORT.md), including the
 [Bed 22 extension](../22-zero-mode/REPORT.md) when needed.
 The global spectral data are used in proving convergence only.
@@ -179,7 +179,7 @@ one. One explicit choice on \([0,1]\) is
  a(t)=t+c\sin(2\pi t),\quad c=1/\pi+\sqrt{1/\pi^2+1/3},
  \qquad \beta(t)=a(t),\quad \beta(t+1)=1-a(t).
 \]
-Indeed \(\int_0^1 a(1-a)=1/6+c/(2\pi)\cdot 2-c^2/2=0\),
+Indeed \(\int_0^1 a(1-a)=1/6+c/\pi-c^2/2=0\),
 giving orthogonality at one step and unit norm. Endpoints
 match continuously. With
 \(\beta_h(s)=h^{-1/2}\beta(s/h)\) let

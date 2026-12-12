@@ -57,7 +57,7 @@ gauges. This construction uses the known denominator labels.
 
 ## Three equivalent conditions
 
-Take a cofinal sequence as in Bed 17, with the regulator of Bed 22.
+Take an increasing cofinal sequence as in Bed 17, with the regulator of Bed 22.
 Put \(\ell_p=1+v_p B\), let \(T_p\) send \(d\) to \(pd\) on
 the divisor box, killing the top layer, and define
 \[

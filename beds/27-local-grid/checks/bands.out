@@ -1,0 +1,9 @@
+All autocorrelations and cross terms at 3 lags preserved on complex taps
+At equal translation derivative budget, relative position costs only
+   n  parts   equal radii  scaled radii per-band min   mass/(q log)  slope*q/log
+  48      5      1970.153     1762.709     1604.976     0.6722    37.6711
+  96      6      4749.682     3413.440     3151.386     0.6821    37.6818
+ 192      7     10729.801     5889.527     5494.894     0.6652    37.6663
+ 384      8     24050.283     9687.315     9117.404     0.6559    37.5524
+ 768      9     62829.881    17427.971    16597.599     0.7649    37.3302
+PASS  correlations, exact grid differences, mass and derivative decomposition

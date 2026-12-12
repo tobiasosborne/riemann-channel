@@ -76,6 +76,10 @@ give 6.9011 and 6.9022 at 4,096 steps against the limiting
 6.9028. They also verify the first 16 digit stencils by exact
 rational identities.
 
+For the packet experiment alone, [Bed 27](../27-local-grid/REPORT.md)
+uses a finite observation window with polynomial physical cost.
+It only tests time motion on the specified interior packets.
+
 ## Quantitative tests
 
 The [small experiment](checks/physical.out) starts at the same
