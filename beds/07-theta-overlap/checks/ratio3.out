@@ -1,0 +1,16 @@
+q   primitive characters   verified minimum gap in thousandths (rounded down)
+ 1    1                     18
+ 3    1                     111
+ 4    1                     125
+ 5    3                     121
+ 7    5                     165
+ 8    2                     263
+ 9    4                     365
+11    9                     270
+12    1                     484
+13   11                     222
+15    3                     565
+16    4                     460
+17   15                     343
+q = 1 fails for all m from 1 through 5.
+q >= 19 has diagonal > 0.87 and absolute mixed entry < 0.85 at every m.

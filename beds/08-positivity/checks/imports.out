@@ -1,0 +1,21 @@
+revision 72fead102f663d5c7a407964a13dc0cf9d977207
+project modules 803
+external import roots ['Mathlib']
+reachable including self New.Reduction.ShortAndEnough 562
+reachable including self New.Determinant.Twist.LongForms 754
+reachable including self New.Reduction.PrimeSums 190
+reachable including self New.Reduction.Data.Existence 186
+reachable including self New.Reduction.Zeros.PrimeNumberTheorem 15
+combined closure 793
+outside closure New.Reduction.MainInequality
+outside closure New.Reduction.OneSidedBound
+outside closure New.Reduction.Zeros.Criterion
+outside closure Lib.Analytic.Landau
+outside closure Lib.Analytic.QuadraticTwist
+outside closure Main
+inside closure New.Reduction.Lattices.TwistedLattice
+inside closure New.Determinant.Chain.NormOfChain
+inside closure New.UpperBound.Divisibility.LocalDivisibility
+inside closure New.Spanning.SecondMoment.SpanningTheorem
+inside closure New.Congruences.FitTwistsExist
+control passed: OneSidedBound reaches Criterion
