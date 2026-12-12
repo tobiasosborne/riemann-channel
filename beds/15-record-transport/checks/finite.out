@@ -1,0 +1,32 @@
+B,P 10,1201 -> 20,1601   window [1,12)/16   labels 72 -> 132   arrows 96   rank 56
+  sigma=0.75987523   ||T||0=1.51975047   empty rows=36   q=0.333333
+  state    norm0=1.6876347   norm+ in [2.0535995,2.7834149]   full D off-window Frobenius=1.2417295
+           exact spectral calculation 2.556679476
+  square   norm0=1.6130561   norm+ in [1.9179539,2.6950504]   full D off-window Frobenius=1.1705873
+           exact spectral calculation 2.495606310
+  square after removing predicted omitted layers   norm0=1.9503194
+  state         signed Gram gap per G 0.9480153
+  genuine image signed Gram gap per G 0.5833094
+B,P 10,133201 -> 20,462401   window [1,12)/1   labels 12848 -> 35904   arrows 35880   rank 12848
+  sigma=0.59817265   ||T||0=1.19634530   empty rows=24   q=0.333333
+  state    norm0=0.2538468   norm+ in [0.5650860,0.5822275]   full D off-window Frobenius=0.0983954
+  square   norm0=1.4147170   norm+ in [1.9294199,2.2860743]   full D off-window Frobenius=0.3255727
+  square after removing predicted omitted layers   norm0=0.2471233
+  state         signed Gram gap per G 0.4553329
+  genuine image signed Gram gap per G 1.0992735
+B,P 20,462401 -> 10,133201   window [1,12)/1   labels 35904 -> 12848   arrows 12848   rank 12848
+  sigma=1.67175815   ||T||0=1.67175815   empty rows=0   q=0.000000
+  state    norm0=0.0101631   norm+ in [0.0165046,0.0207227]   full D off-window Frobenius=0.0043021
+  square   norm0=0.2372086   norm+ in [0.5344088,0.5482199]   full D off-window Frobenius=0.0396195
+  square after removing predicted omitted layers   norm0=0.2372086
+  state         signed Gram gap per G 0.4541545
+  genuine image signed Gram gap per G 0.6637163
+B,P 10,133201 -> 10,460301   window [1,12)/1   labels 12848 -> 23888   arrows 23872   rank 12848
+  sigma=0.73344304   ||T||0=1.03724509   empty rows=16   q=0.000000
+  state    norm0=0.2585152   norm+ in [0.5842979,0.5992005]   full D off-window Frobenius=0.0981408
+  square   norm0=0.1586750   norm+ in [0.3777962,0.3863580]   full D off-window Frobenius=0.0306691
+  square after removing predicted omitted layers   norm0=0.1586750
+  state         signed Gram gap per G 0.0121656
+  genuine image signed Gram gap per G 0.0122463
+PASS  two incidence constructions, unweighted cosets, independent packet profiles
+PASS  full angular derivative, positive norm enclosures and dense spectral oracle
