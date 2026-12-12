@@ -4,8 +4,8 @@
 adversarial review. It uses the analytic quadrature of
 [Bed 20](../20-prime-rigidity/equal-masses.md), with different
 prime terms. It has not been checked by an independent specialist.
-The previous review of the fractional-factor argument did **not**
-cover this variant.
+A second AI review checked this variant separately. Its scope and
+remaining questions are in [the audit](audit.md).
 
 ## Proposed statement
 
@@ -106,14 +106,52 @@ This sum includes all primes. The bound
  |P_1-D|\ll\min(1,e^{-u/4}((1+u)^2+\log(2+|\Re z|)))
                  \qquad(|\Im z|\le a)                          \tag{13}
 \]
-uses only RH for zeta. Indeed for the test
-\(k_u(v)e^{-iz(v-u)}\) its pole at 1 gives \(Z_1 D\), the pole
-at 0 and the real integral are bounded, and the zeros cost
-\(O(\sum_\gamma\Delta(1+\Delta|\gamma-\Re z|)^{-3})
- =O(1+u+\log(2+|\Re z|))\). Removing higher powers costs
-\(O((1+u)^2)\). At zero the resulting bound gives the trivial
-uniform estimate at other frequencies by positivity of the bump.
-No residue classes have to be resolved.
+uses only RH for zeta. For details let \(z=x+iy\), \(Y=2+|x|\)
+and
+\[
+  f(v)=k_u(v)e^{-iz(v-u)},\qquad h_f(\xi)=\int f(v)e^{i\xi v}dv.
+\]
+Use the [Guinand–Weil formula in Carneiro, Milinovich and
+Soundararajan, Lemma 6](https://arxiv.org/pdf/1708.04122#page=17).
+The entire transform is rapidly decreasing in any fixed horizontal
+strip. With their cycles convention its Fourier transform at
+\(v/(2\pi)\) is \(2\pi f(v)\). The negative half-line and the
+value at zero vanish. With RH the resulting identity is
+\[
+ \begin{split}
+ Z_1(P_1-D)={}&\int f(v)e^{-v/2}dv
+     -\int_0^\infty f(v)\frac{e^{-v/2}}{1-e^{-2v}}\,dv\\
+   &-\sum_\gamma h_f(\gamma)
+     -\sum_p\sum_{r\ge2}(\log p)p^{-r/2}f(r\log p).
+ \end{split}
+\]
+The last sum is over primes \(p\) and exponents \(r\ge2\).
+The first pole contribution \(\int f(v)e^{v/2}dv=Z_1 D\)
+has already been subtracted. The second integral follows from
+the even digamma difference, or [Bed 09 (1)](../09-dilation/dilation.md#1-what-goes-into-a-matrix-element)
+with a one-sided test by linearity. Both remaining integrals are
+\(O(1)\). Summing the tail at each base \(p\le e^{(u+1)/2}\)
+bounds the last term by \(O((1+u)^2)\).
+
+In the zero term use
+\[
+ h_f(\gamma)=\Delta e^{i\gamma u}\int_0^1\phi(t)
+                e^{y\Delta t}e^{i(\gamma-x)\Delta t}\,dt .
+\]
+Three integrations by parts cost no power of \(x\) besides
+the combination \(\Delta(\gamma-x)\). In each of the two bands
+\(j\le\Delta|\gamma-x|<j+1\) there are
+\(O(\Delta^{-1}\log(Y+(j+1)/\Delta))\) zeros by the unit-interval
+count. Thus the whole cost is
+\[
+ \ll\sum_{j\ge0}(1+j)^{-3}\log(Y+(j+1)/\Delta)
+ \ll 1+u+\log Y .
+\]
+Divide by \(Z_1\asymp e^{u/4}\). At \(z=0\) this gives
+\(P_1(u,0)=1+o(1)\). Positivity of the bump bounds
+\(|P_1(u,z)|\le e^a P_1(u,0)\), and \(|D|\le e^a\), giving
+the other side of the minimum. No residue classes have to
+be resolved.
 
 For a real error \(V\) of finite \(\|\cdot\|_a\) norm define
 \[
@@ -137,15 +175,36 @@ Then \(R_1\) is even and linear over the reals, and
                            +\int R_1(V)h .                     \tag{14}
  \end{split}
 \]
-These are the first-power parts of Bed 20 (16)–(17). For the
-bound use (13) with the split at \(4\log(1+\log Y)\), where
-\(Y=2+|\Re z|\). For \(1-D\) integrate by parts up to
-\(8\log Y\) when large, then use \(|1-D|\ll Y e^{-u/4}\).
-The resulting bound is \(O(\|V\|_a(1+\log Y)^{8a})\).
+These are the first-power parts of Bed 20 (16)–(17).
+Here is a direct global bound. Divide all costs by \(\|V\|_a\).
+On multiplying (13) by \(e^{2au}\), the polynomial in \(u\)
+has finite integral against \(e^{-u/4}\) with that weight.
+For the remaining minimum split at \(4\log(1+\log Y)\), which
+gives \(O((1+\log Y)^{8a})\). For the \(1-D\) part use
+\[
+ |1-D|\ll\min(1,Y e^{-u/4}),\qquad
+ |\partial_u D|\ll (1+Y)e^{-u/4}
+\]
+by differentiation of the quotient of bump integrals.
+For large \(Y\) the tail beyond \(U=8\log Y\) costs
+\(O(Y e^{-(1/4-2a)U})=O(Y^{-1+16a})\).
+Below \(U\), integrate \(e^{-ixu}\) by parts against
+\(V(u)e^{yu}(1-D)\). The endpoint and derivative cost is
+\[
+ \ll |x|^{-1}\left(e^{2aU}+
+     \int_{u_0}^U e^{2au}(1+(1+Y)e^{-u/4})\,du\right)=O(1).
+\]
+For bounded \(Y\) use the first bound on \(1-D\) directly.
+The integral through \(u_0\) costs a fixed constant. This gives
+the stated strip norm since \(8a<1\). The identical bounds on
+compact subsets by absolute integration before parts give
+analyticity inside and continuity to the boundary.
+
 For the identity truncate the integrals, pair against \(h\) by
 inversion, then pass to the limit. The real-axis integrand after
 integration in \(u\) is dominated by
-\(C\|V\|_a(1+|x|+\log Y)|h(x)|\) independently of the cutoff.
+\(C\|V\|_a(1+|x|+\log Y)|h(x)|\) independently of the cutoff,
+using the absolute bound on \(1-D\) and (13).
 Only finitely many prime terms meet the support of \(g\).
 
 ## 3. Account for all remaining powers

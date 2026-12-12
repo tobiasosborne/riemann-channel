@@ -43,14 +43,19 @@ also gives a character twist singular at the former point.
 
 Read the [audit](audit.md) before relying on the result.
 A separate AI review found no fatal gap in the original construction.
-The polynomial variant is newer. Both require outside review.
-Neither the finite checks nor the conditional analytic argument
-involves a computation of the infinite fixed point.
+A second AI review found no fatal gap in the polynomial variant.
+Both require outside review. The [pairwise calculation](pairwise.md)
+also predicts inverse-square divergence of the prime square
+series of differences at the boundary, addressing a possible
+strong multiplicity-one obstruction. Those quantitative rates
+have not been independently reviewed. The finite checks do not
+compute the infinite fixed point.
 
 ~~~sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -B beds/20-prime-rigidity/checks/identities.py
 python3 -B beds/23-higher-degree/checks/polynomials.py
+python3 -B beds/23-higher-degree/checks/modulation.py
 ~~~
 
 The [new checks](checks/polynomials.out) use exact rational
@@ -60,3 +65,8 @@ Gaussian integral checks the sign of the higher-power correction
 on a finite list, with error below \(10^{-13}\). Reversing the
 sign misses by 0.009078. These are deliberately small tests of
 the formulas, outside any claimed large-degree threshold.
+
+The [modulated prime check](checks/modulation.out) uses SciPy,
+NumPy and mpmath. It computes its comparison zeros locally
+and tests the one-sided formula on 12 configurations. The bound
+uniform over all real modulations is analytic.

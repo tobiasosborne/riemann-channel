@@ -7,8 +7,18 @@ is available. A separate AI review attempted to break the original
 equal-mass construction, its residue calculation and the basic
 higher-degree deduction. It identified no fatal error. Its
 suggestions included the even symmetry and the boundary test
-written up here. The polynomial construction was developed
-after that review.
+written up here. A second AI review checked the polynomial
+variant separately, including the nonlinear tails and the
+applicability of the cited axioms. It found no fatal gap and
+recommended making the modulation and strip estimates explicit.
+Those details are now in [§2](polynomials.md#2-a-real-signed-replacement).
+
+The second review also suggested recovering a continuous
+weighted Fourier bound from the sampled first coefficients
+and detecting the designated prime in a logarithmic derivative.
+The [new calculation](pairwise.md) pursues this idea through
+the endpoint. The uniform exponential moments and two-sided
+rates in that calculation have not received a separate review.
 
 ## Dependency and error checks
 
@@ -41,8 +51,10 @@ matters for the estimate uniform on the infinite strip.
    single proposed example the analogous series against zero
    already diverges at \(\sigma=1+1/K\). The estimate
    \(a_p=O_K(p^{-1/2+\varepsilon})\) does not give the needed
-   comparison between two members. This observation alone does
-   not analyze cancellation between their tails.
+   comparison between two members. The [pairwise calculation](pairwise.md)
+   goes further. It predicts divergence for every distinct pair
+   at \(\sigma=1+1/K\), which is already inside the region of
+   convergence required in (2.20).
 2. **An automatic twist theorem.** The ordinary character twist
    of the first example cannot be holomorphic at the absolute
    convergence boundary. This rules out an argument relying on
@@ -56,3 +68,15 @@ for the full family of densities, and whether an applicable
 rigidity theorem rules out the polynomial family. Both claimed
 constructions would have large consequences. Agreement of the
 finite checks is insufficient evidence for the existence assertion.
+
+## Direct prime check from the second review
+
+[The modulation diagnostic](checks/modulation.py) compares
+actual first-prime sums to both poles, the digamma kernel, the
+zero sum and the removed higher powers of zeta. The
+[saved check](checks/modulation.out) covers 12 configurations,
+including negative modulation and both signs of the imaginary
+part. At the larger cutoff its maximum absolute discrepancy
+is below \(4.6\cdot10^{-9}\). This is a finite numerical check.
+The computed zeros are absent from the construction and there
+is no certified tail estimate in the diagnostic.
