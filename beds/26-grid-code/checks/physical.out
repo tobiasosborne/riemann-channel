@@ -1,0 +1,8 @@
+B=30 P=153001 three measured energies -7.5123181 7.6261745 2129.7086593
+Small-register diagnostics, times log(3/2), log(2), log(3) and reverse
+levels minGram shift phase motion leakage maxEntryErr maxExcitation
+   400 0.513992 1.417354 1.000191 1.387559 0.999303 0.853858 1002105.416780
+  change after doubling quadrature panels 1.173e-14
+   784 0.638359 1.416000 0.987541 1.387356 0.999292 0.853602 1027524.174786
+  change after doubling quadrature panels 2.277e-14
+PASS  measured clock, cell integrals, full digit generator, reverse time and leakage

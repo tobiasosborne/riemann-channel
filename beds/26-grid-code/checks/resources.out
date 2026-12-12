@@ -1,0 +1,8 @@
+Any 3-dimensional Hermitian clock of norm <= 2200, |t| <= log 3, |a|,|b| <= 1
+Strip derivative upper bounds 5 33 302
+   eps    L       R  shift    phase    motion    levels<10^  N+1/2<10^
+   1/4   22   17760 0.12479  0.12501  0.21251         55         30
+  1/10   55   44400 0.04992  0.05001  0.08501        114         59
+  1/20  110   88800 0.02496  0.02501  0.04251        211        107
+ 1/100  550  444000 0.00500  0.00501  0.00851        979        491
+PASS  rational upper bounds, including the margin, cell loss and generator error
