@@ -1,0 +1,18 @@
+N=6, 36 cells on [1,7)
+  minimum eigenvalue in .0093574243 .0093574244
+  0.08 I < (k+1)(measured - reference) < 2.70 I
+  (k+1) eta in 128.86 129.46
+  limit of (k+1) eta in 128.8680 128.8681
+  eta < 1 iff k >= 128
+  if k=28, measured
+  minimum eigenvalue in .0487823880 .0487823882
+N=8, 48 cells on [1,7)
+  minimum eigenvalue in .0057720513 .0057720514
+  0.08 I < (k+1)(measured - reference) < 2.70 I
+  (k+1) eta in 207.46 208.49
+  limit of (k+1) eta in 207.4691 207.4692
+  eta < 1 iff k >= 207
+  if k=28, measured
+  minimum eigenvalue in .0450776738 .0450776740
+PASS  on [1,12), doubling witness has reference in (.214844,.214845)
+      limiting scaled residual in (-.131730,-.131729)

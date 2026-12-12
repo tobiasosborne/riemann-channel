@@ -1,0 +1,8 @@
+PASS  Bernstein coefficient 0 of 6 exceeds 0.01 I on 126 complex columns
+PASS  Bernstein coefficient 1 of 6 exceeds 0.01 I on 126 complex columns
+PASS  Bernstein coefficient 2 of 6 exceeds 0.01 I on 126 complex columns
+PASS  Bernstein coefficient 3 of 6 exceeds 0.01 I on 126 complex columns
+PASS  Bernstein coefficient 4 of 6 exceeds 0.01 I on 126 complex columns
+PASS  Bernstein coefficient 5 of 6 exceeds 0.01 I on 126 complex columns
+PASS  Bernstein coefficient 6 of 6 exceeds 0.01 I on 126 complex columns
+PASS  joint norm cost of the dropped prime tails < 1e-10

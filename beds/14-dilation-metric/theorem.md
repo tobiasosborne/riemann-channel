@@ -327,6 +327,29 @@ by simultaneous dilation of every term. This proves (5). In
 particular the sampling cost is used once per compared pairing,
 irrespective of how many divisors have been removed.
 
+**Sharper isometry estimate.** Suppose \(n\mid B\). Write \(K(\ell)\)
+for the full integral with the indicated side lengths, \(c(\ell)=c_B\)
+and \(\ell'_p=\ell_p-v_p(n)\). Relabel the retained indices by
+\(i_p\mapsto i_p-v_p(n)\). The exponent \(i_p+d-\ell_p\) in (7)
+is unchanged when both the index and side are shifted. Consequently
+\[
+ K_{I_n,I_n}(U_nf,U_ng)=\alpha_n K(\ell')(f,g).
+\]
+If \(\delta_n\) is the relative isometry defect in §1, then
+\[
+ |\delta_n-\rho_n|
+ \le\frac{\alpha_n\big(|c(\ell')-c(\ell)|
+ +2\sum_{\mathcal P}(\log p)p^{-d/2}
+       |\tau_{p,d}(\ell')-\tau_{p,d}(\ell)|\big)
+           +e+\alpha_n\epsilon_1}{\lambda_R} .
+\]
+Indeed subtract \(\alpha_n Q(J\cdot,J\cdot)\) first, then use the
+reverse triangle inequality in the positive input form.
+For fixed \(n\) and a positive reference this is \(O_F(k^{-2})\)
+since the reciprocal side lengths change by \(O_n(k^{-2})\)
+and the power tails decay exponentially. In particular the leading
+defect comes from the actual loss of divisor layers.
+
 ## 4. Controlling the derivative in the original norm
 
 A crude estimate by \((\log P)\|r_nf\|_0\) would fail. We bound
@@ -442,4 +465,3 @@ general identification with \(G\) follows. No variation of the record
 parameters supplying \(S\) is assumed. The estimates concern fixed
 spans. Refining cells can increase \(C\) and decrease \(\lambda\)
 independently of \(k\).
-
