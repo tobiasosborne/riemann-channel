@@ -2,7 +2,7 @@
 
 **Goal.** Starting with the actual lifted columns, their integral structures and their symmetries, construct a Hilbert space in which rational rescaling extends to unitary squeezing. On the cyclic space of a packet the generator should have the Dirichlet zero ordinates as its distinct energies, with the correct spectral weights. A stronger physical goal is to realize the same matrix elements with finite-energy approximations to an adelic grid code.
 
-**Status.** The arithmetic reference is [Bed 07](../07-theta-overlap/proof.md) with positivity as in [Bed 08](../08-positivity/REPORT.md), or from Dirichlet GRH. [Bed 09](../09-dilation/dilation.md) supplies the limiting dynamics for that metric. [Bed 11](../11-doubling/REPORT.md), [Bed 12](../12-three-scale/REPORT.md) and [Bed 13](../13-index-response/REPORT.md) give paper proofs of the numerical targets in tests 1–3 for one specified metric variation using the stated upstream results. Test 3 also has an index action on the marked translation lattices. A general action on the full twisted module and tests 4–7 remain open. The checks in this directory evaluate the arithmetic reference only.
+**Status.** The arithmetic reference is [Bed 07](../07-theta-overlap/proof.md) with positivity as in [Bed 08](../08-positivity/REPORT.md), or from Dirichlet GRH. [Bed 09](../09-dilation/dilation.md) supplies the limiting dynamics for that metric. [Bed 11](../11-doubling/REPORT.md), [Bed 12](../12-three-scale/REPORT.md) and [Bed 13](../13-index-response/REPORT.md) give paper proofs of the numerical targets in tests 1–3 for one specified metric variation using the stated upstream results. Test 3 also has an index action on the marked translation lattices. [Bed 14](../14-dilation-metric/REPORT.md) proves 4a and 4b on supported windows modulo 5 and finds a negative direction on a joint span. A general action on the full twisted module, tests 4c and 4d, and tests 5–7 remain open. The checks in this directory evaluate the arithmetic reference only.
 
 **Experimental rule.** Use one prescription for every scale and superposition. Specify its source vectors, symmetry projections, normalization, allowed deformation and cutoff maps before scoring it. The construction may use the character and the geometry of the record. Keep the reference Gram, prime coefficients and zero locations out of the construction. Factoring the reference Gram or attaching an unrelated oscillator reproduces the numbers without explaining them. A decisive test should identify where the proposed vectors or deformations are allowed by the actual highest weights and simultaneous integrality conditions.
 
@@ -71,6 +71,8 @@ For the three packets modulo 5, a matrix with the right diagonals and zero mixed
 
 Freeze the encoding and variation of [Bed 11](../11-doubling/REPORT.md#1-prescription-before-comparison) with \(\chi(2)=i\). Start with all 36 cells of [Bed 13](../13-index-response/output.md#what-is-measured). Bound \(\eta\) and the minimum eigenvalue on this whole span, then test another fixed resolution without changing the rule. Record the order of the limits. Increasing the record size leaves its set of prime divisors fixed in this construction.
 
+**Result.** [The packet theorem](../14-dilation-metric/theorem.md#1-data-and-theorem) gives \(\eta=O_F(k^{-1})\) for each fixed independent family on a window of endpoint ratio at most 13, using Dirichlet GRH for general strict positivity. [Finite certificates](../14-dilation-metric/signs.md#2-two-complete-cell-families-without-grh) prove positivity at every applicable record on the 36 cells and on 48 cells at resolution 8 without this input. The first integer thresholds for \(\eta<1\) are respectively \(k=128\) and \(k=207\). The estimates do not give uniform control as the mesh is refined.
+
 ### 4b. Does the geometric dilation preserve the arithmetic metric?
 
 **Conjecture.** Use the [coset averages \(C_n\)](../13-index-response/origins.md#2-a-compatible-average-at-every-index) and put \(S_n=\sqrt n\,C_n^*\), with the adjoint taken in the original terminal pairing on the translate span. For a fixed input span \(F\) with room for dilation in the window, compare the two maps
@@ -90,7 +92,11 @@ Use the same seed normalization of \(B_R\) as in Bed 13. A small signed residual
 
 Test \(n=2,3,6\) and both orders of the product. On \([1,7)\) at resolution 6, the admissible source cells satisfy \(n(j+1)\le42\). For a common two-dimensional test at all three indices take resolution 12 and cells \(j=12,13\), supported on \([1,7/6)\). Compare their actual images with their independently encoded dilates, even when the two product paths agree exactly.
 
-The remaining tests are **4c**, prediction at conductor 7, and **4d**, recovery of the two Poisson terms at conductor one from the lifted data.
+**Result.** [Bed 14, (4)–(6)](../14-dilation-metric/theorem.md#1-data-and-theorem) proves the four convergences on fitting fixed spans. The action error is \(O_F(k^{-1/2})\) and all three form errors are \(O_F(k^{-1})\). Both product paths equal \(S_6\) exactly. The leading relative isometry error is the fraction of divisor labels omitted by \(S_n\). The proof controls even the absolute value of the operator defining the variation on the residual.
+
+**Limit of the claim.** [Joint positivity holds](../14-dilation-metric/signs.md#3-joint-positivity-on-the-benchmark-including-unprojected-images) on the benchmark and common two-cell tests. On \([1,12)\) the actual and intended doubled triples from Bed 12 together have [exactly one negative direction](../14-dilation-metric/defects.md#1-six-vectors-with-one-negative-direction). Pairing convergence for each fixed input is compatible with a negative Rayleigh quotient on a normalized difference. Any transport in test 5 must specify the space on which it preserves a positive metric.
+
+The remaining parts of test 4 are **4c**, prediction at conductor 7, and **4d**, recovery of the two Poisson terms at conductor one from the lifted data.
 
 ## 5. Are these really the same states at different cutoffs?
 

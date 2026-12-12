@@ -6,7 +6,12 @@ Use the frozen Bed 11 columns \(J\), heights, rotation and scalar,
 [the unweighted coset mean](../13-index-response/origins.md#2-a-compatible-average-at-every-index)
 in the unvaried pairing on \(V_0\). No output is projected onto cells.
 The [theorem and proof](theorem.md) work on every fixed finite span of
-compact piecewise smooth BV packets with room for their dilates.
+compact piecewise smooth packets of bounded variation with room for their
+dilates. A window with upper to lower endpoint ratio at most 13 covers
+every required prime. Beyond that ratio the fixed construction can miss
+terms. The isometry statement compares pairings on inputs with pairings
+on their images. Positivity on combinations of images and intended
+outputs is a separate question.
 
 ## The full vectors
 
@@ -53,6 +58,17 @@ Both doubled triples separately have positive Gram matrices, but
 removes its prime shifts. [Two certified witnesses](signs.md#4-a-negative-residual-on-a-supported-window)
 explain why the stronger norm estimate matters.
 
+[The joint sign count](defects.md#1-six-vectors-with-one-negative-direction)
+is exactly five positive directions and one negative direction for
+the intended and actual doubled triples. The residual shrinks, yet
+normalizing a difference to unit terminal length can expose a persistent
+negative value. On the six-dimensional span the minimum per unit squared
+terminal length tends to a value between \(-0.1366953963\) and
+\(-0.1366953962\). Thus a perturbation
+of vanishing operator norm cannot make this entire span positive.
+[The same calculation for several indices](defects.md#2-a-limit-for-several-indices-at-once)
+groups the normalized differences by the primes in their indices.
+
 ## Packet scores and checks
 
 On \([1,7)\) let \(G\) be the prescribed arithmetic Gram.
@@ -97,6 +113,7 @@ From the repository root with Python 3.10+, NumPy and SciPy, run
 ~~~sh
 OPENBLAS_NUM_THREADS=1 python3 -B beds/14-dilation-metric/checks/certificate.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/14-dilation-metric/checks/joint.py
+OPENBLAS_NUM_THREADS=1 python3 -B beds/14-dilation-metric/checks/defects.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/14-dilation-metric/checks/verify.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/14-dilation-metric/checks/finite.py
 ~~~
@@ -104,6 +121,9 @@ OPENBLAS_NUM_THREADS=1 python3 -B beds/14-dilation-metric/checks/finite.py
 * [Packet certificate](checks/certificate.out) and [joint certificate](checks/joint.out)
   use integer interval tests, including all seven Bernstein coefficients
   for each joint space.
+* [Normalized differences](checks/defects.out) certify the doubled
+  triple's limiting minimum, compare with Bed 10 quadrature and test
+  the several-index limit on 66 columns.
 * [Reference and integral checks](checks/verify.out) use independent
   Bed 10 quadrature, all-residue transforms at six moduli and
   [the divisor formula](checks/comparison.py). They include fitting
