@@ -178,6 +178,36 @@ def finite_matrices():
     print(f"  sum of the tilted masses {sides.str(9)} < 13")
     assert center < arb("1.2")
     assert sides < 13
+    selected_primes(mat, gram, zs, b)
+
+
+def selected_primes(mat, gram, zs, b):
+    """Sharper bounds by perturbing a single finite equation."""
+    m = len(zs)
+    print("Individual tower tests")
+    for j, (p, step, cost) in enumerate([(2, ".017", 80), (3, ".011", 120), (7, ".026", 200)]):
+        assert primes(181)[j] == p
+        rhs = arb_mat([[arb(step) if i == j else arb(0)] for i in range(gram.nrows())])
+        col = mat.transpose() * gram.solve(rhs)
+        sizes = [abs(b[k]) + abs(acb(col[k, 0], col[k+m, 0])) for k in range(m)]
+        assert sum(sizes) < arb(".04")
+        margin = ONE
+        for sign in (-1, 1):
+            for i in range(101):
+                x = arb(i)/10
+                envelope = sum(2 * w * abs(L/z) * ((sign*z.arg() - THETA)*x).exp()
+                               for w, z in zip(sizes, zs))
+                anchor = ONE/200
+                if i < 100:
+                    anchor += ((-sign*arb(".17") - THETA)*(x + ONE/10)).exp()
+                lower = (anchor - envelope).lower()
+                assert lower > arb(".001")
+                if lower < margin:
+                    margin = lower
+        C = 4*(PI/(2*L)).sqrt()
+        moment = 2*C*arb(p).sqrt()*arb(p).log()*(-arb(".60")*p).exp()*arb(step)
+        assert cost*moment > arb("3.4")
+        print(f"  p = {p}, margin at least {margin.str(7)}, coefficient bound {cost} b")
 
 
 def infinite_bounds():

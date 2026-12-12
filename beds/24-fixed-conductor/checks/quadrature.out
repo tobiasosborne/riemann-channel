@@ -1,0 +1,14 @@
+|x| < 72, step 0.0625, binomial size 320
+  maximum initial tower moment     1.732e-15
+  uncorrected moment at 7          -0.002866962
+  maximum complex probe mismatch   4.675e-15
+  first powers only                0.066478
+  conjugate character              3.386205
+  archimedean sum discrepancy      6.883e-15
+|x| < 96, step 0.03125, binomial size 512
+  maximum initial tower moment     8.230e-16
+  uncorrected moment at 7          -0.002866962
+  maximum complex probe mismatch   2.374e-15
+  first powers only                0.066478
+  conjugate character              3.386205
+  archimedean sum discrepancy      1.776e-15

@@ -16,4 +16,8 @@ Initial correction at 41 primes through 181
   envelope at -3   [0.002340245761 +/- 2.86e-13] < .0028
   anchor mass              [1.15209412 +/- 1.71e-9] < 1.2
   sum of the tilted masses [11.4120460 +/- 4.54e-8] < 13
+Individual tower tests
+  p = 2, margin at least [0.001099472 +/- 3.86e-10], coefficient bound 80 b
+  p = 3, margin at least [0.001201201 +/- 3.37e-10], coefficient bound 120 b
+  p = 7, margin at least [0.001234016 +/- 5.00e-10], coefficient bound 200 b
 All interval assertions passed
