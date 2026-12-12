@@ -1,0 +1,41 @@
+PASS  0.75165 < |G12| / G11 < 0.75166 and the two-state Gram is positive definite
+PASS  max displacement residual must exceed 0.0524 for exact target overlap
+ORDER CELLS  character modulo 5 with chi(2)=i
+n=2  cells 12..13  scaled coefficient +0.000000000+0.693147181i
+n=3  cells 18..20  scaled coefficient +0.000000000-1.098612289i
+n=4  cells 24..27  scaled coefficient -0.693147181+0.000000000i
+n=5  cells 30..34  scaled coefficient +0.000000000+0.000000000i
+n=6  cells 36..41  scaled coefficient +0.000000000+0.000000000i
+PASS  All 49 multiplication laws and all 20 cell probes
+PASS  Refinement to six subdivisions agrees in both orders
+
+GRAM  q=5  scales 1,2,3
+PASS  5,10,20,40 cells vs independent Bed 09 entries and all doubling maps
+diagonal 0.3752692895
+G12  -0.2573012784-0.1155918360i
+G23  -0.0464764601-0.1414880758i
+G13  +0.0129295567+0.2170948725i
+eigenvalues 0.0779095036 0.2363303676 0.8115679974
+loop +0.1705418683+0.0282811060i   angle +0.1643353578 rad
+doubling magnitude 0.7516560475
+loop distance to conjugate 0.0565622121
+relative error of conjugate 4.15106630
+relative error of matched diagonal only 3.81673316
+
+GRAM  q=1  scales 1,2,3
+PASS  5,10,20,40 cells vs independent Bed 09 entries and all doubling maps
+diagonal 0.0937984771
+G12  -0.0571675768+0.0000000000i
+G23  +0.0243574137+0.0000000000i
+G13  -0.0447422770+0.0000000000i
+eigenvalues 0.0316942899 0.0703474584 0.1793536829
+loop +0.0754938680-0.0000000000i   angle -0.0000000000 rad
+
+GRAM  q=7  scales 1,2,3
+PASS  5,10,20,40 cells vs independent Bed 09 entries and all doubling maps
+diagonal 0.5435054078
+G12  -0.3728931144+0.0000000000i
+G23  -0.1192824281+0.0000000000i
+G13  +0.1228510147+0.0000000000i
+eigenvalues 0.1705932069 0.4768364167 0.9830866000
+loop +0.0340351739+0.0000000000i   angle +0.0000000000 rad

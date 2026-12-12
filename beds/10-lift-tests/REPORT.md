@@ -1,0 +1,103 @@
+# Seven tests for a Hamiltonian intrinsic to the theta lifts
+
+**Goal.** Starting with the actual lifted columns, their integral structures and their symmetries, construct a Hilbert space in which rational rescaling extends to unitary squeezing. On the cyclic space of a packet the generator should have the Dirichlet zero ordinates as its distinct energies, with the correct spectral weights. A stronger physical goal is to realize the same matrix elements with finite-energy approximations to an adelic grid code.
+
+**Status.** The arithmetic reference is [Bed 07](../07-theta-overlap/proof.md) with positivity as in [Bed 08](../08-positivity/REPORT.md), or with Dirichlet GRH stipulated. [Bed 09](../09-dilation/dilation.md) supplies the limiting dynamics for that metric. Below, all seven claims about the full lifts are conjectures. The reference targets, the obstruction on the first step and the error estimates are separate calculations. No full lift has yet been evaluated here.
+
+**Experimental rule.** Use one prescription for every scale and superposition. Specify its source vectors, symmetry projections, normalization, allowed deformation and cutoff maps before scoring it. The construction may use the character and the geometry of the record. Keep the reference Gram, prime coefficients and zero locations out of the construction. Factoring the reference Gram or attaching an unrelated oscillator reproduces the numbers without explaining them. A decisive test should identify where the proposed vectors or deformations are allowed by the actual highest weights and simultaneous integrality conditions.
+
+Let \(R\) denote a lift record, \(N\) the packet resolution and \(r\) a scale. These are three different parameters. First vary R at fixed packets, then enlarge the packet family. At each step report the error across records and the largest discrepancy. For a sequence of positive errors \(e_j\), the observed rate \(\log_2(e_j/e_{j+1})\) per doubling helps distinguish convergence from a plateau. It is a diagnostic only.
+
+## 1. Can the lift couple disjoint orders?
+
+**Conjecture.** There is an allowed family of vectors \(V_R(f_r)\), or a geometrically specified variation of their metric, whose normalized doubling overlap tends to the arithmetic value. Start with the order-four character modulo 5 satisfying \(\chi(2)=i\) and
+\[
+ f_r(x)=\sqrt r\,x^{-1}\mathbf1_{[r,2r)}(x),\qquad
+ G_{rs}=\mathcal E_\chi(f_r,f_s).
+\]
+Use the convention antilinear in the first slot. For a candidate Gram \(\widetilde G\), measure
+\[
+ c_2=\frac{|\widetilde G_{12}|}{\sqrt{\widetilde G_{11}\widetilde G_{22}}},
+ \qquad |c_2-0.7516560475\ldots|.
+\]
+Independent normalization and phase choices cannot affect this test. Any metric diagonal in the order cells gives zero. In particular, equivariance under all the original degree rotations with invariant output metric fails. A surviving construction must explain which operation mixes orders. One candidate to test is the joint response to varying the size of a lattice and its Fourier dual **through** the lift, retaining the mixed terms before taking a determinant. A derivative of norms still requires a sign argument.
+
+**A quantitative obstruction.** A bare single-mode grid of primitive cell area one, with a literal real squeeze and the ordinary inner product, has limiting doubling overlap at most \(1/\sqrt2\). It misses the target by more than 0.0445. [Proof and finite-error version](bounds.md#1-doubling-and-the-grid-obstruction). This leaves room for joint stabilizers with finite-place factors, other code lattices or a derived metric.
+
+## 2. Can it recover a phase that cannot be chosen by hand?
+
+**Conjecture.** The same prescription reproduces the three-scale loop
+\[
+ W=\frac{G_{12}G_{23}G_{31}}{G_{11}G_{22}G_{33}}
+     =0.1705418683+0.0282811060\,i .
+\]
+Measure \(|\widetilde W-W|\). All three vectors can be independently multiplied by arbitrary nonzero complex scalars without changing W. Any Gram made real by such changes misses by at least 0.02828. Reversing the character preserves the Gram eigenvalues and misses by 0.05656. The target loop angle is \(+0.16433536\) radians. As controls, conjugating the character should reverse it, and multiplying all scales by 2 should leave it fixed. Keep these controls out of any calibration.
+
+**Smallest experiment.** Only five reciprocal cells on \([1,6)\) are needed to express this triple. For an actual lift, compute the three diagonals and the squared norms of \(v_i+v_j\) and \(v_i+i v_j\) on each of the three edges. These nine real measurements determine the Gram by polarization. In particular \(\Im G_{ij}=(G_{ii}+G_{jj}-\|v_i+i v_j\|^2)/2\). A three-by-three matrix is the first place to look for orientation independent of rephasing.
+
+## 3. Does the geometry separate prime powers from composites?
+
+**Conjecture.** Restriction to sublattices of integer index induces the multiplication law and logarithmic response in [the cell calculation](bounds.md#2-a-finite-cell-calculation). Denote the predicted unweighted restriction by \(T_n\) and the response by D. Test the actual restrictions on the packet subspace with \(\|\widetilde T_a\widetilde T_b-\widetilde T_{ab}\|\). In particular test \(2,2\), \(2,3\) and \(3,2\). The multiplication law alone does not determine the character.
+
+Use cells \(j=6,\ldots,41\). For \(6n\le k<7n\) the entry
+\(\sqrt{k(k+1)/42}\,D_{6k}\) has just one possible dilation source. The predicted values are
+
+| n | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|
+| Scaled D entry | \(i\log2\) | \(-i\log3\) | \(-\log2\) | 0 | 0 |
+
+Report the maximum complex error over all 20 cells. The square 4 keeps one factor of \(\log2\). At 5 the character vanishes. At 6 the two different prime factors cancel in the logarithmic derivative. If only a total Gram is available, the upper triangle of the continuous background minus that Gram gives an inferred D. Score that as an output test. Observing the actual index maps would be stronger.
+
+## 4. Does one rule predict every superposition?
+
+**Conjecture.** On each fixed finite family of cells the lifted pairing converges to the full Gram G, including the real-place term, conductor and zeta pole correction. Test conductors 5, 1 and 7, and retain at least one family for prediction after the rule has been fixed. Check the smallest eigenvalue of the candidate before applying any square root. In the prescribed basis measure
+\[
+ \eta=\|G^{-1/2}(\widetilde G-G)G^{-1/2}\|_{\rm op}
+     =\sup_{z\ne0}\frac{|z^*(\widetilde G-G)z|}{z^*Gz}.
+\]
+This test assumes the scale phases and absolute normalization are now specified. Restrict to independent test vectors with positive reference Gram. For \(\eta<1\) every superposition has squared norm between \(1-\eta\) and \(1+\eta\) times its target. The worst generalized eigenvector gives a new packet to investigate. The [scorer](checks/targets.py) prints it.
+
+For the three packets modulo 5, a matrix with the right diagonals and zero mixed entries gives \(\eta=3.817\). The conjugate Gram gives \(4.151\). A small error on the diagonals alone has little predictive value.
+
+## 5. Are these really the same states at different cutoffs?
+
+**Conjecture.** There are intrinsic transport maps \(J_{R'R}\) on the generated spans and rational squeeze maps \(S_R(a)\), with a larger target record understood when needed. Along permitted refinements they preserve packet identities, integral structure up to a stated index allowance, and the metric. Write \(V_R\) for the packet map and \(U_{\log a}f_r=f_{ar}\).
+
+Measure on a fixed test span, taking suprema over unit reference inputs, and comparing outputs in a common record.
+
+* **Refinement error** \(\|(J_{R'R}V_R-V_{R'})f\|\).
+* **Path error** \(\|(J_{R''R'}J_{R'R}-J_{R''R})V_R f\|\). First compare subdivision by 2 then 3, by 3 then 2, and directly by 6.
+* **Scale error** \(\|S_R(a)V_Rf-V_{R'}U_{\log a}f\|\). Test \(a=2,3,3/2\), then ratios tending to 1. This includes any leakage from the intended span.
+* **Integral cost** at each finite place, the log index needed to clear denominators beyond the declared allowance. Exact preservation gives zero. For approximate preservation specify the normalization and show the excess per normalized packet tends to zero.
+
+Require the errors to tend to zero. A summable bound on successive refinement and composition errors, with bounded products of transport norms, is a useful sufficient target for a coherent limit. Repeat with independent choices of plane and auxiliary record. A persistent change in the limiting Gram under those choices obstructs intrinsicness. The reference cell maps already compose exactly. The maps between full records are the unresolved part.
+
+## 6. Does the lift generate the observed dynamics?
+
+**Conjecture.** On the limiting cyclic span, squeezing has the Cayley transform and generator of Bed 09. Test the action independently of the metric whenever the geometric construction provides one. The compact test is \(v=(\partial_y+1/2)g\), \(Cv=v-g\). Measure \(\|\widetilde C V_Rv-V_R(v-g)\|/\|V_Rv\|\), plus the norm leaking outside the packet sector. Merely assembling the reference action from overlaps tests the predicted compression, without verifying that the geometric operator acts that way.
+
+**Error budget.** For the same finite trial family, a relative metric error \(10^{-5}\) on the joint span of v and Cv translates to less than \(0.00456\) additional energy error in \([-15,15]\) under the separation and singular-value hypotheses in [the bound](bounds.md#3-from-gram-error-to-energy-error). The reference mesh error and any independently measured action error are separate. On increasing meshes require resolvent convergence, correct spectral projection ranks on bounded windows away from endpoints, and convergence of the packet masses divided by the unit-zero weight. One direction is expected per distinct ordinate. Extra modes coupling to the packets count as failures.
+
+Compute matrices before comparing with external ordinates. [Bed 09's saved run](../09-dilation/checks/verify.out) is a baseline for the scalar model only. Fixed-size frequency agreement alone cannot establish the limit.
+
+## 7. Can a finite-energy grid code realize it?
+
+**Stronger conjecture.** There are normalized approximants with joint real and finite-place displacement constraints and a physical evolution implementing the algebraic squeeze on encoded packets. At doubling the real cross-commutator in test 1 is \(-1\). A digit pair with \(XZ=-ZX\) contributes another \(-1\), making the joint operations commute. Demonstrating phase cancellation is easy. Producing the correct nonzero overlaps from the same constrained states is the challenge.
+
+For a fixed finite packet family F and time horizon T, compare normalized encoded matrix elements with
+\[
+ \frac{\mathcal E_\chi(f,U_tg)}
+ {\sqrt{\mathcal E_\chi(f,f)\mathcal E_\chi(g,g)}} .
+\]
+Report the largest complex error over \(f,g\in F,\ |t|\le T\), the largest joint stabilizer residual, leakage, mean excitation and digit dimension. Begin with \(T=\log3\) and the three packets, then increase T. If only a time mesh is tested, give its spacing and a continuity bound before claiming uniform control. A physical realization needs the errors to vanish for each fixed F and T with explicit resource growth. An abstract positive metric alone need not admit such a realization.
+
+## Reproduce the reference tests
+
+From the repository root with Python 3.10+, NumPy and SciPy, run
+
+~~~sh
+python3 -B beds/10-lift-tests/checks/grid_bound.py
+OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/targets.py
+~~~
+
+[Saved results](checks/targets.out) include the rational grid bound and floating-point comparisons at 5, 10, 20 and 40 cells. To score a candidate, append its NumPy matrix path and conductor to the second command. Use a complex Hermitian matrix of the three unnormalized packets in scale order 1, 2, 3 or the \(5N\) normalized cells on \([1,6)\) in increasing order. The supported conductors are 1, 5 and 7. For 5 use \(\chi(2)=i\).
