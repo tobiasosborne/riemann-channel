@@ -113,6 +113,13 @@ try {
     const source=readFileSync(name,'utf8')
     for(const [,p] of source.matchAll(/(?:\]\(|(?:href|src)=")([^")]+)[")]/g))if(!p.startsWith('https://')&&!p.startsWith('#'))checkPath(p)
   }
+  execFileSync('python3',['-c',[
+    'from pathlib import Path',
+    'from zipfile import ZipFile',
+    'with ZipFile("design/riemann-channel-html.zip") as z:',
+    '    for f in map(Path, ["index.html","paper/paper.html","summary/summary.html"]):',
+    '        assert z.read(f.name) == f.read_bytes()'
+  ].join('\n')])
   assert.deepEqual(errors,[])
   console.log('All checks passed')
 }finally{

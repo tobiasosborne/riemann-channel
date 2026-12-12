@@ -1,7 +1,7 @@
-<a href="https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/index.html"><img src="design/readme/cover.png" width="100%" alt="Riemann Channel. Can a change of scale tell us where the zeros of an L-function lie? The drawing joins each of 257 labels to its double. A red orbit returns to 7 after sixteen steps."></a>
+<a href="https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/design/riemann-channel-html.zip"><img src="design/readme/cover.png" width="100%" alt="Riemann Channel. Can a change of scale tell us where the zeros of an L-function lie? The drawing joins each of 257 labels to its double. A red orbit returns to 7 after sixteen steps."></a>
 
 <p align="center">
-  <a href="https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/index.html"><strong>Interactive essay ↓</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/design/riemann-channel-html.zip"><strong>Interactive essay · ZIP ↓</strong></a> &nbsp; · &nbsp;
   <a href="summary/summary.pdf"><strong>Illustrated guide</strong> · 8 pages</a> &nbsp; · &nbsp;
   <a href="paper/paper.pdf"><strong>Research paper</strong> · 24 pages</a> &nbsp; · &nbsp;
   <a href="beds/RESEARCH.md">Notebook</a>
@@ -15,7 +15,7 @@ Give the measurement an echo at each prime power. At doubling, two echoes surviv
 
 ## Start with the experiment
 
-[Download the interactive essay](https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/index.html) and open it in a browser. It works offline. If you have the repository, open [index.html](index.html) directly.
+[Download the three HTML editions](https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/design/riemann-channel-html.zip). Unzip the folder and open [index.html](index.html) in a browser. The essay, guide and paper all work offline. If you have the repository, open the HTML files directly.
 
 1. **Move the wave** to scale 2 and open *What adds up to this?* Reverse the character. Watch which part changes sign.
 2. **Refine the clock** from 41 to 451 states. Magnify the six errors against independently located zeros.
@@ -24,7 +24,7 @@ Give the measurement an echo at each prime power. At doubling, two echoes surviv
 
 <a href="summary/summary.pdf"><img src="design/readme/summary.png" width="100%" alt="Three pages of the short guide showing the multiplication diagrams, disjoint waves and the vanishing mean of a full turn."></a>
 
-*The illustrated guide* &nbsp; [PDF](summary/summary.pdf) · [Download HTML](https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/summary/summary.html) &nbsp; / &nbsp; A first reading without the operator theory.
+*The illustrated guide* &nbsp; [PDF](summary/summary.pdf) · [HTML](summary/summary.html) &nbsp; / &nbsp; A first reading without the operator theory.
 
 ## The results worth following
 
@@ -42,7 +42,7 @@ The [finite experiment](beds/18-rational-clock/checks/spectrum.out) assembles th
 
 <a href="paper/paper.pdf"><img src="design/readme/paper.png" width="100%" alt="The research paper, with its tripling frontispiece, arithmetic form and two-wave selection argument."></a>
 
-*Dilation, arithmetic overlaps and the measured clock* &nbsp; [PDF](paper/paper.pdf) · [Download HTML](https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/paper/paper.html) &nbsp; / &nbsp; Equations, proof outlines, counterexamples and live links to the longer derivations.
+*Dilation, arithmetic overlaps and the measured clock* &nbsp; [PDF](paper/paper.pdf) · [HTML](paper/paper.html) &nbsp; / &nbsp; Equations, proof outlines, counterexamples and live links to the longer derivations.
 
 ## Follow the research
 

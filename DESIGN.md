@@ -30,7 +30,7 @@ The two book sources are HTML fragments. A line beginning with two percent signs
 
 ## Rebuild
 
-From the repository root, use Node.js with npm, a local Chrome or Chromium and Poppler tools for the PDF checks. The edition was rendered with Node 24 and Chrome 159 on Linux. Override the Chrome executable with the CHROME environment variable. The checked-in readings suffice for a normal build.
+From the repository root, use Python 3, Node.js with npm, a local Chrome or Chromium and Poppler tools for the PDF checks. The edition was rendered with Node 24 and Chrome 159 on Linux. Override the Chrome executable with the CHROME environment variable. The checked-in readings suffice for a normal build.
 
 ~~~sh
 npm --prefix design ci
@@ -38,7 +38,7 @@ npm --prefix design run build
 npm --prefix design test
 ~~~
 
-For a single edition use e.g. `node design/build.mjs paper`. Rebuild the README spreads with `node design/build.mjs readme` after rebuilding the books. Set PROOFS to a scratch directory to also save desktop and phone proofs of the essay. Chrome versions can change line breaks. Inspect the pages after a browser change. The optional [font utility](design/fonts/subset.sh) documents the source font files and subsetting commands.
+For a single edition use e.g. `node design/build.mjs paper`. GitHub serves individual raw HTML files as plain text. The [download bundle](design/riemann-channel-html.zip) packages the three standalone editions with index.html at the top level. Run `node design/build.mjs bundle` to refresh it separately. Rebuild the README spreads with `node design/build.mjs readme` after rebuilding the books. Set PROOFS to a scratch directory to also save desktop and phone proofs of the essay. Chrome versions can change line breaks. Inspect the pages after a browser change. The optional [font utility](design/fonts/subset.sh) documents the source font files and subsetting commands.
 
 To recompute the data, use Python 3 with NumPy, SciPy and mpmath as in the [verification record](beds/VERIFICATION.md).
 

@@ -426,9 +426,7 @@ details table{font-size:13px}
 .coda{margin-top:44px}
 blockquote{margin-top:18px;font-size:1.75em;line-height:1.04;color:var(--blue);letter-spacing:-.025em}
 .books a{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--rule);padding:12px 0;gap:8px;line-height:1.15}
-.books .edition{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-top:1px solid var(--rule);gap:14px}
-.books .edition a{border:0}
-.books span,.books .edition a+a{font:13px var(--sans);color:var(--red);white-space:nowrap}
+.books span{font:13px var(--sans);color:var(--red);white-space:nowrap}
 .credit{margin-top:28px;color:var(--muted)}
 footer{border-block:1px solid var(--ink);margin-bottom:20px}
 @media(max-width:900px){
@@ -454,7 +452,7 @@ footer{border-block:1px solid var(--ink);margin-bottom:20px}
  .hint{font-size:14px}footer .word{font-size:19px}footer a{font-size:12px}
  button{padding:8px 9px}#layers{gap:0}
 }
-@media(max-width:390px){.instrument button{padding:8px 5px}h2{font-size:39px}.caps{font-size:10px}.books span,.books .edition a+a{font-size:11px}button{padding:8px 6px}}
+@media(max-width:390px){.instrument button{padding:8px 5px}h2{font-size:39px}.caps{font-size:10px}.books span{font-size:11px}button{padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{padding:0}section{display:block}.lab,.platekey,.opening{break-inside:avoid}.rail,.mast nav,.start,button[aria-pressed=false],.plain,#step{display:none}.aside{margin-top:1em}.lab{grid-template-columns:65fr 31fr}.big{font-size:34px}}
 </style></head>
@@ -573,8 +571,10 @@ footer{border-block:1px solid var(--ink);margin-bottom:20px}
   <div class="copy">
   <h2>Read further</h2>
   <div class="books">
-    <div class="edition"><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/summary/summary.pdf">Illustrated guide <span>PDF ↗</span></a><a href="https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/summary/summary.html" aria-label="Download the illustrated guide in HTML">HTML ↓</a></div>
-    <div class="edition"><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/paper/paper.pdf">Research paper <span>PDF ↗</span></a><a href="https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/paper/paper.html" aria-label="Download the research paper in HTML">HTML ↓</a></div><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/beds/RESEARCH.md">The research notebook <span>28 beds ↗</span></a><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/beds/VERIFICATION.md">Reproduction notes <span>26 checks ↗</span></a></div>
+    <a href="https://github.com/tobiasosborne/riemann-channel/blob/master/summary/summary.pdf">Illustrated guide <span>PDF ↗</span></a>
+    <a href="https://github.com/tobiasosborne/riemann-channel/blob/master/paper/paper.pdf">Research paper <span>PDF ↗</span></a>
+    <a href="https://github.com/tobiasosborne/riemann-channel/raw/refs/heads/master/design/riemann-channel-html.zip">All three HTML editions <span>ZIP ↓</span></a>
+    <a href="https://github.com/tobiasosborne/riemann-channel/blob/master/beds/RESEARCH.md">The research notebook <span>28 beds ↗</span></a><a href="https://github.com/tobiasosborne/riemann-channel/blob/master/beds/VERIFICATION.md">Reproduction notes <span>26 checks ↗</span></a></div>
   <p class="credit">This is an account of AI-assisted research in the Riemann Channel repository. Geometric statements use specified upstream lifting results. The spectral identification takes GRH in the relevant sector as input. The numerical examples do not evaluate a full admissible chain.</p>
   </div>
   <div class="aside">The cover and every interactive figure are drawn from the formulas. Set in EB Garamond, Garamond Math and Inter. <a href="https://github.com/tobiasosborne/riemann-channel/blob/master/DESIGN.md">Design notes ↗</a></div>

@@ -1,6 +1,7 @@
 import {readFileSync as file,writeFileSync as write,existsSync,mkdirSync} from "node:fs"
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import {resolve,dirname} from 'node:path'
+import {execFileSync} from 'node:child_process'
 import {chromium} from 'playwright-core'
 import temml from 'temml'
 process.chdir(resolve(dirname(fileURLToPath(import.meta.url)),'..'))
@@ -17,7 +18,7 @@ const plates=new Function('readings',figures+`
     phases:phases(),strip:orbitStrip(),trace:trace(),triple:wheel(3),single:wheel(2,7,0,false),
     mark:svg(48,48,'',seq(17).map(j=>line(24+22*sin(tau*j/17),24-22*cos(tau*j/17),24+22*sin(tau*2*j/17),24-22*cos(tau*2*j/17),C.blue,1.9)).join(''))}
 `)(readings)
-const macros={...plates,repo:branch,guide:source+'beds/RESEARCH.md',checks:source+'beds/VERIFICATION.md',
+const macros={...plates,repo:branch,bundle:branch+'/raw/refs/heads/master/design/riemann-channel-html.zip',guide:source+'beds/RESEARCH.md',checks:source+'beds/VERIFICATION.md',
   paper:source+'paper/paper.pdf',summary:source+'summary/summary.pdf',design:'<a href="'+source+'DESIGN.md">Design notes ↗</a>'}
 const math=(s,block)=>temml.renderToString(s.trim().replaceAll('&lt;', '<').replaceAll('&gt;', '>'),{displayMode:block,throwOnError:true,strict:true,annotate:true})
 function typeset(s){
@@ -121,3 +122,4 @@ if(wanted('readme')){
   }
 }
 await browser.close()
+if(wanted('bundle'))execFileSync('python3',['design/bundle.py'])
