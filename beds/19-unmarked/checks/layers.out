@@ -1,0 +1,7 @@
+B=30, P=6301, 8 layers, price variance 0.00727500, graph gap 2.00000000
+B=360, P=259201, 24 layers, price variance 0.01941667, graph gap 0.58578644
+p=2, 4096 classes, 7 shells, local diagonal endpoints 0.00781250 0.50000000
+p=3, 6561 classes, 5 shells, local diagonal endpoints 0.00411523 0.33333333
+p=5, 15625 classes, 4 shells, local diagonal endpoints 1.00000000 1.00000000
+p=7, 117649 classes, 4 shells, local diagonal endpoints 0.00041649 0.14285714
+PASS  every nonzero angular label, independent orbit variances and full shell matrices

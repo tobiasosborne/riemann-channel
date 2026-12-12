@@ -1,0 +1,10 @@
+P=13, B=2, five conjugate frames, rank 2, two forms
+  mixed norm 0.24816441, least frame Gram 0.67442245
+  disjoint entry 0.09528881, after unpaired twirl < 1e-11
+P=19, B=3, five conjugate frames, rank 2, two forms
+  mixed norm 0.27596033, least frame Gram 0.65993364
+  disjoint entry 0.24101907, after unpaired twirl < 1e-11
+P=37, B=6, five conjugate frames, rank 2, two forms
+  mixed norm 0.09309874, least frame Gram 0.65073442
+  disjoint entry 0.06390728, after unpaired twirl < 1e-11
+PASS  matrix units, full absolute derivative, finite deformation, tensor Gram and twirl
