@@ -66,12 +66,16 @@ Bed 09 unitary change. Form the Hermitian Toeplitz matrix
 uses the ordinary arrows, without orthogonalizing on a measured
 packet span. In the trace version take the paired trace of the
 same measurement. For fixed \(n\), [Bed 18 (9)](../18-rational-clock/time.md#from-time-steps-to-translations)
-and the fixed-pair estimates imply \(m_j\to g_j\). More explicitly
-use the ordinary motion error on the second slot against the
-graph bound on the first, then the intended pair estimate.
-The growing factor in that graph bound times the ordinary error
-still tends to zero by [the time estimates](../18-rational-clock/time.md#choose-a-step-from-the-record)
-and [the enlarged bound](../22-zero-mode/operator.md#controlling-unprojected-motion).
+and the fixed-pair estimates imply \(m_j\to g_j\). Compare the
+second slot first with the translate at **exactly** \(k_jt_R\).
+Only the missing layers and the real sampling mesh enter that
+comparison against the graph bound on the first slot. Then
+pass to the arithmetic pairing at this rounded time. Control
+the remaining time difference in \(E\) alone, as detailed below.
+The [time estimates](../18-rational-clock/time.md#choose-a-step-from-the-record)
+and [enlarged graph bound](../22-zero-mode/operator.md#controlling-unprojected-motion)
+do not justify multiplying the ordinary time-rounding error
+by the graph bound.
 
 Use records large enough at each resolution that
 \[
@@ -93,7 +97,9 @@ Ordinary motion loses at most
 by the missing-layer and mesh calculation of Bed 18 (9).
 Here \(\sqrt{n t_R}\) bounds the ordinary norm change of a
 box translated by at most \(t_R\). The graph bound on the
-other slot is \(O_{I,q}(\sqrt n+\sqrt A\log(2A))\). Multiplying
+other slot is at worst
+\(O_{I,q}(\sqrt n(1+\sqrt A\log(2A)))\) by homogeneity applied
+to the uniformly BV cells \(e_j/\sqrt n\). Multiplying
 these crude bounds at \(t_R=O(A^{-1})\) alone would not give
 the required estimate. Instead first compare to the **rounded**
 translate, with the first and third errors only. Apply the
@@ -109,6 +115,28 @@ Thus the last entry cost is
 \(O_{I,q}(n\sqrt{\log(2A)/A})\). All errors after multiplication
 by \(n\) are \(o(h^2)\) with the stated schedule. The enormous
 record cost is separate from the physical size of the code.
+
+### An aligned mesh with a smaller record requirement
+
+If the endpoints of the padded interval can move, keep its
+left endpoint and choose
+\[
+ h'=t_R\left\lceil W/(nt_R)\right\rceil,\qquad
+ n'=\lceil W/h'\rceil .
+\]
+The interval now covers the old one and extends it by less than
+\(h'\). Choose \(A=\log k\ge C_W n\) so that \(t_R\le W/n\).
+Then \(W/n\le h'\le2W/n\), \(n/2\le n'\le n\), and every
+lag is an exact number of steps. Work in a fixed slightly larger
+interval with its original margins for all the uniform estimates.
+The rounding term is zero and all other costs above, even after
+the factor \(n'\), decay faster than any power of \(1/n\) by
+[the record bounds](../17-prime-completeness/records.md).
+This proves (4) with primes on the mesh variables and the same
+subsequent rates. Completeness, the regulator and the cofinal
+conditions still apply. The linear condition on \(\log k\)
+is sufficient here, without a claim about the size of the first
+record meeting all the requirements.
 
 ## Remove a taper without losing positivity
 
