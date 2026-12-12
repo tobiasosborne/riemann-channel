@@ -29,7 +29,7 @@ children. Use
 \]
 This is the forward [Bed 15 correspondence](../15-record-transport/geometry.md#incidence)
 with the ratio of the two label amplitudes in (4). Since
-\(a\mid a'\) and \(B\mid B'\), \(d_*\mid a' B'\); new exponent
+\(a\mid a'\) and \(B\mid B'\), \(d_*\mid a' B'\). New exponent
 axes reduce modulo 1. Every new unit is a unit at the old primes,
 and \(m\equiv m'\pmod{d_*}\), in particular modulo 5.
 The parent magnitude is positive and displaced by at most

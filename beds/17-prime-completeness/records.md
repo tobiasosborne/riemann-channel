@@ -67,8 +67,8 @@ at the same rate.
 
 ## An explicit diamond
 
-Use the following four parameter pairs. Letters denote vertices,
-not values of the level primes.
+Use the following four parameter pairs. Each letter labels one
+vertex of the diagram.
 
 | vertex | \(q_0\) | \(d\) | \(2(d+1)/q_0\) |
 |---|---:|---:|---:|
@@ -94,8 +94,8 @@ for **every sufficiently large** \(t\), since the lower log
 bound at each next vertex exceeds the preceding upper bound.
 Both routes end at one and the same chosen marked \(H\). To
 require the stronger order, one can instead choose the depths in
-turn by (1). Only the parameters and growth conditions are
-explicit here, not the numerical data of a full lift.
+turn by (1). The parameter pairs are explicit. Existence of
+the other numerical data of a full lift is by the pinned theorem.
 
 ## Uniform size estimates after existence
 

@@ -21,6 +21,30 @@ of the supports by fixed extra primes, taking the whole bases
 into the join. The same conclusion holds, with the appropriate
 endpoint cost.
 
+**Numerical upper bounds on the benchmark.** For the six
+specified reciprocal packets in \(W=[1,290)\) one can use
+\(C=1000\) on their span. They are ordinarily orthonormal.
+Each has variation \(2\sqrt{301/r}\), absolute first moment
+\(\sqrt{301}\,r^{3/2}/300<300\) and absolute integral at most
+one by support length. Take the Euclidean norms of the six
+bounds. Here \(c_W<6,\ b(S_H)\le45\) by the eleven primes
+and \(2\log p/(\sqrt p-1)\le4\). Thus \(A_0<7\cdot10^8\),
+\(d_1<34\). For any realization of the explicit diamond, on
+the **reference** unit ball, both maximum pure-path scores
+above are bounded by
+\[
+     4\cdot10^{11} e^{-10^{10} k_R}<10^{-12} k_R^{-4}.
+\]
+Indeed at most six terms \(P_j^{-1/5}\) enter the sum for
+two routes. Also at \(A,H\) the reference-unit 13 action
+error on every fitting subspace with intended dilates in this
+span is \(<100/\sqrt{k+1}\) at that record. In (7) use
+\(K<4056,\ Z\le2,\ \sqrt{\epsilon_2},CL\sqrt h
+\le1000 e^{-10^{10}k},\ \rho_{13}=1/(k+1)\), and divide by
+\(\sqrt{.9}\). All sampling hypotheses hold by (2). These
+are analytic bounds, independent of the smallest depth that
+the upstream existence theorem actually yields.
+
 For \(n\) supported at the source use (15) on \(T S_n J,\ S'_n T J\)
 and \(S'_n J'\) against \(J' U_n\). By (14) their omitted
 fractions are bounded respectively by
