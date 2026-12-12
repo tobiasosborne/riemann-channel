@@ -1,0 +1,10 @@
+Exact coefficients in ascending order after translation by 12
+P2      [8880, 3788, 590, 40, 1]
+P3-25P2 [13488, 132332, 63398, 12160, 1153, 54, 1]
+Numerical comparisons of inverse transforms and contour cancellation
+     c        g(0)      g(log 2)   max inv err   contour err
+ -0.25   13.0555493   -4.6282034    7.59e-13      2.67e-13
+  0.00   13.3753011   -4.6040453    6.54e-13      3.01e-13
+ 25.00   45.3504823   -2.1882408    1.19e-11      5.73e-11
+At c=25 the pole penalty in ordinary units is 1.102524107
+PASS  exact signs and independent numerical normalizations
