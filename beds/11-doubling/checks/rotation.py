@@ -104,7 +104,7 @@ def weights(p, b):
     return weight
 
 
-def measure(p, b):
+def measure(p, b, *, rounded=False):
     """Only finite characters, the two packet envelopes, the rotation and (3)."""
     assert prime(p) and (p - 1) % b**2 == 0 and b % 30 == 0 and b / sqrt(p) <= 1 / 16
     divisors = [d for d in range(1, b + 1) if b % d == 0]
@@ -128,11 +128,17 @@ def measure(p, b):
         keep = np.gcd(residue, b) == 1
         values = np.array([orbit[u] for u in residue[keep]])
         n = n[keep]
+        if rounded:
+            factors = np.sign(n) * (p // abs(n))
+            assert np.max(abs(factors) * sqrt(r)) <= sqrt(p)
+            reciprocal = factors / p
+        else:
+            reciprocal = 1 / n
         for a in divisors:
             labels = n * pow(a, -1, p) % p
             assert np.all((b * labels + p // 2) % p - p // 2 == n * (b // a))
             assert not np.any(cols[labels])
-            cols[labels, r - 1] = pref * sqrt(r) * values / n
+            cols[labels, r - 1] = pref * sqrt(r) * values * reciprocal
     assert np.vdot(cols[:, 0], cols[:, 1]) == 0
     size = weights(p, b)
     gram = cols.conj().T @ (size[:, None] * cols)
@@ -208,11 +214,14 @@ def main():
     print(" B       P      G11        G22      Re G12     Im G12       c       max error vs (10)")
     for b, p in [(30, 236701), (30, 921601), (60, 921601)]:
         gram = measure(p, b)
+        rounded = measure(p, b, rounded=True)
+        assert np.max(abs(rounded - gram)) <= 80 * log(p) / sqrt(p)
         comparison = reference({2: 1 if b == 30 else 2, 3: 1, 5: 1})
         error = np.max(abs(gram - comparison))
         assert np.min(np.linalg.eigvalsh(gram)) > 0
         print(f"{b:2} {p:7} {gram[0,0].real:10.6f} {gram[1,1].real:10.6f} "
               f"{gram[0,1].real:10.6f} {gram[0,1].imag:10.6f} {overlap(gram):10.6f} {error:11.6f}")
+    print("PASS  coefficient sizes and added error in the rounded version")
     print("Formal exponent pattern of the records, analytic values before error (6)")
     print("   k      c from (10)   absolute error from limit")
     limit = overlap(reference({}))

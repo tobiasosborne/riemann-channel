@@ -193,7 +193,17 @@ For the second bound use \((|D_k|+C_k)/d<4/(k+1)\). In particular the limit is \
 \]
 by expanding the modulus and denominator. All record dependence in the main term is through \(k\). The unipotent character order, the finite size rule and the first variation are extra choices on the available lifted data. This proves existence for the variation option in test 1 only.
 
-## 5. Checks and scope
+## 5. An integral version with smaller coefficients
+
+There is also a way to avoid the large common multiple in (2). In the same sum replace \(C_P/n\) by
+\[
+              \operatorname{sgn}(n)\left\lfloor P/|n|\right\rfloor
+\]
+and replace \(C_P\) by \(P\) in the external multiplier. Equivalently, on the sampled reciprocal cells replace \(1/n\) by the indicated signed integer divided by \(P\), before combining the cells. This is a linear rule on the packet span. The integer counts positive multiples of \(|n|\) up to the order of the subgroup. Each coefficient of an \(X(n/a)v\) is now an algebraic integer with all conjugates of absolute value at most \(\sqrt P\), since \(|n|\ge r\sqrt P\). This bound is relative to the integral seed (G3).
+
+After external normalization the change of either coefficient array in (G5) has norm at most \(\sqrt{8/\mu}/\sqrt P\). There are at most \(8M\sqrt P\) slots and the change per slot is at most \(P^{-3/4}/\sqrt{M\mu}\). Both old and new norms are bounded by \(\sqrt{8/\mu}\), since each coefficient has size at most \(P^{-1/4}/\sqrt{M\mu}\). By (3a), \(1\le |j|/\gcd(j,B^2)<P\) for \(j\ne0\), so \(\|A_Z\|\le(\log P)/2\). The operator in (G5) has norm at most \(\log P\). As \(\mu>1/5\), the extra error per entry is at most \(80\log(P)/\sqrt P\). With this added to (6), the coarse bound \(x^{-10^{12}}\), the sign and the overlap limit in §4 still hold.
+
+## 6. Checks and scope
 
 Run from the repository root with Python 3, NumPy and SciPy. The last command reads the public pinned archive in memory. It also accepts a local copy of that tar.gz as its sole argument.
 
@@ -212,5 +222,5 @@ python3 -B beds/11-doubling/checks/sources.py
 \]
   The differences tend to zero and so have positive and negative signs respectively.
 * [The rotation check](checks/rotation.py) tests (G2)–(G5) with actual four-row matrices and their permutations in a regular representation where the rotated seed leaves the initial span. It integrates (S2) independently using all \(B^2\) residues, the cyclic Fourier transform and real quadrature. This agrees with (10), using the corresponding exponents, within \(10^{-11}\) for \(B=30,60,90,150\).
-* The same script computes (1), (3), (G5) for three small congruent prime examples before scoring them. The largest observed entry discrepancy from the integral is about \(0.257\) at \(B=60,P=921601\). These examples have coarse sampling, far outside the record size bounds. A separate table evaluates the analytic main term (10) with the exponent pattern of the records. Neither table represents numerical evaluation of a full automorphic chain. The uniform error for actual records is proved in §4.
+* The same script computes (1), (3), (G5) for three small congruent prime examples before scoring them. It checks the extra error bound of §5 separately. The largest observed entry discrepancy from the integral is about \(0.257\) at \(B=60,P=921601\). These examples have coarse sampling, far outside the record size bounds. A separate table evaluates the analytic main term (10) with the exponent pattern of the records. Neither table represents numerical evaluation of a full automorphic chain. The uniform error for actual records is proved in §4.
 * [The source check](checks/sources.py) verifies the revision, line ranges and named markers in the upstream files. It checks references only. The geometric inputs, including the existence of the short integral source and the primitive label vanishing, are used as stated in those sources.

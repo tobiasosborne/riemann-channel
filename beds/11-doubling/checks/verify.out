@@ -7,6 +7,7 @@ Small congruent primes used as tests of the finite formulas only
 30  236701   0.699030   0.673046  -0.293716  -0.009944   0.428456    0.071728
 30  921601   0.677397   0.651921  -0.276285  -0.014838   0.416355    0.050094
 60  921601   0.855053   0.726871  -0.344355  -0.042646   0.440135    0.256631
+PASS  coefficient sizes and added error in the rounded version
 Formal exponent pattern of the records, analytic values before error (6)
    k      c from (10)   absolute error from limit
   28   0.711981864922   0.039674182557
