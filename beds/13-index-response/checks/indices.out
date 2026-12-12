@@ -1,0 +1,18 @@
+  B         P    norm T5        2,2        2,3        3,2    leakage   comm err  cut vs S2
+ 30    921601   0.214777   0.129954   0.024223   0.022145   0.195854   0.003966   0.107692
+ 60   3686401   0.214505   0.075244   0.028401   0.025023   0.228733   0.004699   0.082940
+120  14760001   0.214280   0.082834   0.032067   0.027791   0.241729   0.005026   0.111283
+PASS  all 49 uncompressed products, raw and across 36 residue classes by gcd
+PASS  log inverse and square, conductor and composite on every label within 1e-14
+PASS  independent pullback sums and repeated-compression identity within 1e-12
+PASS  bounds on the commutator, transfer, composition and cut vs integral
+B=60 fixed, finer meshes by direct summation
+               P        1/h          2,2          2,3          3,2      norm T5
+         3686401       32.0  0.075243784  0.028400562  0.025022847  0.214504809
+        58986001      128.0  0.057266679  0.018505141  0.019497521  0.221554634
+       943718401      512.0  0.055782288  0.001675127  0.002729781  0.222891033
+     15099519601     2048.0  0.055600149  0.000420793  0.000364864  0.223429094
+    241591939201     8192.0  0.055565957  0.000290799  0.000304431  0.223561488
+   3865470609601    32768.0  0.055558109  0.000026172  0.000042771  0.223595475
+  61847529105601   131072.0  0.055556191  0.000006570  0.000005695  0.223603964
+PASS  finest mesh vs the fixed-B limits within 0.0001
