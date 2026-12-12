@@ -148,31 +148,46 @@ For clarity one can insert rational words even on the controlled
 refinements of Bed 17. Require \(Q\mid Q',\ k'\ge k^2,\ P'\ge P^{16}\)
 on transfers, so \(B^2\mid B'\). Here \(Q=q_0d_{\rm aux}\).
 Use (8)–(9) of [Bed 17](../17-prime-completeness/arrows.md) unchanged.
-Count one step per transfer or ratio. For a fixed finite list of
-ratios interspersed anywhere among the transfers, with all intended
-intermediate packets fitting, the positive state error against the
-final intended encoding is
+Count one step per transfer or ratio. A word may now grow
+in length. Require its partial log times to stay in \([-T,T]\),
+counting each transfer as zero time. Define \(f_j\) by the same
+successive clipped ideal translations, leaving the profile unchanged
+at transfers. Write \(\mathcal A_\pi\) for the actual product and
+\(R_l\) for the final record. Then
 \[
- O_{F,W,\pi_{\rm ratios}}\left(
- \sqrt{b_{\rm end}}\left[
-     \sum_{j\ {\rm visited}}P_j^{-1/5}+
-     \sqrt{\frac{\sum_j\Omega(a_j b_j)}{k_{\rm start}+1}}
-                         \right]\right).                       \tag{5}
+ \begin{split}
+ \eta&=\sum_{j=0}^l P_j^{-1/5},\qquad
+ \rho=\sum_{j\ {\rm ratio}}\frac{\Omega(a_jb_j)}{k_j+1},\\
+ e&=\mathcal A_\pi J_{R_0}f-J_{R_l}f_l,\qquad
+ \|e\|_0\ll\eta+\sqrt\rho,\qquad
+ \mathcal N_l(e)\ll b_l(\eta+\sqrt\rho),\\
+ \|e\|_{+,l}&\ll_{F,W,T}\sqrt{b_l}(\eta+\sqrt\rho),
+ \qquad b_l=b_{R_l}.
+                                                               \tag{5}
+ \end{split}
 \]
-Count repetitions of a vertex in the sum. In particular this covers
-squeezing before or after a marked refinement, with vanishing errors
-for \(b_{\rm end}=o(k_{\rm start})\). It also covers paths of growing
-length with a fixed list of rational operations under the same bound.
+All three constants depend only on \(F,W,T\). Count repetitions
+of a vertex in the first sum. Ratio steps use the same record on
+both sides. Thus any fixed list of rational operations can be
+interspersed among arbitrarily many such transfers, with vanishing
+positive errors for \(b_l=o(k_0)\). For growing lists the displayed
+costs apply. If all intermediate packets fit, \(f_l\) is the
+translate by the sum of the times.
 
 To verify (5), expand (2) as an average over offsets \(q\) and fix
 one choice at each ratio. Divisor survival is independent of these
 choices. Each backwards ratio translates one exponent, discarding
 failures. The maximum atom argument of Bed 17 (14) bounds the
-final omitted fraction by \(O(\sum\Omega(a_jb_j)/(k_{\rm start}+1))\).
-Indeed the relative multiplicity factors on any old axis are at most
-\(1+2/k_j\) per transfer and their product is bounded. The scalar
-after stripping off sampling masses is the product of \(\sqrt{b_j/a_j}\)
-for this average.
+final omitted fraction by \(O(\rho)\).
+Indeed each ratio step kills at most \(v_p(a_j b_j)\) boundary
+exponents at \(p\) and only translates the survivors. The relative
+multiplicity factors on any old axis are at most \(1+2/k_j\)
+per transfer and their product is bounded since successive transfer
+depths at least square. Use a union bound over the discarded strips.
+After stripping off sampling masses the scalar on any consecutive
+part of the word is the product of \(\sqrt{b_j/a_j}\) on its ratio
+steps, bounded by \(e^T\) since it depends only on the two endpoint
+times. In particular there is no factor exponential in word length.
 
 Here is why the changing numerator residues cause no extra conductor
 cost. At a ratio use the real argument map
@@ -191,6 +206,13 @@ Now apply the proof of [Bed 17 (16)–(18)](../17-prime-completeness/paths.md)
 to this branch. Specifically replace the amplitude there by
 \(\sqrt{b/a}\) on ratio steps and use the argument map just given.
 The clipped profiles have uniformly bounded variation by monotonicity.
+More explicitly, with fixed residue data a prefix evaluates a
+single scaled copy of the input on a monotone list, cut to one
+interval, and the same is true of a suffix of ideal steps. Both
+amplitudes are bounded as above. In telescoping (16) keep the
+clipping in each ideal step, so the endpoint is exactly \(f_l\).
+An increment is a difference of two such profiles, and its
+subsequent ideal steps contract the ordinary norm.
 The squared integral of each increment is \(O_{F,W,T}(\delta_j)\)
 by integrating variation on a neighborhood of radius \(O_T(\delta_j)\),
 where \(\delta_j=B_j^2/\sqrt{P_j}\). Its conductor divides \(B_j^2\),

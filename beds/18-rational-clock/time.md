@@ -197,3 +197,65 @@ With \(U_s=e^{isH}\) this is precisely
 **all eigenvalues of (11) equal \(\alpha\)** by nilpotence.
 The spectral construction below uses its action on cyclic trials.
 Diagonalizing the raw map cannot produce the desired frequencies.
+
+## Motion before or after a change of record
+
+There is a stronger cutoff for (11) when \(W\) is fixed. Let
+\(J=\lceil(1+\log(v/u))/t\rceil\). Along any nonzero term
+of a length-\(J\) product of (2) the physical arguments satisfy
+\[
+ x_{j-1}\le e^{-t}x_j+2h,\qquad
+ u\le x_0\le e^{-Jt}v+2h/(1-e^{-t}).
+\]
+The right side is at most \(u/e+o(1)\) by (6) and Bed 17 (2).
+Thus \(V^J=0\) on the **whole window** eventually. One can also
+replace \(D_*\) by \(\min(D_*,J)\) in the clearance bound there.
+This fact avoids transporting a long tail of small residuals.
+
+Take any separated transfer path of [equation (5)](ratios.md)
+from record 0 to record \(l\), using the same fixed window.
+Let \(A_0=\log k_0\) and require \(b_l=o(A_0)\) as \(k_0\to\infty\).
+Consider either of the following insertions at any one vertex,
+using **that** vertex's own step, leaving the rest of the transfers
+unchanged.
+
+* The nearest step power for a bounded time \(s\) on \(J_0 f\),
+  when the desired translate fits with a margin.
+* The full map \(\mathcal C\) of (11) on \(J_0 v_g\).
+
+In the positive norm at the endpoint both results converge to the
+encodings of \(U_s f\) and \(v_g-g\), respectively. In particular
+the commutators across the path tend to zero on these inputs.
+Quantitatively put
+\[
+ d_0=\sqrt{k_0^{-7/8}A_0}+(1+k_0^{1/8})P_0^{-1/5}.
+\]
+The mesh term here uses that \(k_j^{1/8}P_j^{-1/5}\) at a
+later vertex is \(O(P_0^{-1/5})\), by Bed 17 (2) and
+\(P_j\ge P_0^{16}\). For every power through \(J\), or through
+\(|m|=O_T(1/t)\), (5) gives error \(O(\sqrt{b_l}\,d_0)\)
+against the endpoint encoding of the rounded clipped translation.
+Indeed partial times stay bounded, and the omitted fraction at
+the chosen vertex costs \(O(k_j^{-7/8}\log k_j)\). The pure
+transfer sum is \(O(P_0^{-1/5})\).
+
+For translation the remaining rounding error is
+\(O(\sqrt{(b_l+1+\log A_0)/A_0})\) by (8) at the endpoint.
+For (11) sum the power estimates with absolute weights below 3,
+using the finite cutoff just proved. The clipped ideal profiles at
+the endpoint give exactly the quadrature argument of (12). The
+remaining error is \(O(\sqrt{b_l+1+\log A_0}/A_0)\) by (8),
+since the local step is \(O(1/A_0)\). Both bounds tend to zero.
+The translation argument also works for any fixed number of
+fitting time segments inserted at different vertices. Round each
+time separately and apply (5) to the whole word.
+
+Such endpoint control is attainable. For example, prescribe an
+increasing cofinal sequence of bases first, including each whole
+predecessor and \(j!\) at stage \(j\) as in Bed 17. Their \(b_j\)
+are fixed independently of depths. At step \(j\) choose a
+sufficiently large admissible depth for the separation conditions
+and \(\log k_j\ge j^2 b_{2j}\). Then every stretch from \(j\)
+through at most \(2j\) satisfies the required bound. This is a
+condition on compared stretches. The unrestricted transport
+counterexamples of Bed 17 are unaffected.

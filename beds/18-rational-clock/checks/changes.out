@@ -1,0 +1,8 @@
+Synthetic changes, B^2 divides B', no admissible lifts or asymptotic size claims
+Even pairs 424 -> 28269, 15886 nonzero transfer rows
+Ordinary errors                 early       late      difference   positive upper
+3/2                          0.51936586  0.53533168  0.25692216    1.11799593
+3/2 then 2/3                 0.51941915  0.53150599  0.13978091    0.60825618
+Cayley, same step            0.57803826  0.56898797  0.09139575    0.39770830
+Cayley, 3/2 vs 4/3           0.57803826  0.58091093  0.06483186    0.28211564
+PASS  exact block membership, full intermediate arrays, Cayley equation
