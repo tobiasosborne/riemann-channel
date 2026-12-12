@@ -1,0 +1,11 @@
+Compact wave L=1, gamma multiplier by FFT, prime shifts in log position
+norm squared 45.350482311   real -52.384210442   prime sum -2.384210442   pole 50.000000000
+ordinary signed reading -0.0000000000
+Synthetic boxes, exact coherent cancellation of the winding state
+   layers   motion(2)      flat reading    winding reading
+       16   0.4530186      9.8658092    -40.2775336
+       64   0.1584458      2.4664588    -47.5435837
+     1024   0.0318461      0.1541537    -49.8458868
+    16384   0.0078219      0.0096346    -49.9903656
+  1048576   0.0009766      0.0001505    -49.9998495
+PASS  compact pole, direct gamma and prime contributions, winding defect
