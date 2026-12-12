@@ -53,6 +53,13 @@ primes. If a positive limiting scalar survives, at least
 primes. The proof uses the pinned lifting inputs for the
 geometric application only.
 
+## Returning to the original coherent measurement
+
+[Bed 28](../28-coherent-pole/REPORT.md) treats the complementary
+case of an unknown pole coefficient. It recovers the actual
+amplitude vector at zero scalar, and gives a hidden conductor
+example when the scalar can drift.
+
 ## Checks
 
 From the repository root with Python, NumPy and SciPy run

@@ -260,6 +260,15 @@ obtains all weights from positivity. The [principal-sector test](../25-common-re
 allows independent complex changes on every power within the
 unit disk.
 
+**Selecting the divisor line.** [Bed 28 (21)–(22)](../28-coherent-pole/launch.md)
+maximizes a mixed reading of two disjoint short zeta waves
+using the coherent Bed 22 variation. It selects a common launch
+with error \(O(P^{-1/5})\) up to phase, sufficient for the
+growing spectral schedule above. A [separate sign criterion](../28-coherent-pole/REPORT.md)
+shows exactly where scalar calibration or a boundary condition
+enters. Without either, [a hidden twist](../28-coherent-pole/twist.md)
+can fool any specified finite list of discrete-sector tests.
+
 ## 7. Can a finite-energy grid code realize it?
 
 **Stronger conjecture.** There are normalized approximants with joint real and finite-place displacement constraints and a physical evolution implementing the algebraic squeeze on encoded packets. At doubling the real cross-commutator in test 1 is \(-1\). A digit pair with \(XZ=-ZX\) contributes another \(-1\), making the joint operations commute. Demonstrating phase cancellation is easy. Producing the correct nonzero overlaps from the same constrained states is the challenge.

@@ -88,15 +88,16 @@ For every fixed \(L\ge1\) and sufficiently large records,
 \[
  \begin{split}
  50(1-\kappa_R)&+\sum_{n=p^r}
-     \frac{2\log p}{\sqrt n}[-g(\log n)](1-\Re C^R_{p,r})\\
+     \frac{2\log p}{\sqrt n}[-g(\log n)]\,(1-\Re C^R_{p,r})\\
  &=D_Rg(0)-G_R(w_L,w_L)
        +O((1+D_R)e^{-c' e^{2L}})+o_{R\to\infty,L}(1) .          \tag{7}
  \end{split}
 \]
 The last error is for fixed \(L\). To see the uniform truncation
 bound, the tail \(w-w_L\) has unit-order Sobolev norm and
-weighted \(L^1(e^{|y|}dy)\) and \(L^\infty(e^{|y|}dy)\) norms
-\(O(e^{-c'e^{2L}})\), where the last norm means
+weighted integral and weighted supremum norms
+\(O(e^{-c'e^{2L}})\), with exponential weight.
+The last norm means
 \(\sup e^{|y|}|w-w_L|\). The real-place multiplier grows at most
 logarithmically. The pole moments are bounded by the weighted
 integral. In a cross correlation at \(t\), the two exponential

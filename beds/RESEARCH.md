@@ -11,6 +11,12 @@ lost at two cutoffs](05-two-cutoff/REPORT.md). The older
 [handoff](../deprecated-2026-11-12/HANDOFF.md) records its own
 review standards.
 
+**Latest entry point.** [Selecting the divisor amplitudes](28-coherent-pole/REPORT.md)
+connects the original coherent pole to the measured clock.
+Two short disjoint waves select a launch. A separate sign test
+distinguishes flat states from slow phase rotations. A hidden
+quadratic twist shows what a finite list of sectors can miss.
+
 ## What operator is being built?
 
 In log position a change of scale is a translation. On smooth
@@ -45,6 +51,8 @@ arrays.
 | Integer masses in the original packet normalization, positive compact model and subcritical coefficients | [A primitive Dirichlet sector is forced](21-integer-masses/REPORT.md), including the conductor and pole convention. This does not derive integrality from the lift. |
 | Shared unit-disk multipliers at arbitrary powers, the full zeta pole, positivity and a pure point zeta sector | [All responses and the zeta scalar are forced](25-common-response/REPORT.md). With no scalar, positivity alone suffices. Existence implies RH for zeta. |
 | Canonical angular height, common divisor amplitudes and the layerwise pole operation | [A positive discrete zeta limit forces ordinary motion at every prime](25-common-response/layers.md). Tightness of the diagonal correction at bounded primes can replace discreteness. |
+| Unknown pole, unit-disk responses in zeta and zero scalar | [One completed-zeta sign test](28-coherent-pole/test.md) forces every response. On the [original coherent layers](28-coherent-pole/geometry.md) this selects the entire amplitude vector up to phase. |
+| Unrestricted coherent layers and a prescribed finite list of positive discrete sectors | [A hidden quadratic conductor](28-coherent-pole/twist.md) defeats this test under the respective GRH assumptions. A [single outer layer](28-coherent-pole/boundary.md) or [one digit of height averaging](28-coherent-pole/refinement.md) suffices for the sign criterion. |
 
 The [higher-degree question](23-higher-degree/REPORT.md) is separate
 and **provisional**. Raising a fractional-mass model to clear its
@@ -60,6 +68,10 @@ of the operator results uses this implication.
   invariant trace keeps a family of operations correlated with
   the columns. It does not construct an automorphism-invariant
   metric on the same columns that passes the doubling test.
+* Decide whether positive pure point limits in every primitive
+  sector, with the original coherent measurement and the same
+  layer vector, rule out all hidden twists and scalar escape.
+  The counterexample for each finite list depends on the list.
 * Control the constants in the fixed-window construction. In
   the first three-packet benchmark the [short taper](27-local-grid/short.md)
   cuts log length from 614.4 to 19.2 at 768 cells, before digit
@@ -72,6 +84,7 @@ of the operator results uses this implication.
   particular the proposed high-degree functions, before treating
   them as established mathematics.
 
+[Reproduce all 26 checks in Beds 19–28](VERIFICATION.md).
 The geometric chain cites [pinned declarations](11-doubling/geometry.md).
 The papers and finite checks in these beds do not constitute a
 fresh Lean build or an execution of an admissible automorphic

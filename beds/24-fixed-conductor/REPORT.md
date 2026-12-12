@@ -58,7 +58,9 @@ In a lift argument this leaves the real-place normalization, the
 character, the form of the prime terms and their ties across powers
 as substantive inputs. The result does not identify those inputs
 on a lift or apply directly to independent changes at different
-powers.
+powers. [A character and its conjugate](../28-coherent-pole/twist.md#a-zero-drift-control-on-just-the-odd-conductor-five-sector)
+give a counterexample to that extension on the actual divisor
+layers under the character's GRH.
 
 The [earlier argument](rigidity.md) gives a separate proof with
 no interval computation if GRH holds for this character and

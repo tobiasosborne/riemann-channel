@@ -14,7 +14,7 @@ then
 \[
  b g(0) \ \ge\ 50(1-\kappa)
        +\sum_{n=p^r}\frac{2\log p}{\sqrt n}
-                    [-g(\log n)](1-\Re C_n).                    \tag{1}
+                    [-g(\log n)]\,(1-\Re C_n).                    \tag{1}
 \]
 Here \(g(0)>0\) and \(g(t)<0\) for **every** \(t\ge\log2\).
 Consequently \(b\ge0\), and at \(b=0\) one has \(\kappa=1\)
@@ -133,7 +133,7 @@ resulting inverse transform by \(g_c\). For any finite real
 \[
  b g_c(0)\ge 2c(1-\kappa)+
    \sum_{n=p^r}\frac{2\log p}{\sqrt n}
-                  [-g_c(\log n)](1-\Re C_n).                     \tag{4}
+                  [-g_c(\log n)]\,(1-\Re C_n).                     \tag{4}
 \]
 Taking \(c=0\) detects every coefficient independently of the
 pole. Taking \(c=25\) and \(c=-1/4\) bounds the two directions of
