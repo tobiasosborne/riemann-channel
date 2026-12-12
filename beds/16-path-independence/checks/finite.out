@@ -1,14 +1,14 @@
-B,P = [(10, 401), (10, 601), (20, 1201), (40, 1601)] window [1,12)/ 24
-marked counts [32, 32, 72, 112]
-  23  live rows=    52  live parents=    24
-  32  live rows=    66  live parents=    26
-  6   live rows=    64  live parents=    26
-  23-32  different rows=    26  packet norm+ in [2.0749787,2.8857251]   D off window=1.0063576
-         dense spectral packet norm=2.65210749   all inputs=1.16167177
-  23-6   different rows=    12  packet norm+ in [1.6851678,2.3447754]   D off window=0.7646053
-         dense spectral packet norm=2.13667001   all inputs=0.78499331
-  32-6   different rows=    22  packet norm+ in [1.2227449,1.7009403]   D off window=0.6662203
-         dense spectral packet norm=1.57278124   all inputs=1.01248229
+B,P = [(10, 701), (20, 1201), (10, 1301), (20, 1601)] window [1,12)/ 14
+marked counts [64, 132, 88, 156]
+  23  live rows=    94  live parents=    60
+  32  live rows=   106  live parents=    60
+  6   live rows=   112  live parents=    62
+  23-32  different rows=    18  packet norm+ in [0.8831885,1.2089832]   D off window=0.4437834
+         dense spectral packet norm=1.12788632   all inputs=1.36446935
+  23-6   different rows=    20  packet norm+ in [0.8839766,1.1991214]   D off window=0.4233462
+         dense spectral packet norm=1.12000507   all inputs=1.06440681
+  32-6   different rows=    18  packet norm+ in [0.7176808,0.8655611]   D off window=0.3219788
+         dense spectral packet norm=0.81808380   all inputs=1.64009918
 B,P = [(10, 57601), (20, 232801), (10, 460301), (40, 921601)] window [1,12)/ 1
 marked counts [8448, 25476, 23888, 67584]
   23  live rows= 66914  live parents=  8448

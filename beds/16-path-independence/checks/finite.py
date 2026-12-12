@@ -180,6 +180,7 @@ def diamond(levels, dense=False):
         print(f"  {key:2}  live rows={action.nnz:6}  live parents={len(set(live)-{-1}):6}")
     # Introduce the packets and independent reference only AFTER all maps.
     u = x.packet()
+    assert np.linalg.matrix_rank(u) == 3
     basis = CELLS["packet_columns"](1, 6, [1, 2, 3])
     ref = basis.T @ CELLS["reference"](1, 6, 5) @ basis
     assert eigvalsh(ref, basis.T @ basis)[0] > .16 and ref[0, 1].imag < 0
@@ -214,7 +215,8 @@ def diamond(levels, dense=False):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to run the checks")
-    diamond([Level(b, p, 24) for b, p in ((10, 401), (10, 601), (20, 1201), (40, 1601))],
+    # Use Bed 10's four small primes for a direct cross-check of all three scores.
+    diamond([Level(b, p, 14) for b, p in ((10, 701), (20, 1201), (10, 1301), (20, 1601))],
             dense=True)
     diamond([Level(b, p, 1) for b, p in (
         (10, 57601), (20, 232801), (10, 460301), (40, 921601))])
