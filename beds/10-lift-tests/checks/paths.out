@@ -1,0 +1,15 @@
+B,P 10,701 -> 20,1601   window [1,12)/14   labels 64 -> 156   arrows 112   rank 62
+  sigma=0.66418038   ||T||0=1.32836076   empty rows=44   q=0.333333
+B,P 10,701 -> 20,1201   window [1,12)/14   labels 64 -> 132   arrows 96   rank 60
+  sigma=0.71367112   ||T||0=1.42734224   empty rows=36   q=0.333333
+B,P 20,1201 -> 20,1601   window [1,12)/14   labels 132 -> 156   arrows 130   rank 128
+  sigma=0.93065329   ||T||0=1.31614251   empty rows=26   q=0.000000
+B,P 10,701 -> 10,1301   window [1,12)/14   labels 64 -> 88   arrows 68   rank 60
+  sigma=0.85676197   ||T||0=1.21164440   empty rows=20   q=0.000000
+B,P 10,1301 -> 20,1601   window [1,12)/14   labels 88 -> 156   arrows 134   rank 86
+  sigma=0.77522159   ||T||0=1.55044319   empty rows=22   q=0.333333
+PASS  both cell subdivisions and all four independent packet encodings
+route 2 vs 6  norm+ 1.12000507  bounds [0.88397660, 1.19912137]
+route 3 vs 6  norm+ 0.81808380  bounds [0.71768079, 0.86556107]
+route 2 vs 3  norm+ 1.12788632  bounds [0.88318848, 1.20898322]
+PASS  nonzero finite path discrepancies, checked against the full spectral norm

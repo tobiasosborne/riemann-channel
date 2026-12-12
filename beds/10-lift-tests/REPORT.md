@@ -138,6 +138,22 @@ Indeed \(|D|\) dominates both signs of \(D\) and \(D^2/\log P'\) by the height b
 
 **Boundary of the result.** [Forward transport](../15-record-transport/stability.md) is uniformly bounded in the positive norms when both depth and level prime increase. [Reverse transport can be unstable](../15-record-transport/defects.md#reverse-direction). The [commutator norm on the entire marked space](../15-record-transport/all-pairs.md#failure-of-uniform-commutation-at-every-increase-of-depth) exceeds \(1/16\) whenever \(k'>k\). The six transported vectors retain the negative direction of test 4b for every pair. A coherent limit still needs a specified class of states and a comparison of different paths through the records.
 
+### 5b. Does the route through the records matter?
+
+Use the [same marked transport](../15-record-transport/geometry.md#incidence) on every leg. Fix a source \(R_1\), two possible intermediate records \(R_2,R_3\) and a common target \(R_6\). The subscripts label the resolutions in a subdivision test. They impose no ratios on the record depths or level primes. Write \(T_{ji}:R_i\to R_j\) on the marked data. Form three actual maps before specifying an input family,
+\[
+ P_6=T_{61},\qquad P_2=T_{62}T_{21},\qquad P_3=T_{63}T_{31}.
+\]
+The second leg acts on the entire output of the first, with the same intermediate marking. For each distinct pair of routes measure
+\[
+ e_{ab}=\sup_{f^*G f=1}\|(P_a-P_b)V_{R_1}f\|_{+,R_6}.
+\]
+Use the same reference input Gram and the same full target norm as in 5a. The exact mass factors telescope, so any disagreement comes from the label maps. Repeat with the three scale packets from 5a and distinguish fixed inputs from normalized differences depending on the record.
+
+**Long paths.** Specify the admissible refinements and the limit in which \(e_{ab}\) should vanish. Distinguish an estimate for each fixed path length from one uniform over paths of growing length. A single bound \(C>1\) on each step alone permits amplification by \(C^l\) over \(l\) steps. Track the costs on the integral modules along the same paths.
+
+**Finite control.** The [four-level check](checks/paths.py) compares subdivision by 2 then 3, by 3 then 2 and directly by 6. Those cell identities are exact. The [small synthetic example](checks/paths.out) uses level primes \(701,1201,1301,1601\) and the window \([1,12)/14\). It evaluates each discrepancy by diagonalizing the full target derivative and checks the enclosures of 5a. The records are outside the admissible size range. Nonzero discrepancies here test sensitivity to the route and do not determine the limit.
+
 ## 6. Does the lift generate the observed dynamics?
 
 **Conjecture.** On the limiting cyclic span, squeezing has the Cayley transform and generator of Bed 09. Test the action independently of the metric whenever the geometric construction provides one. The compact test is \(v=(\partial_y+1/2)g\), \(Cv=v-g\). Measure \(\|\widetilde C V_Rv-V_R(v-g)\|/\|V_Rv\|\), plus the norm leaking outside the packet sector. Merely assembling the reference action from overlaps tests the predicted compression, without verifying that the geometric operator acts that way.
@@ -166,6 +182,7 @@ python3 -B beds/10-lift-tests/checks/grid_bound.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/targets.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/dilation.py
 OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/transport.py
+OPENBLAS_NUM_THREADS=1 python3 -B beds/10-lift-tests/checks/paths.py
 ~~~
 
 The [dilation checks](checks/dilation.out) verify the reference isometry on complete source cells and both orders of the product at resolutions 6 and 12. They use cell endpoints and the arithmetic reference alone. The tests on actual vectors must also control the components outside the encoded cells.
