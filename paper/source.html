@@ -1,0 +1,265 @@
+%% front|Research paper
+<h1>Riemann<br><i>Channel</i></h1>
+<p class="caption"><span>Plate I &nbsp; / &nbsp; Tripling</span>Multiplication by three<br>modulo 257. In red, the first<br>sixteen steps from seven.</p>
+<figure class="art">[[triple]]</figure>
+<div class="subtitle">Dilation, arithmetic overlaps<br>and the measured clock<small>A synthesis of the Riemann Channel research programme &nbsp; / &nbsp; December 2026</small></div>
+%% contents|Abstract and contents
+<h2>How to read a dilation</h2>
+<p class="lede">A finite shift can have only zero eigenvalues and still carry useful spectral information in the overlaps of a single moving wave.</p>
+<p>We describe a construction on theta lifts in which integer label operations approximate dilation. A first variation of the metric records prime powers. Measuring the input and output of a bounded transform gives finite Hermitian matrices. Assuming Dirichlet GRH in the chosen sector, their extended resolvents converge in Hilbert–Schmidt norm to those of a generator with one direction per distinct zero ordinate.</p>
+<p>We then ask which choices are forced. Two disjoint waves select a divisor state for a specified coherent measurement. A completed-zeta test detects every contractive prime-power defect at zero scalar drift. A hidden twist escapes any prescribed finite set of character tests.</p>
+<nav class="toc">
+<a href="#origin"><span>03</span>From a walk to an overlap<small>Origins &nbsp; / &nbsp; 03</small></a>
+<a href="#form"><span>04</span>The arithmetic measurement<small>I &nbsp; / &nbsp; 04–06</small></a>
+<a href="#lift"><span>07</span>The finite geometry<small>II &nbsp; / &nbsp; 07–09</small></a>
+<a href="#space"><span>10</span>The spectrum of measured motion<small>III &nbsp; / &nbsp; 10–14</small></a>
+<a href="#rigidity"><span>15</span>What positivity can determine<small>IV &nbsp; / &nbsp; 15–18</small></a>
+<a href="#winding"><span>19</span>Selecting the initial state<small>V &nbsp; / &nbsp; 19–21</small></a>
+<a href="#cost"><span>22</span>The physical cost and open problems<small>VI &nbsp; / &nbsp; 22–23</small></a>
+<a href="#sources"><span>24</span>Evidence and sources<small>Colophon &nbsp; / &nbsp; 24</small></a>
+</nav>
+<div class="note"><b>Reading convention</b> Each running title links here. The numbers at the foot of a page link to research folders, called beds, with longer proofs and checks. This AI-assisted paper presents the arguments at different levels of detail. It assumes the cited lifting results.</div>
+%% origin|Origins|03 04 05 06:discussion.md 07:proof.md 08
+<h2>From a walk to an overlap</h2>
+<p>The first walker jumps at primes. A Hecke operator determines the landing probabilities. In the discriminant 11 example a positive-rate walk on two ideal classes realizes a smoothed logarithmic derivative over the good primes at finite cutoff. Under the corresponding zero-line hypothesis the decay signal has peaks at the zeros.</p>
+<figure>[[strip]]<figcaption><b>Plate II</b> Three elementary label operations on a circle. Red follows up to sixteen steps of one orbit. The actual lifted shifts have boundaries.</figcaption></figure>
+<h3>A loss of information</h3>
+<p>In the determinant argument studied next, the final comparison cancels a term common to two cutoffs. One can change a common kernel, preserving the recorded counts and diagonals, and make a two-scale Gram indefinite. The question became how to take a mixed measurement <em>before</em> this cancellation.</p>
+<p>The November discussion led to a variation of a theta norm. Bed 08 derives positivity from strong upstream determinant and analytic estimates that also suffice to place the zeros on the critical line. Here we state the zero-line input explicitly wherever the spectral interpretation uses it.</p>
+<div class="note"><b>Change of question</b> The programme studies what kind of operator the arithmetic can support, and how much of its measurement the geometry selects. No new proof of GRH is claimed here.</div>
+%% form|I &nbsp; / &nbsp; The measurement|07:proof.md 09:dilation.md
+<h2><i>1</i> The arithmetic form</h2>
+<p>Take compactly supported, piecewise smooth profiles of bounded variation in log position. Pairings are antilinear in the first slot. Put \(x=e^y\) and use the unitary change of ordinary coordinates</p>
+\[u(y)=e^{y/2}f(e^y),\qquad U_t f(x)=e^{-t/2}f(e^{-t}x).\]
+<p>Then \(U_tu(y)=u(y-t)\). For two profiles write \(R(t)=\langle f,U_tg\rangle_{L^2(dx)}\) and \(F_a(f)=\int_0^\infty f(x)x^{a-1}\,dx\). Fix a primitive character \(\chi\) of conductor \(q\), including the trivial character at \(q=1\). Set \(\delta=(1-\chi(-1))/2\), \(\lambda=(1+2\delta)/4\) and \(\psi=\Gamma'/\Gamma\).</p>
+<h3>Three contributions</h3>
+<p>With \(R_\pm(s)=R(t\pm s)\), the real place and conductor give</p>
+\[A(t)=\bigl(\log(q/\pi)+\psi(\lambda)\bigr)R(t)\]
+\[\quad+\int_0^\infty\frac{e^{-(\delta+1/2)s}}{1-e^{-2s}}\,[2R(t)-R_+(s)-R_-(s)]\,ds.\]
+<p>The directed prime echo, including all \(n=p^j\) with \(j\ge1\), is</p>
+\[B(t)=\sum_{n=p^j}\frac{\log p}{\sqrt n}\bigl[\chi(n)R_-(\log n)+\overline{\chi(n)}R_+(\log n)\bigr].\]
+<p>Only at conductor one do we add the two crossed moments</p>
+\[P(f,g)=\overline{F_0(f)}F_1(g)+\overline{F_1(f)}F_0(g).\]
+<div class="blue">\[E_\chi(f,U_tg)=A(t)-B(t)+{\bf1}_{q=1}P(f,U_tg).\]</div>
+<p>The bracket in the integral is \(O(s)\) at zero by bounded variation. If the shifted inputs fit inside a log interval of width \(T\), every prime power contributing has \(n&lt;e^T\). The prescription for an entry uses no zero ordinates.</p>
+%% overlap|I &nbsp; / &nbsp; A numerical signature|09:dilation.md 10:checks/targets.out 11
+<h2><i>2</i> The doubling experiment</h2>
+<p>Consider reciprocal packets \(f_r(x)=\sqrt r\,{\bf1}_{[r,2r)}(x)/x\). They are dilates of one packet, with ordinary squared norm \(1/2\). For \(t\ge0\), integrating \(e^{t/2}/x^2\) from \(e^t\) to 2 when the intervals overlap, then using symmetry, gives</p>
+\[R(t)=\bigl(e^{-|t|/2}-\tfrac12e^{|t|/2}\bigr)_+.\]
+<figure>[[overlap]]<figcaption><b>Plate III</b> Conductor 5 with \(\chi(2)=i\). At each scale \(r\), the dashed curve gives \(2R(\log r)\). The <span class="blue">real</span> and <span class="red">imaginary</span> parts of \(E_\chi(f_1,f_r)\) are divided by the common arithmetic diagonal. The three dots mark \(r=2\).</figcaption></figure>
+<p>At doubling, \(R(\log2)=0\). No reverse shift can meet the support. The two forward shifts with nonzero overlap are 2 and 3, with opposite phases. Thus, writing \(G_{rs}=E_\chi(f_r,f_s)\),</p>
+\[\Im G_{12}=-\frac{\log2}{2\sqrt2}+\frac{\log3}{6\sqrt2}=-0.1155918360\ldots\]
+<p>The real integral gives \(\Re G_{12}=-0.2573012784\ldots\) and \(G_{11}=0.3752692895\ldots\). Consequently \(|G_{12}|/G_{11}=0.7516560475\ldots\). A scalar multiple of the ordinary form changes the denominator while leaving this mixed entry intact.</p>
+%% loop|I &nbsp; / &nbsp; Phase and prime powers|10 12 13:output.md
+<h2><i>3</i> What magnitude misses</h2>
+<p>Conjugating the character leaves the magnitude invariant. To test orientation while allowing an independent change of phase of every packet, follow a loop through three scales. Each packet phase occurs once in each direction and cancels.</p>
+\[W=\frac{G_{12}G_{23}G_{31}}{G_{11}G_{22}G_{33}}=0.1705418683+0.0282811060\,i\quad\text{(rounded)}.\]
+<table><thead><tr><th>Entry</th><th>Real</th><th>Imaginary</th></tr></thead><tbody>
+<tr><td>1 → 2</td><td>−0.2573012784</td><td>−0.1155918360</td></tr>
+<tr><td>2 → 3</td><td>−0.0464764601</td><td>−0.1414880758</td></tr>
+<tr><td>3 → 1</td><td>+0.0129295567</td><td>−0.2170948725</td></tr>
+</tbody></table>
+<p>Reversing the character conjugates \(W\). The Gram eigenvalues are about 0.07791, 0.23633 and 0.81157. Positivity alone leaves the orientation undetermined. A change to the scalar normalization can even reverse it.</p>
+<h3>Separating 4, 5 and 6</h3>
+<p>At resolution six, ordinary-normalize the reciprocal cells on \([1,7)\). Subtract the measured Gram from the real-place matrix including the conductor. In row 6 multiply column \(j\), for \(6n\le j&lt;7n\), by \(\sqrt{j(j+1)/42}\). The twenty entries have the following limits.</p>
+<table><thead><tr><th>Index</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+<tbody><tr><td>Response</td><td>\(i\log2\)</td><td>\(-i\log3\)</td><td>\(-\log2\)</td><td>0</td><td>0</td></tr></tbody></table>
+<p>At 4 the base prime still supplies the logarithm. At 5 the character vanishes. At 6 a single prime shift cannot move both axes. Nevertheless the label operations at 2 and 3 compose to the one at 6.</p>
+%% lift|II &nbsp; / &nbsp; Finite geometry|11:geometry.md 11:sampling.md 19:height.md
+<h2><i>4</i> A variation on lifted columns</h2>
+<p>At a fitting record of depth \(k\), take a modulus \(B\) and level prime \(P\) with \(B^2\mid P-1\). For the first experiments \(B=(18480\cdot9239)^k\). Write \(M\) for the number of divisors, \(\mu=\varphi(B)/B\) and \(\ell_p=1+v_p(B)\). The pinned geometric inputs supply a nonzero seed and translates with distinct modulation labels. Denote the normalized lifted translates by \(e_t\), \(t\in\mathbb F_P\).</p>
+<p>In the odd sector put \(f^-(u)=\operatorname{sgn}(u)f(|u|)/\sqrt2\). Encode a packet by summing over positive denominators \(d\mid B\) and integers \(0&lt;|m|&lt;P/2\) coprime to \(B\), with division of the label in the finite field.</p>
+\[Jf=\frac{P^{-1/4}}{\sqrt{M\mu}}\sum_{d,m}\chi(m)f^-(m/\sqrt P)\,e_{m/d}.\]
+<p>For the two disjoint packets the original terminal pairing is zero. A level rotation \(W\) exchanges the two unipotent directions. With the modulation label written \(j/B\), \(j\) centered, assign height zero at \(j=0\) and otherwise</p>
+\[A(j/B)=\log\frac{|j|}{\sqrt P\gcd(j,B^2)}.\]
+<p>This is the log of the nearest angular distance in cycles times the order of the nearest \(B^2\)-th root and \(\sqrt P\). Differentiate the squared terminal norm after applying \(e^{zA/2}We^{zA/2}\) at real \(z=0\). Unitarity gives the signed derivative</p>
+<div class="blue">\[D=A+W^*AW.\]</div>
+<p>The finite Fourier mixing comes from the rotation. The character encoding, the axes and this particular metric variation are choices made in the construction.</p>
+<div class="note"><b>Finite bound</b> For applicable initial records with size parameter \(x\ge e\), Bed 11 bounds the error in the normalized doubling magnitude by \(6x^{-10^{12}}+4/(11\log_2 x+7)\), without GRH.</div>
+%% transport|II &nbsp; / &nbsp; Comparing records|13 14 15 16 17
+<h2><i>5</i> What survives refinement</h2>
+<p>Each divisor supplies an exponent between 0 and \(\ell_p-1\) at \(p\). Shifting it by \(j\) leaves a fraction \((1-j/\ell_p)_+\) of starting positions. In the local Fourier calculation an unramified shell change contributes \(-p^{-j/2}\log p\). The real overlap and the unit character supply the shifted correlation and its phase. A single log height changes just one shell coordinate.</p>
+<p>For a fixed window only finitely many powers matter. Increase the prime support to include these and let each relevant depth grow. Sampling errors and boundary fractions vanish. This gives the prime part on page 4, with the real term supplied by the archimedean calculation.</p>
+<h3>Motion and comparison</h3>
+<p>Restriction within the pre-reduction unit sectors, with fixed origins, gives exact index multiplication before compression. The unweighted adjoint implements dilation. For a fixed supported span the full action error is \(O(k^{-1/2})\) and the pairing error is \(O(k^{-1})\) in the initial family. The full error is measured using \(I+|D|\), since the signed variation has negative directions even on some small residual spans.</p>
+<p>Between records one follows parent labels, with mass factors in the ordinary metric. On fixed packets the allowed two-leg paths have vanishing discrepancy. Adding 13 and 17 in either order gives the same limiting entries at a common successor.</p>
+<div class="result">The stronger operator assertion fails. Some four-record diagrams have a discrepancy with lower limit at least \(\sqrt2/11\) in operator norm.</div>
+<div class="note"><b>Quantifiers</b> A suitable increasing family incorporates every prime with summable errors. Unrestricted changes of prime support can make even fixed-packet transport unstable. The comparison identifies neither entire twisted modules nor their metrics.</div>
+%% vacuum|II &nbsp; / &nbsp; The zero mode|19 22:operator.md 22:necessity.md 25:layers.md
+<h2><i>6</i> The two boundary moments</h2>
+<p>In the trivial sector the bare derivative omits two terms. Let the constant translation mode read the ordinary integral of a packet. Inserting the inverse angular weight before projecting reads its integral against \(dx/x\). Pair the two outputs in both orders. This gives the crossed moments \(P(f,g)\) of page 4 in the limit.</p>
+<p>A nonprincipal character sums to zero over the units. Consequently both readings vanish in the limit there. One operation on the array therefore works across conductors. In the limiting trivial sector the growing and reflected modes have translation exponents \(1/2\) and \(-1/2\). The Laplace argument of Bed 22 forces both in a stationary finite-rank correction making motion bounded. The minimum-rank correction is unique.</p>
+<h3>What still depends on a choice?</h3>
+<p>The seed can be removed by retaining the input projector onto all allowed seeds and taking a normalized trace. The columns and apparatus must rotate together. Averaging the apparatus alone loses the doubling signal.</p>
+<p>Suppose real lengths depend on ratios, finite costs depend on the isomorphism class of an index step and successive costs add. Fix the real log unit and assign cost \(w_p\) to a prime step. The variance of the heights of the copies of numerator one is</p>
+\[\frac1{12}\sum_{p\mid B}(\ell_p^2-1)(w_p-\log p)^2.\]
+<p>Indeed the exponents are independent uniform integers in their respective ranges. Each has variance \((\ell_p^2-1)/12\). Minimizing dispersion fixes every \(w_p=\log p\) in this class.</p>
+<div class="note"><b>Limitation</b> The group action supplies the finite Fourier symmetry. Locality, additivity and the dispersion criterion are extra assumptions. Coherent projection and a separate projection on each layer also respond differently to relative phases.</div>
+%% space|III &nbsp; / &nbsp; The limiting space|07:proof.md 09:dilation.md 18:spectrum.md
+<h2><i>7</i> One direction per ordinate</h2>
+<p><b>Spectral input</b> Assume GRH for the primitive character under study. The explicit formula pairs each evaluation at a zero with evaluation at its reflection. On the critical line these coincide. With \(\widehat u(\xi)=\int u(y)e^{i\xi y}\,dy\) and log profiles \(u,v\) of \(f,g\), we have</p>
+\[E_\chi(f,g)=\sum_{\gamma\ {\rm distinct}} m_\gamma\,\overline{\widehat u(\gamma)}\,\widehat v(\gamma).\]
+<p>Here \(m_\gamma\) is the order of the zero at \(1/2+i\gamma\). The sum converges absolutely by the \(O(1/|\gamma|)\) transform decay and logarithmic unit-interval zero count. Quotient the null vectors and complete for this form. Translation multiplies the \(\gamma\)-coordinate by \(e^{it\gamma}\). Its generator on smooth compact tests is</p>
+\[H=i\partial_y=i(x\partial_x+1/2),\qquad U_t=e^{itH}.\]
+<p>The full domain consists of sequences that remain square summable with weights \(m_\gamma\) after multiplication by \(\gamma\).</p>
+<h3>Why the completion sees every coordinate</h3>
+<p>The reciprocal packet has transform \((1-2^{-1/2+i\xi})/(1/2-i\xi)\), nowhere zero on the real axis. A vector orthogonal to all its translates gives an absolutely summable exponential series vanishing identically. Multiply by \(e^{-it\gamma_0}\) and average on \([-T,T]\). Dominated convergence isolates the coefficient at \(\gamma_0\). As this works at every ordinate, the vector is zero.</p>
+<p>The squared norm of the projection of a packet onto an energy therefore determines the order by division by \(|\widehat u(\gamma)|^2\), when nonzero. Even a multiple zero contributes just one coordinate.</p>
+<div class="note"><b>Two uses of the formula</b> We construct entries using the real integral, prime powers and moments. The spectral sum proves their sign and identifies the completion under the stated hypothesis.</div>
+%% tick|III &nbsp; / &nbsp; Rational time|13:restriction.md 18:ratios.md 18:time.md
+<h2><i>8</i> How small is a tick?</h2>
+<p>Let \(E_a\) split an input into its \(a\) children with the ordinary isometric normalization where it fits. To implement the ratio \(a/b\), collect the result against the \(b\)-blocks, using the ordinary adjoint. A step is \(V=E_b^*E_a\). The product must keep track of the intermediate labels. A round trip can lose layers even when its net displacement is zero.</p>
+<figure>[[trace]]<figcaption><b>Plate IV</b> For \(j=1,\ldots,23\), top to bottom, the signed distance from \(j\log2\) to the nearest multiple of \(\log3\). Take the larger power divided by the smaller. Row 8 gives the tick \(\log(256/243)=0.052116\ldots\).</figcaption></figure>
+<p>At a prime \(p\), let \(r_p\) be the range of the partial sums of signed exponents, including the initial zero. A starting layer must accommodate both extrema. Before physical clipping, the fraction retained on that axis is \((1-r_p/\ell_p)_+\). The fractions multiply over primes.</p>
+<p>The record rule selects close powers with log ratio \(k^{-1/8}\le t=O(1/\log k)\). There is enough depth to run through a fixed time interval with vanishing loss. Rounding the requested time to the nearest tick and applying actual adjoints for negative steps yields translation in the limit.</p>
+<div class="note"><b>Boundary effect</b> On each finite record repeated forward motion exhausts a divisor axis. Hence \(V\) is nilpotent. Its spectrum alone cannot approximate that of the translation group.</div>
+%% readout|III &nbsp; / &nbsp; One moving wave|09:dilation.md 18:time.md 18:spectrum.md
+<h2><i>9</i> From records to a matrix</h2>
+<p>Fix the order-four sector \(\chi(2)=i\) modulo 5. Let \(L=\log2\), \(\omega=2\pi/L\). Use one real launch on \([0,L]\), extended by zero, and its differentiated profile</p>
+\[g(y)=e^{-y/2}(1-\cos\omega y)/\omega,\qquad v=(\partial_y+1/2)g.\]
+<p>The bounded transform \(C=(H-i/2)(H+i/2)^{-1}\) satisfies \(Cv=v-g\). Indeed \(H+i/2=i(\partial_y+1/2)\). The transform of \(v=e^{-y/2}\sin(\omega y)\) has numerator \(\omega(1-e^{(-1/2+i\xi)L})\) and denominator \((1/2-i\xi)^2+\omega^2\). Thus \(v\) is cyclic by the preceding argument.</p>
+<h3>Two differences of the same observations</h3>
+<p>Write \(Z_j\) for the actual rounded translate of the encoded launch at time \(s_j\), using adjoint steps when necessary. Set \(\alpha=e^{-t/2}\) and form</p>
+\[X_j=(Z_j-\alpha VZ_j)/t,\qquad Y_j=(\alpha Z_j-VZ_j)/t.\]
+<p>Exactly \(Y_j=(\alpha I-V)(I-\alpha V)^{-1}X_j\). The inverse is a finite polynomial by nilpotence. Every eigenvalue of this raw transform is \(\alpha\). The two differences converge instead to translates of \(v\) and \(v-g\) in the sense of the packet estimates.</p>
+<p>Measure the pairs of columns with the signed derivative \(D\). If the input Gram \(G=X^*DX\) passes the conditioning test, set \(K=X^*DY\) and take the unitary polar factor</p>
+\[Q=\operatorname{polar}(G^{-1/2}KG^{-1/2}).\]
+<p>Off the fixed space of \(Q\), the measured clock is the Hermitian matrix</p>
+<div class="blue">\[H_R=\tfrac i2(I+Q)(I-Q)^{-1}.\]</div>
+<div class="note"><b>Phase convention</b> An eigenvalue \(e^{i\phi}\ne1\) of \(Q\) gives the energy \(-\tfrac12\cot(\phi/2)\). The point 1 corresponds to infinity.</div>
+%% convergence|III &nbsp; / &nbsp; Convergence|09:dilation.md 18:spectrum.md
+<h2><i>10</i> The spectral conclusion</h2>
+<p><b>Theorem under the lifting inputs and sector GRH</b> Along a cofinal increasing family use the conditioning rule below. Identify the finite measured spaces with the corresponding limiting trial spaces by Gram comparison. Extend each resolvent by zero off its retained subspace. Then</p>
+\[\left\|(H_R+i/2)^{-1}_{\rm ext}-(H+i/2)^{-1}\right\|_{\rm HS}\longrightarrow0.\]
+<p>On any bounded interval whose endpoints are outside the spectrum, the spectral projections converge in norm. Their ranks eventually agree.</p>
+<h3>Proof outline</h3>
+<p><b>1</b> The ideal trial projections \(P_n\) tend strongly to the identity by cyclicity and the dense time meshes. The zero count makes \(C-I=-i(H+i/2)^{-1}\) Hilbert–Schmidt. Thus \(\widetilde B_n=I+P_n(C-I)P_n\) converges to \(C\) in Hilbert–Schmidt difference norm.</p>
+<p><b>2</b> For a right singular vector \(e_j\) of the compression, \(1-s_j\le\|(C-\widetilde B_n)e_j\|\). Sum squares to control the polar correction in Hilbert–Schmidt norm. The extension of the unitary is identity on the complement, so subtracting identity discards the fixed space exactly.</p>
+<p><b>3</b> Put \(A=\log k\). Try \(s_j=j/n\), \(|j|\le n^2\), \(n\le\sqrt{\log A}\). Among supported, padded windows with all required primes, keep the largest \(n\) with measured minimum Gram eigenvalue at least \(A^{-1/4}\). Every fixed mesh eventually passes. The lifting estimates in Bed 18 bound the extra Hilbert–Schmidt error at this mesh by \(A^{-1/4+o(1)}\).</p>
+<p><b>4</b> In the inverse Cayley identity the resolvent is \(i(Q-I)\). This proves the claimed convergence. Isolated arcs away from 1 then give the spectral projections by contour integration.</p>
+<div class="note"><b>Conditioning</b> The Gram test uses only the record and launch. It selects increasingly fine meshes without fitting to any zero location.</div>
+%% experiment|III &nbsp; / &nbsp; Numerical experiment|18:checks/spectrum.py 18:checks/spectrum.out
+<h2><i>11</i> Six energies, read blind</h2>
+<p>Use the complete arithmetic integral in place of sampling a lift. For power-search bounds 8, 19, 84 and 485 take strides 2, 5, 20 and 22 ticks and radii 20, 45, 96 and 225 strides. Assemble the two differences from the autocorrelation of \(g\). After diagonalization, scan the phase-corrected Dirichlet function for sign changes.</p>
+<figure>[[eigen]]<figcaption><b>Plate V</b> The three energies on either side of zero. Open markers are the independent references. At this scale the errors in the 451-state experiment are invisible.</figcaption></figure>
+<table><thead><tr><th>Energy</th><th>Reference</th><th>Absolute error</th></tr></thead><tbody>
+<tr><td>−11.283023</td><td>−11.282896</td><td>0.0001261</td></tr>
+<tr><td>−9.443007</td><td>−9.442931</td><td>0.0000758</td></tr>
+<tr><td>−4.132911</td><td>−4.132904</td><td>0.0000068</td></tr>
+<tr><td>+6.183600</td><td>+6.183578</td><td>0.0000216</td></tr>
+<tr><td>+8.457284</td><td>+8.457229</td><td>0.0000544</td></tr>
+<tr><td>+12.675141</td><td>+12.674946</td><td>0.0001950</td></tr></tbody></table>
+<p>Across the four runs the largest absolute discrepancy falls from 0.4846 to 0.03222, 0.000813 and 0.000195. The price is poorer conditioning. The input Gram condition number rises from \(4.66\times10^4\) to \(6.92\times10^7\).</p>
+<div class="note"><b>Scope</b> Errors use unrounded values. This calculation omits the divisor boundaries and finite sampling of a lift. The sign-change scan makes no completeness claim.</div>
+%% rigidity|IV &nbsp; / &nbsp; Inverse questions|20 21 23 24 25
+<h2><i>12</i> Can the spectrum be wrong?</h2>
+<p class="lede">Yes. Strict positivity and compact resolvent can coexist with complete silence at the first several primes.</p>
+<p>In the odd sector modulo 5 retain the real-place term at its original speed. Multiply every response on the tower \(p,p^2,\ldots\) by one real \(c_p\). Add \(b\) times the ordinary inner product. The term \(b\) is indistinguishable from a change of the log conductor in the diagonal term alone.</p>
+<h3>Compactness with drift</h3>
+<p>With \(b=1\) the construction of Bed 20 allows \(0\le c_p\le\log p/(2\sqrt p)\) and vanishing on any finite initial segment. It rounds a positive real-place density to a fine spectral grid. Nearby primes offer four phases. A short-interval estimate bounds the quadrature error by positive parts of entire towers. Convex separation selects one set of nonnegative coefficients and grid masses working simultaneously for every compact test.</p>
+<p>The grid is discrete with shrinking masses. A separate construction, conditional on RH and the three nonprincipal GRH statements modulo 5, gives equal masses \(1/K\) for sufficiently large real \(K\). Its proposed higher-degree consequences remain provisional.</p>
+<h3>Fixing the mass unit</h3>
+<p>Allow independent coefficients \(b_{p,j}\) in place of \(\chi(p^j)\) with \(|b_{p,j}|\le C p^{j\theta}\), \(\theta&lt;1/2\). In the degree-one model, positivity, compact resolvent and <em>integer</em> masses in the normalization of page 10 force a primitive Dirichlet character, conductor and matching pole convention. Integer residues make the continued logarithmic derivative integrate to a single-valued completion. Its theta transformation recovers the character.</p>
+<div class="note"><b>Units matter</b> Multiplying all masses by \(K\) also scales the gamma term. This changes degree. An integral lattice at finite level has yet to imply the required spectral integrality.</div>
+%% conductor|IV &nbsp; / &nbsp; Fixed conductor|24:theta.md 24:interpolation.md 24:first-primes.md
+<h2><i>13</i> Fixing the diagonal</h2>
+<p><b>Converse with interval certificate</b> Return to one real multiplier \(c_p\) per tower, \(p\ne5\), and \(\chi(2)=i\) modulo 5. Positivity on smooth compact log waves implies \(b\ge0\). At \(b=0\) it forces \(c_p=1\) for every \(p\ne5\). The implication allows either sign of \(c_p\) and uses neither a zero-line hypothesis nor compactness.</p>
+<div class="result">Deleting the entire tower at 2 costs at least \(1/80\) in the ordinary scalar.</div>
+<p>The weighted bound controls all towers. The first three have sharper bounds.</p>
+\[\left(\sum_{p\ne5}(1-c_p)^2p\log^2p\,e^{-.76p-1.14\min(p,23)}\right)^{1/2}\le10^4b.\]
+<table><thead><tr><th>Prime</th><th>2</th><th>3</th><th>7</th></tr></thead><tbody><tr><td>Bound on absolute defect</td><td>80 <i>b</i></td><td>120 <i>b</i></td><td>200 <i>b</i></td></tr></tbody></table>
+<h3>How the test separates the towers</h3>
+<p>Multiply the squared modulus of the ordinary completion by a positive function of energy. Reflection rewrites the modulus as an analytic square times a constant. This kills the ordinary zero residues in a contour shift. Each remaining moment detects a weighted sum of tower defects.</p>
+<p>Complex shifts give oscillations indexed by primes. The interpolation argument builds a bounded right inverse controlling the higher powers and reflected terms. A finite correction handles the smallest primes. A positive multiplier with vanishing moments through 181 permits removal of the infinite tail and perturbation of a single moment in either direction. At zero drift both signs must give a nonnegative reading, forcing equality.</p>
+<div class="note"><b>Evidence</b> The finite correction uses Arb interval arithmetic. The interpolation note gives the truncation bounds and certificate.</div>
+%% sign|IV &nbsp; / &nbsp; A zeta converse|25:zeta.md 25:torus.md 28:test.md
+<h2><i>14</i> One test for all prime powers</h2>
+<p>Take the conductor-one form. Multiply each forward prime power by an independent complex \(C_n\) in the closed unit disk, the reverse by its conjugate, and the pole pair by a real \(\kappa\le1\). Add scalar \(b\) in the ordinary metric. Let \(s=1/2+ix\) and define</p>
+\[\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad X(s)=s(s-1)\Lambda(s),\]
+\[h(x)=(25+x^2+1/4)X(s)^2,\quad g(t)=\frac1{2\pi}\int_{\mathbb R}h(x)e^{-ixt}\,dx.\]
+<p><b>Theorem</b> Positivity on compact smooth waves implies</p>
+<div class="blue">\[b\,g(0)\ge50(1-\kappa)+\sum_{n=p^j}\frac{2\log p}{\sqrt n}[-g(\log n)](1-\Re C_n).\]</div>
+<p>Here \(g(0)&gt;0\) and \(g(t)&lt;0\) for \(t\ge\log2\). At \(b=0\) every term vanishes. The disk condition then forces \(C_n=1\) and \(\kappa=1\).</p>
+<h3>Proof of the inequality</h3>
+<p>Reflection makes \(X\) real on the middle line. Thus \(h\) is even and nonnegative. It decays exponentially up to polynomial factors on fixed horizontal strips. Consequently \(g\) decays faster than any fixed exponential. Convolve \(h\) with the normalized squared Fourier transform of a compact bump dilated to length \(N\). This averages compact-wave tests with nonnegative weights. In inverse coordinates the multiplier is a bounded autocorrelation tending to one. Dominated convergence applies even to the pole terms.</p>
+<p>The ordinary response to \(h\) is zero. Integrate \((\Lambda'/\Lambda)(s)h((s-1/2)/i)\) on the line of real part 2 with measure \(ds/(2\pi i)\) and shift to the middle. The square kills every zero singularity even off the line. The pole at 1 gives −25. The middle integral has zero real part. Doubling the real part and restoring the two pole values \(h(\pm i/2)=25\) gives zero. Subtract this identity from the modified reading.</p>
+%% bessel|IV &nbsp; / &nbsp; The sign certificate|28:test.md 28:checks/coherence.out
+<h2><i>15</i> Why every echo has one sign</h2>
+<p>It remains to show that \(g\) is negative beyond the first prime displacement. Write \(d(m)\) for the divisor count and \(D_v=v\,d/dv\). The Mellin transform of \(4K_0(2\pi x)\) is \(\pi^{-s}\Gamma(s/2)^2\) for \(\Re s&gt;0\). This follows by integrating the defining kernel \(e^{-2\pi x\cosh u}\) first in \(x\), then using the beta integral and duplication.</p>
+<p>Shift the inverse transform to \(\Re s=2\), expand \(\zeta(s)^2=\sum_m d(m)m^{-s}\), and use that \(s(s-1)\) acts by \(D_v^2+D_v\) in Mellin inversion. For \(v=2\pi m e^t\cosh u\) this gives</p>
+\[g(t)=-4e^{t/2}\sum_{m\ge1}d(m)\int_0^\infty P(v)e^{-v}\,du.\]
+<p>Indeed \(x^2+1/4=-s(s-1)\). Starting with \(P_0=1\), apply</p>
+\[P_{j+1}(v)=e^v(D_v^2+D_v)(e^{-v}P_j(v)),\quad P=P_3-25P_2.\]
+<p>Exponential decay permits the differentiations and the locally uniform summation. The decisive calculation is an integer identity.</p>
+<div class="blue">\[P(12+w)=w^6+54w^5+1153w^4+12160w^3\]
+\[\quad+63398w^2+132332w+13488.\]</div>
+<p>For \(t\ge\log2\) we have \(v\ge4\pi&gt;12\). Every coefficient is positive. Each integral therefore has the same strict sign before the minus sign. Also \(g(0)&gt;0\) by nonnegativity of the nonzero \(h\). This finishes the proof.</p>
+<p>Numerically \(g(0)\simeq45.35048\). Even ignoring all prime defects, losing a fraction \(1-\kappa\) of pole strength costs at least \(50(1-\kappa)/g(0)\) in scalar drift.</p>
+<div class="note"><b>Two extensions</b> Replacing 25 by \(c\in[-1/4,25]\) preserves the kernel sign. The choices 0, 25 and \(-1/4\) handle an arbitrary real pole strength at zero drift. With the pole fixed at one and arbitrary drift, Bed 25 uses pure point spectrum to force all multipliers and the scalar. These are necessity statements. Existence of the positive ordinary form implies RH.</div>
+%% winding|V &nbsp; / &nbsp; Layer phases|28:geometry.md 28:boundary.md 28:refinement.md
+<h2><i>16</i> Local agreement, global loss</h2>
+<p>Replace the flat layer vector \(u=M^{-1/2}(1,\ldots,1)\) by a unit vector \(a\). The coherent pole sees \(\kappa=|\langle u,a\rangle|^2\). On one axis with \(N\) layers take \(a_j=e^{2\pi i j/N}/\sqrt N\) and keep the others flat. For the one-step truncated shift \(T\),</p>
+\[\|Ta-a\|^2=\frac1N+\frac{N-1}{N}\,4\sin^2(\pi/N),\qquad\kappa=0.\]
+<figure>[[phases]]<figcaption><b>Plate VI</b> One turn over 64 layers. The first term counts the lost boundary coordinate. The red path closes exactly.</figcaption></figure>
+<p>At zero drift the test on page 17 reads −50 for a winding and zero for flat in the limit. With 1,048,576 layers it gives −49.99985 and +0.00015 in a synthetic box. The shift error is 0.000977.</p>
+<h3>How to control drift</h3>
+<p>A short normalized wave proportional to \(v'-v/2\), with smooth \(v\) supported in a log interval shorter than \(\log2\), kills the primes and one pole moment. Its excess above the real term measures the scalar. With zero excess a nonnegative limiting theta test forces flatness up to phase. Take the record limit first, then enlarge the compact truncation.</p>
+<div class="note"><b>Variants</b> Leaving one outer layer free at every prime or averaging one height digit suffices for the sign test alone. Either way the limiting penalty is at least \(42/5\) per unit of squared mass orthogonal to the flat line.</div>
+%% launch|V &nbsp; / &nbsp; A variational launch|22:operator.md 28:launch.md 28:checks/launch.out
+<h2><i>17</i> Selecting one line</h2>
+<p>For a constructive rule use two unit waves in log coordinates, \(f=2{\bf1}_{[0,1/4)}\) and \(h=2{\bf1}_{[1/4,1/2)}\). Let \(J_f,J_h\) have a separate column for each denominator. In the zeta sector use the original coherent derivative \(D_0\) to measure</p>
+\[M_R=\tfrac12(J_f^*D_0J_h+J_h^*D_0J_f).\]
+<figure>[[gap]]<figcaption><b>Plate VII</b> Both supports fit before the first prime shift. The ordinary mixed product is zero, removing every scalar defect. The two crossed pole moments survive.</figcaption></figure>
+<p>In operator norm the fixed-profile estimates give \(M_R=cI+\beta uu^*+O(P^{-1/5})\), where \(u\) is the flat divisor vector and</p>
+\[\beta=\iint 2\cosh((y-z)/2)f(y)h(z)\,dy\,dz\ge1/2.\]
+<p>The lower bound follows since both integrals of the profiles equal \(1/2\). Project the top eigenvector equation onto \(u^\perp\). The gap above \(c\) is at least \(\beta-O(P^{-1/5})\), so the orthogonal component is \(O(P^{-1/5})\). This suffices for the growing clock. The maximization is an extra rule in the ordinary coefficient norm.</p>
+<table><thead><tr><th>Synthetic base</th><th>Level prime</th><th>Mixed gap</th><th>Distance to flat</th></tr></thead><tbody>
+<tr><td>6</td><td>1,500,157</td><td>0.50948</td><td>0.00585</td></tr>
+<tr><td>30</td><td>1,502,101</td><td>0.38691</td><td>0.31122</td></tr></tbody></table>
+<p class="small"><b>Failed control</b> The larger base misses the common finite targets. These synthetic levels are far below the admissible regime. Similar array sizes need not mean similar accuracy.</p>
+%% hidden|V &nbsp; / &nbsp; A hidden conductor|19:packets.md 25:layers.md 28:twist.md
+<h2><i>18</i> Escaping a finite list</h2>
+<p><b>Counterexample under the relevant GRH assumptions</b> Prescribe a finite list of primitive characters. Choose a prime \(l\equiv1\bmod4\) coprime to every conductor and let \(\psi\) be its even quadratic character. For \(0&lt;\theta\le1\) a single common preparation on an increasing family gives, for every tested \(\chi\),</p>
+\[(1-\theta)E_\chi+\theta E_{\chi\psi}.\]
+<p>These forms are positive with compact resolvent on their cyclic completions. In the zeta sector the pole has strength \(1-\theta\), the scalar drift is \(\theta\log l\) and the response at \(n=p^j\) is \(1-\theta+\theta\psi(n)\).</p>
+<h3>How the scalar arises on the lift</h3>
+<p>Superpose the flat vector with a tensor having phases \(\psi(p)^i\) on exponent \(i\), concentrated at the bottom at \(l\) and at the top on fresh primes \(S_R\) escaping to infinity. Choose them with \(\sum_{p\in S_R}(\log p)/p\to\log l\). The two tensors become orthogonal by the \(l\)-axis. The extra scalar comes from the last layers. For conductors coprime to \(l\) it is absorbed by the change of conductor from \(q\) to \(ql\).</p>
+<table><thead><tr><th>Test with \(l=13\), \(\theta=1/4\)</th><th>Twisted conductor</th><th>Residual scalar</th></tr></thead>
+<tbody><tr><td>Trivial</td><td>13</td><td>0</td></tr><tr><td>Order four modulo 5</td><td>65</td><td>0</td></tr><tr><td>Quadratic modulo 7</td><td>91</td><td>0</td></tr><tr><td>Order four modulo 13</td><td>13</td><td class="red">0.641237</td></tr></tbody></table>
+<p>At the last character both conductors are 13. The remaining ordinary metric gives a continuous component. The exceptional prime can be chosen after any finite list. Whether a single preparation can pass every conductor remains open.</p>
+%% cost|VI &nbsp; / &nbsp; Physical realization|26 26:optimum.md 27:short.md 27:reduced.md
+<h2><i>19</i> The cost of a physical squeeze</h2>
+<p>Use one oscillator and a cyclic register of \(D=m^2\) levels on an even grid. Concentrating the two positions near their common diagonal makes opposite modulations nearly cancel. A slowly varying envelope tolerates simultaneous shifts. The clock orbit is written into the state along log position. A real squeeze and digit evolution move it.</p>
+<h3>A whole finite clock</h3>
+<p>Fix a finite Hermitian clock, horizon \(T&gt;0\) and grid displacement bound at least one. Require uniform state-norm error at most \(\epsilon\) on the entire encoded unit sphere for \(|t|\le T\), and the same tolerance for both paired displacement constraints. Write \(E\) for worst mean oscillator excitation plus one half over states and times. Bed 26 proves</p>
+<div class="blue">\[\lim_{\epsilon\downarrow0}\epsilon\log\inf E=\lim_{\epsilon\downarrow0}\epsilon\log\inf(E+D)=2\pi T.\]</div>
+<p>For the lower bound follow one eigenvector. The displacement constraint and the energy bound confine most of its log envelope. The squeeze must return the envelope to itself after time \(T\). The first Dirichlet difference eigenvalue on the effective interval bounds how accurately this is possible. A tapered encoding attains the leading constant.</p>
+<h3>Selected waves observed for a fixed time</h3>
+<p>Interior packets may travel across a padded window. They need no return to their own rays. For a fixed finite family of compact BV profiles the reduced construction gives order-\(\epsilon\) correlation and motion errors. With \(B=1+\log(1/\epsilon)\) the packet excitation is \(O(\epsilon^{-2}B^4)\). Digit levels and worst excitation on the reduced code are \(O(\epsilon^{-3}B^2)\).</p>
+<div class="note"><b>Different quantifiers</b> Only interior test states receive the motion guarantee. The reduced code has shift residual \(O(\epsilon^{1/4})\) and modulation residual \(O(\epsilon)\). The arithmetic application uses the lifting and zero-line premises. The fixed-clock resource theorem applies to any given finite Hermitian matrix.</div>
+%% questions|VI &nbsp; / &nbsp; Open problems|16 19 23 27 28
+<h2>What would settle the next step?</h2>
+<p class="lede">A variational rule now chooses the initial state. The remaining freedom is in the measuring operation and in what can escape to large primes.</p>
+<h3>1 &nbsp; Can every character be fooled at once?</h3>
+<p>Keep the original coherent pole, canonical angular height and one common unit layer vector per record. Suppose every fixed primitive sector has a positive pure point limit. Must the scalar drift vanish and the vector approach the flat line up to phase?</p>
+<p>At zero drift the sign test settles the question. With a full pole, Bed 25 also handles arbitrary drift. The case left over needs both a missing pole contribution and an escaped scalar. Page 21 shows why a search over finitely many conductors cannot settle it.</p>
+<h3>2 &nbsp; Which parts of the metric are intrinsic?</h3>
+<p>Derive locality and dispersion from a property of the original modules, or exhibit a competing measurement satisfying that property. A useful first comparison is the response to a single winding. Local translations nearly agree while a coherent projection and a separate projection on each layer disagree by order one.</p>
+<h3>3 &nbsp; How expensive is one packet?</h3>
+<p>Close the logarithmic gap between the packet excitation lower bound of order \(\epsilon^{-2}\) and the construction on page 22. In the 768-cell example the shorter taper cuts log length from 614.4 to 19.2 before digit projection. The residual errors at practical sizes still matter. What survives digit projection?</p>
+<div class="note"><b>A separate review problem</b> The equal-mass construction and proposed higher-degree Euler products in Bed 23 have substantial consequences if correct. They require independent specialist review. No result about the measured clock here depends on those consequences.</div>
+%% sources|Sources and colophon
+<h2>Tracing the claims</h2>
+<p>The foot of each page links to reports, proofs and computational records. These six entries give the shortest route to the underlying arguments.</p>
+<nav class="toc">
+<a href="[[guide]]"><span>01</span>Guide to the dilation programme<small>Research index ↗</small></a>
+<a href="https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207"><span>02</span>Upstream Lean development<small>Pinned source ↗</small></a>
+<a href="[[repo]]/blob/master/beds/11-doubling/geometry.md"><span>03</span>Geometric inputs and the rotation<small>Bed 11 ↗</small></a>
+<a href="[[repo]]/blob/master/beds/18-rational-clock/spectrum.md"><span>04</span>The finite Hamiltonian<small>Bed 18 ↗</small></a>
+<a href="[[repo]]/blob/master/beds/28-coherent-pole/REPORT.md"><span>05</span>Selections and counterexamples<small>Bed 28 ↗</small></a>
+<a href="[[checks]]"><span>06</span>Reproducing the finite checks<small>Verification ↗</small></a>
+</nav>
+<h3>Evidence and provenance</h3>
+<p>The arguments are AI-assisted research notes. The pinned development supplies existence, level symmetry, integrality and nonvanishing results. The geometric arguments cite these declarations. This edition includes neither an independent Lean rebuild nor numerical evaluation of an admissible automorphic chain.</p>
+<p>The finite tables distinguish arithmetic-integral calculations, synthetic array tests and interval certificates. Neither agreement to several decimals nor the passing of a finite check validates an infinite-dimensional argument. Independent mathematical review remains important.</p>
+<div class="note"><b>Edition</b> Composed in HTML with EB Garamond, Garamond Math and Inter. The figures follow the circular constructions of Josef Müller-Brockmann’s <i>musica viva</i> posters, the mathematical use of color in Oliver Byrne’s <i>Euclid</i> and the adjacent explanations in Edward Tufte’s <i>Envisioning Information</i>. Equations are native MathML. Chromium renders the same pages to PDF. [[design]]</div>

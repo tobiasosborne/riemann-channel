@@ -58,7 +58,7 @@ group('snaps',400,v=>{el('ratio').value=v;move()})
 el('ratio').oninput=move
 function clock(){
   const row=readings.rows[size]
-  set('spectrum',eigen(readings,size));set('error',fixed(Math.max(...row.error),6))
+  set('spectrum',eigen(readings,size));set('differences',differences(readings,size));set('error',fixed(Math.max(...row.error),6))
   list('ticks',{'States':row.size,'Tick':fixed(row.tick,8)})
   set('energies',row.energy.map((v,i)=>'<tr><td>'+fixed(v,6)+'</td><td>'+fixed(readings.ref[i],6)+'</td><td>'+fixed(row.error[i],7)+'</td></tr>').join(''))
 }

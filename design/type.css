@@ -28,3 +28,5 @@ th{color:var(--muted)}
 .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;text-align:center}
 .strip small{display:block;font-size:.7em;color:var(--muted)}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Chromium's MathML Core omits the top rule of menclose. */
+math .tml-overline{padding-top:.1em;border-top:.065em solid currentColor}

@@ -133,3 +133,29 @@ function trace(){
   g+=label(310,225,'0','middle',14,C.red)+label(38,225,'−½ log 3')+label(582,225,'+½ log 3','end')
   return svg(620,232,'Signed distance from i log 2 to its nearest multiple of log 3 for i 1 through 23',g)
 }
+function gap(){
+  const X=x=>50+610*x
+  let g=line(X(0),117,X(.86),117,C.ink)
+  for(const [a,b,c,text] of [[0,.25,C.blue,'first wave'],[.25,.5,C.red,'second wave']]){
+    g+=path('M'+xy(X(a),117)+'V42H'+X(b)+'V117',c,2,c,'fill-opacity=".10"')
+    g+=label(X((a+b)/2),28,text,'middle',13,c)
+  }
+  g+=line(X(log(2)),22,X(log(2)),118,C.ink,1,'stroke-dasharray="3 4"')
+  g+=label(X(log(2)),18,'first prime shift','middle',13,C.ink)
+  for(const [x,s] of [[0,'0'],[.25,'¼'],[.5,'½'],[log(2),'log 2']])
+    g+=line(X(x),117,X(x),123,C.ink)+label(X(x),141,s,'middle',14)
+  return svg(620,149,'Two unit log waves fit strictly before the first prime shift.',g)
+}
+function differences(data,index){
+  const row=data.rows[index],range=[.5,.04,.001,.0002][index]
+  let g=''
+  const X=x=>310+255*x/range
+  for(let j=0;j<6;j++){
+    const d=row.energy[j]-data.ref[j],y=j*20+31
+    g+=line(55,y,565,y,C.grid,.65)+label(37,y+4,j+1,'end',12)
+    g+=line(310,y,X(d),y,d>0?C.red:C.blue,2)+dot(X(d),y,3,d>0?C.red:C.blue)
+  }
+  g+=line(310,16,310,142,C.ink)+label(310,163,'0','middle')
+  g+=label(55,163,'−'+range)+label(565,163,'+'+range,'end')
+  return svg(620,178,'Signed error by level from low to high. Horizontal limits are plus or minus '+range+'.',g)
+}

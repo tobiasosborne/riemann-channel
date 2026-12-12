@@ -9,7 +9,7 @@ header svg{width:24px}
 footer{padding-top:10px;border-top:1px solid var(--ink);color:var(--muted);font-size:11.2px;margin-top:12px}
 header a,footer a{text-decoration:none}
 footer span a{color:var(--blue)}
-.matter{position:relative;flex:1;min-height:0;min-width:0;padding:27px 0 0;font-size:18.9px;line-height:1.305}
+.matter{position:relative;flex:1;min-height:0;min-width:0;padding:27px 0 0;font-size:17.65px;line-height:1.295}
 .summary .matter{font-size:19.4px;line-height:1.305}
 h1,h2,h3,.big,.lede{letter-spacing:-.032em;line-height:1.02;text-wrap:balance}
 h1{font-size:100px;line-height:.83;letter-spacing:-.06em}
@@ -52,7 +52,7 @@ table{font-size:13px;font-variant-numeric:lining-nums tabular-nums;margin:17px a
 td,th{padding:.49em .1em}
 td:first-child{color:var(--blue)}
 tr:last-child td{border-bottom:1px solid var(--rule)}
-.mathline{font-size:1.055em;margin:14px 0}
+.mathline{font-size:1.065em;margin:12px 0}
 .smallmath .mathline{font-size:.94em}
 .compact .mathline{margin:10px 0}
 .compact p+p{margin-top:.45em}
@@ -66,6 +66,21 @@ tr:last-child td{border-bottom:1px solid var(--rule)}
 .summary #pole figure{width:93%}
 .summary #next .toc a{padding:6px 0}
 .summary #contents .lede{font-size:25px}
+.paper #contents .toc a{padding:5px 0}
+.paper #origin figure{width:93%}
+.paper #lift .matter{font-size:18.75px}
+.paper #transport .result{font-size:24px;margin:17px auto}
+.paper #experiment figure{width:77%;margin:11px auto}
+.paper #experiment table,.paper #conductor table{margin:12px auto}
+.paper #experiment td,.paper #experiment th{padding:.32em .1em}
+.paper #conductor .result{font-size:23px;margin:12px 0}
+.paper #conductor .mathline{font-size:.98em}
+.paper #winding figure{width:79%;margin:12px auto}
+.paper #launch figure{width:85%;margin:12px auto}
+.paper #sources .toc a{padding:6px 0}
+.paper #sources .toc{margin:12px 0}
+.paper #sources h3{margin-top:14px}
+.paper #bessel .matter{font-size:18.25px}
 @media print{
  html{background:var(--stock)}
  .leaf{margin:0;box-shadow:none}
@@ -92,4 +107,8 @@ tr:last-child td{border-bottom:1px solid var(--rule)}
  table{font-size:clamp(10px,2.7vw,13px)}
  td,th{padding:.65em .09em}
  .strip small{font-size:10px}
+}
+.paper #convergence .note{margin-top:11px}
+@media screen and (max-width:740px){
+ .paper #experiment figure,.paper #winding figure,.paper #launch figure,.paper #origin figure,.summary #wave figure,.summary #pole figure,.summary #contents figure{width:100%}
 }

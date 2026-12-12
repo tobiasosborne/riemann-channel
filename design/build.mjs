@@ -13,13 +13,13 @@ const css = read('design/type.css').replace(/FONT-(\w+)/g,(_,name)=>'data:font/w
 const licenses=['Garamond','Math','Inter'].map(s=>read('design/fonts/'+s+'-LICENSE.txt')).join('\n').replaceAll('--','—')
 const figures=read('design/plates.js'), readings=JSON.parse(read('design/readings.json'))
 const plates=new Function('readings',figures+`
-  return {wheel:wheel(),packets:packets(),overlap:overlap(readings),eigen:eigen(readings),
+  return {gap:gap(),difference:differences(readings,3),wheel:wheel(),packets:packets(),overlap:overlap(readings),eigen:eigen(readings),
     phases:phases(),strip:orbitStrip(),trace:trace(),triple:wheel(3),single:wheel(2,7,0,false),
     mark:svg(48,48,'',seq(17).map(j=>line(24+22*sin(tau*j/17),24-22*cos(tau*j/17),24+22*sin(tau*2*j/17),24-22*cos(tau*2*j/17),C.blue,1.9)).join(''))}
 `)(readings)
 const macros={...plates,repo:branch,guide:source+'beds/RESEARCH.md',checks:source+'beds/VERIFICATION.md',
   paper:source+'paper/paper.pdf',summary:source+'summary/summary.pdf',design:'<a href="'+source+'DESIGN.md">Design notes ↗</a>'}
-const math=(s,block)=>temml.renderToString(s.trim(),{displayMode:block,throwOnError:true,strict:true,annotate:true})
+const math=(s,block)=>temml.renderToString(s.trim().replaceAll('&lt;', '<').replaceAll('&gt;', '>'),{displayMode:block,throwOnError:true,strict:true,annotate:true})
 function typeset(s){
   return s.replace(/\\\[([\s\S]*?)\\\]/g,(_,tex)=>'<div class="mathline">'+math(tex,true)+'</div>')
    .replace(/\\\(([\s\S]*?)\\\)/g,(_,tex)=>math(tex,false))
@@ -59,11 +59,13 @@ for(const ed of ['summary','paper']){
     const [head,...rest]=part.trim().split('\n')
     const [id,running,links='']=head.split('|')
     const count=String(i+1).padStart(2,'0')
-    const reference=links?links.split(' ').map(item=>{
+    const reference=links?links.split(' ').map((item,i,all)=>{
       const bed=item.slice(0,2)
       const path=read('design/beds.txt').trim().split('\n')[Number(bed)-1]
       const ref=path+'/'+(item.slice(3)||'REPORT.md')
-      return '[[bed:'+ref+'|'+bed+' ↗]]'
+      const same=all.filter(link=>link.startsWith(bed))
+      const label=bed+(same.length>1?String.fromCharCode(97+same.indexOf(item)):'')
+      return '[[bed:'+ref+'|'+label+' ↗]]'
     }).join(' &nbsp; '):''
     return '<article id="'+id+'" class="leaf '+(i===0?'cover':'')+'">'+
       '<header><a href="#'+(i===0?'front':'contents')+'">'+plates.mark+' Riemann Channel</a><span>'+running+'</span></header>'+
@@ -84,8 +86,11 @@ for(const ed of ['summary','paper']){
     })
   })
   console.log(ed,result.map(([k,g,o])=>k+':'+g+(o?'!'+o:'')).join(' '))
-  if(result.some(([k,g,o])=>g< -1||o))process.exitCode=1
-  await page.pdf({path:out+'.pdf',printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
+  if(result.some(([k,g,o])=>g<0||o))throw Error('Typesetting overflow in '+ed)
+  const pdf=await page.pdf({printBackground:true,preferCSSPageSize:true,tagged:true,outline:true})
+  // Skia writes two wall-clock fields. Keep an existing print when only those fields changed.
+  const comparable=bytes=>bytes.toString('latin1').replace(/\/(CreationDate|ModDate) \(D:[^)]+\)/g,'')
+  if(!existsSync(out+'.pdf')||comparable(file(out+'.pdf'))!==comparable(pdf))write(out+'.pdf',pdf)
   await page.emulateMedia({media:'screen'})
 }
 await browser.close()
