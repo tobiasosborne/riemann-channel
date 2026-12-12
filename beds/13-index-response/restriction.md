@@ -51,7 +51,16 @@ of the problem. Within that window reduction of these rational parameters
 is one-to-one by the centered numerator argument after (2). Let \(V_0\)
 be the span of all the resulting \(e_t\), keeping signs, divisors and
 residues independent. Write \(w_{a,c,l,\epsilon}\) for the corresponding
-coefficients.
+coefficients. In particular these are restrictions of genuine matrix
+coefficients. For fixed \(a,c,\epsilon\) sample
+\[
+ L_a\ni y\longmapsto
+ \frac{\langle \Theta_\xi X(\epsilon(y-c/a))v,\Theta_\xi w\rangle_{\rm last}}
+      {\|\Theta_\xi v\|^2}
+\]
+at \(y=l B/a\) in the indicated window. The uncut matrix coefficient
+is periodic in \(l\) modulo \(P\). The window and zero extension matter
+for selecting a lift of the labels and for preventing wraparound.
 
 From the coset \(-\epsilon c/(an)+L_{an}\), translate its origin to
 zero, restrict to \(L_a\), then translate to \(-\epsilon c/a+L_a\).
@@ -94,7 +103,8 @@ and it preserves the algebraic integer span of the displayed translates
 inside \(I\) with **no** denominator. This includes applying a word or
 sum with integral coefficients to the cleared inputs (1). For the
 extension (11) to arbitrary vectors we have the allowance
-\(P\mathcal R_n I\subset I\) by (G1). Division by \(an\) in a label
+\(P\mathcal R_n I\subset I\) by (G1). For a product of \(r\) such
+extensions \(P^r\) suffices. Division by \(an\) in a label
 uses the finite field and costs no coefficient denominator. The single
 scalar clearing of (11) has local valuation 1 above \(P\), zero elsewhere
 in rational normalization. On a free rational lattice of rank \(d\)
@@ -102,8 +112,8 @@ the corresponding scalar index would be \(P^d\). We make no such
 freeness or saturation assumption on the full intersection \(I\).
 Products on \(V_0\) may always be implemented by the direct restriction
 below. Outside \(V_0\) no semigroup assertion about (11) is needed.
-Projections for measurement and complex log derivatives are not claimed
-as lattice endomorphisms.
+The measurement projection and complex log derivatives need not be
+lattice endomorphisms.
 
 Directly in (10), for all positive integers \(a,b\),
 \[
@@ -168,6 +178,22 @@ is being used. In particular
 \(\|\widetilde T_5\|_2\ge(1-1/(k+1))(1/\sqrt5-\delta)>0\).
 All the \(\widetilde T_n\) tend to \(T_n\) on this window as
 \(x\to\infty\), uniformly even in \(n\), since both vanish for \(n\ge7\).
+
+**Optional clearing of the projection.** Although the compression is
+only used for measurement, its action on \(V_0\) can be cleared.
+Replace each column by its proportional vector \(z_j\) with entries
+\(\chi(\epsilon u) C_P/(\epsilon u)\) on that support. Its squared
+length is the positive integer
+\[
+ d_j=2M\!\!\sum_{\substack{j\sqrt P/6\le u<(j+1)\sqrt P/6\\ (u,B)=1}}
+                        (C_P/u)^2 .
+\]
+The orthogonal projection is \(\sum_j z_j z_j^*/d_j\) on \(V_0\).
+Thus \(\operatorname{lcm}_j d_j\) clears it on the translate module.
+For an extension to \(I\) replace each matrix unit \(e_t e_{t'}^*\)
+on \(V_0\) by \(X(t-t')E_{t'}\) as in (11). The extra scalar \(P\)
+suffices. This extension agrees with the projection on \(V_0\) only.
+These costs may be large.
 
 For the target matrices, nested floors and telescoping factors give
 \(T_aT_b=T_{ab}\), including paths that fall below 6 and cannot return.
