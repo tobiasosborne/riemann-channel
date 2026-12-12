@@ -12,7 +12,7 @@ Use a record with row rank \(r_0\ge4\), weight \(b>2\) and odd level prime \(P=\
  V=\texttt{targetForms},\qquad h_\xi(u,v)=
  \langle\Theta_\xi u,\Theta_\xi v\rangle_{\rm last}.
 \]
-The product runs over the chosen places above both level primes. The action \(\rho\) is the restriction of `principalRep` to the image of the central projection \(e_0\). Here \(\xi\) ranges over `MFoldTwist`, including 1, and the Hermitian form is antilinear on the left. Put
+The product runs over the chosen places above both level primes. At a place above \(P\) the residue field [has cardinality \(P\)](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L426-L442). The action \(\rho\) is the restriction of `principalRep` to the image of the central projection \(e_0\). Here \(\xi\) ranges over `MFoldTwist`, including 1, and the Hermitian form is antilinear on the left. Put
 \[
  I=\bigcap_{\iota}\{y\in V:\ \Theta_\xi y\text{ is integral at }\iota
        \text{ whenever } (\ell,\operatorname{normQ}(\xi))=1\},

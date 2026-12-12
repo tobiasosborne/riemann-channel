@@ -12,7 +12,7 @@ Write \(e(t)=\exp(2\pi i t)\), \(\delta=1/(B\sqrt P)\), \(h=B^2\delta\), \(H=1/(
        \log\frac{B}{\gcd(c,B^n)} .
  \tag{S1}
 \]
-Use the height \(A(j/B)=\log|j\delta|+\beta_{[j]}\) for \(j\ne0\), and \(A(0)=0\).
+For the comparison use the height \(A(j/B)=\log|j\delta|+\beta_{[j]}\) for \(j\ne0\), and \(A(0)=0\). The actual finite prescription replaces \(\beta_\lambda\) by \(\beta^\circ_\lambda=\log(B/\gcd(\lambda,B^2))\), the \(n=2\) term, throughout. The lemma below applies to either choice. The last section interprets the conditional means, and the [main proof](REPORT.md#finite-places) calculates the correction from the finite orders.
 
 To verify the limit, let \(S=\{p:p\mid B\}\), \(m_p=v_p(B)\). In the coset
 \[
@@ -42,11 +42,13 @@ Here variation includes jumps and uses the actual sampled representative. Use a 
 \]
 The prime on \(g'\) or \(w'\) never denotes differentiation.
 
-**Lemma.** For the right side \(Q_P(u,u')\) of (G5),
+**Lemma.** Use the same residue weights in \(Q\) and \(Q_P\). For the right side \(Q_P(u,u')\) of (G5),
 \[
              |Q_P(u,u')-Q(g,g')|
       \ \le\ 10^4 B^3 h L^2 .                                      \tag{S3}
 \]
+
+The proof only uses the bound \(2\log B\) on the absolute residue weights, valid for either version.
 
 **Exact splitting.** The congruence gives
 \(B^{-2}\equiv(1-P)/B^2\pmod P\), where the right side is an integer. In the actual group pairing this says
