@@ -1,0 +1,10 @@
+Finite tensor controls at theta=1/4. The 13 boxes use one fresh axis only.
+l=13 layers= 8  amplitudes=   4096  pole=0.750000  D=0.185022  C2=0.375488  C4=0.631393  C13=0.648438
+l=13 layers=24  amplitudes= 331776  pole=0.750000  D=0.068838  C2=0.458333  C4=0.875501  C13=0.716146
+l= 5 layers= 8  amplitudes=    512  pole=0.750000  D=0.192680  C2=0.375488  C4=0.626953  C5=0.632813
+l= 5 layers=64  amplitudes= 262144  pole=0.750000  D=0.024128  C2=0.484375  C4=0.953125  C5=0.735352
+Fresh primes above  127   count=  247   sum=2.5672616   excess=0.0023122
+Fresh primes above 1024   count= 1448   sum=2.5656255   excess=0.0006761
+Fresh primes above 4096   count= 4948   sum=2.5649710   excess=0.0000217
+772 prime powers over four sectors, q=13 residual 0.64123734
+PASS  direct layer contractions, conductor shift and broken ties

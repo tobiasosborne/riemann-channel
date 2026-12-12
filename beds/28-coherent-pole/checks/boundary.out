@@ -1,0 +1,5 @@
+Prime tail bound 233/360 < 13/20
+Polynomial moment 1485541/98 < 15200
+Test squared norm bound 19312033/306250 < 64
+Sign gap 42/5, boundary loss multiplier 160/21
+PASS  rational constants for a single free outer layer
