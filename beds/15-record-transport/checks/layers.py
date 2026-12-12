@@ -1,6 +1,7 @@
 """Finite shell oracles and a direct two-index calculation for the six-vector test."""
 
-from math import gcd, lcm, log, sqrt
+from fractions import Fraction as Q
+from math import gcd, isqrt, lcm, log, sqrt
 from pathlib import Path
 from runpy import run_path
 
@@ -14,6 +15,44 @@ def adj(x):
 
 def peak(x):
     return abs(x).max()
+
+
+def constants():
+    # Bound ln(n) from above by powering out 2, then a short atanh series.
+    def upper(y):
+        x = (y-1)/(y+1)
+        assert 0 <= x <= Q(1, 3)
+        return 2*(sum(x**j/j for j in range(1, 23, 2))+x**23/(23*(1-x*x)))
+
+    def log_upper(n):
+        exponent = n.bit_length()-1
+        return exponent*upper(Q(2))+upper(Q(n, 2**exponent))
+
+    beta = 0
+    for p in (2, 3, 5, 7, 11, 9239):
+        x = Q(10**7, isqrt(p*10**14))
+        beta += log_upper(p)*(x+(1-Q(1, p))*x/(1-x)**2)
+    assert beta < Q("13.58") and 2*log_upper(12)+100+beta < 120
+    # t=min(log x,log x')>=1, m<=38t. Each weighted mesh and sqrt(100LE)
+    # is bounded by exp(-5*10^11 t) from the record inequalities.
+    c = 25
+    a = 8*c*(1+12)**2
+    assert a == 33800 and 22*12 < c*c and Q(12**3-1, 3) < c*c
+    # sqrt(bar h+2 bar h') <= sqrt(bar h)+2 sqrt(bar h')
+    mesh_factor = a*(3*(1+log_upper(12))+1+4*2+1+beta)+3*c
+    assert mesh_factor < 10**7
+    # exp(-5*10^11 t)*m^2 <= 38^2/2^100, by monotonicity on [1,infinity).
+    tiny = Q(1, 10**12)
+    assert 10**7*38**2*Q(1, 2**100) < tiny
+    assert Q(2*c*c, 4) < 10**7
+    # For q>0 we have d<=5m and q>=1/(2d), so sqrt(epsilon2')/sqrt(q)<.01.
+    assert 10*tiny**2 < Q(".01")**2
+    for lower, coefficient in ((Q(".16"), 28), (Q(".06"), 46)):
+        assert (1+tiny)*(1+tiny+Q("120.01")) < lower*coefficient**2
+        assert 2*(2*tiny)**2 < lower*Q(1, 10**10)**2
+    assert Q(17, 16) > Q("1.88")**2*Q(".298631")
+    assert (3*tiny)**2 < Q(".06")*Q(1, 10**10)**2
+    print("PASS  rational benchmark constants beta < 13.58, K < 120, lower 1.88, upper 28 and 46")
 
 
 def signed_profiles():
@@ -158,6 +197,7 @@ def layers():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions to run the checks")
+    constants()
     signed_profiles()
     for prime, exponent in ((2, 4), (3, 3), (5, 2)):
         local(prime, exponent)

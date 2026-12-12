@@ -118,8 +118,8 @@ this summand just as in Bed 14 (9),
  \sum_{p\in S}(\log p)\{\min(v_p(x_p),v_p(B'))-j\}.              \tag{5}
 \]
 For the real term use finite orthogonality and rescale by \(a'\).
-Its squared norm is bounded by the integral of
-\(\log^2|t|\sum_\psi|\widehat H_\psi(t)|^2\).
+Its squared norm is bounded by the maximum over divisors of the
+integral of \(\log^2|t|\sum_\psi|\widehat H_\psi(t)|^2\).
 On \(\bar h\le |t|\le1/\bar h\) charge \(A_0^2\bar h\log^2\bar h\).
 The two tails together cost at most
 \(6 A_0^2\bar h(\log^2\bar h-2\log\bar h+2)\) by integration. This gives

@@ -72,6 +72,9 @@ The same proof compares \(TSJ\) with the genuine \(S'J'\)
 using the fourth line of (7). No assertion that \(S'\) is a
 contraction in the positive norm is used.
 
+In particular, on ordinary unit inputs the genuine image comparison is
+\(\|TSJf-S'J'f\|_+\le\sqrt2[K(q)+\delta+CL'\sqrt{h'}]\).
+
 The state bound decays faster than any power of \(\min(k,k')^{-1}\).
 Indeed \(\log b_*\le\log P\), and the record bounds in
 Bed 14 apply to the two meshes separately. For instance
@@ -229,8 +232,15 @@ For \(m=\min(k,k')\), \(\delta,\Delta,\sqrt{\epsilon_2'},
 2C^2 h' < 10^{-12} m^{-2}\) throughout the record range. Indeed
 \(A_0=33800,\ \beta_*<14,\ |\log\bar h|,\log b_*\le\log P\).
 Bound each mesh times its log as in Bed 14 §1, use
-\(100 L'E'\le (x')^{-10^{12}}\) and
-\(k\le32\log x+6\) on each side.
+\(100 L'E'\le (x')^{-10^{12}}\) and \(k\le32\log x+6\) on each side. In detail let
+\(t=\min(\log x,\log x')\ge1\). Each \(L\sqrt{\bar h}\)
+and \(\sqrt{100LE}\) on either side is at most \(\exp(-5\cdot
+10^{11}t)\). The coefficient after adding all these terms in
+\(\Delta\) is below \(10^7\). Since \(m\le38t\), multiplication
+by \(m^2\) costs at most \(38^2\) after using the decrease of
+\(t^2\exp(-5\cdot10^{11}t)\) on this range.
+[The rational check](checks/layers.py) verifies the rounded
+constants, using the reference intervals from Bed 14.
 
 On the triple this gives
 \[

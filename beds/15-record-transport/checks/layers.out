@@ -1,3 +1,4 @@
+PASS  rational benchmark constants beta < 13.58, K < 120, lower 1.88, upper 28 and 46
 PASS  7392 signed unit probes, full residues and phase convention
 PASS  parent residues in the second path, including nontrivial doubled periods
 p=2 m=4   full DFT size  256   nontrivial error 6.38e-16   trivial remainder norm 1.90730204 < 4.82842712

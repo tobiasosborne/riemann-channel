@@ -119,9 +119,12 @@ that normalization.
   for a map on the *external-multiplier-scaled* translate lattices
   add the source valuation minus the target valuation to \(a_p\)
   in (12), also for the unit variant starting from zero. The result
-  need not vanish. The zero transport cost above is on the actual
-  integral translate modules, with packet clearings accounted
-  separately. There is no small-height or integrality assertion
+  need not vanish. In fact for \(P'>P\), at the new prime
+  these scaled lattices cost \((\log P')/2\) per live parent with
+  the exact mass ratio, and \((\log P')/4\) with the unit variant.
+  Neither \(C_P\) nor \(C_{P'}\) contains \(P'\). The zero transport
+  cost above is on the actual integral translate modules, with packet
+  clearings accounted separately. There is no small-height or integrality assertion
   about arbitrary complex superpositions or reference normalization.
 * Formula (3) of [geometry](geometry.md#on-the-lifts) uses a
   projector with denominator \(P\), but on the marked module
@@ -131,3 +134,28 @@ that normalization.
   doubling from Bed 14. There is **no** analogous extension of the
   seed bridge supplied here. In particular these computations give
   no saturation, index or map between the two full twisted lattices.
+
+## If both translate normalizations must be integral
+
+There is also a choice with zero **domain clearing** for both
+conventions at once. Let \(s_R=P^{1/4}/(C_P\sqrt{2M\mu})\)
+and set \(d_p=v_p(s_R/s_{R'})\). This ratio is independent of
+the common resolution. Put
+\[
+ c=\prod_p p^{(-d_p)_+},\qquad
+ \tau_c=c\,u_0^{\lfloor P\log_{u_0}(\sigma/c)\rfloor/P}.
+\]
+This convention uses only record data. As above replace \(\sigma\)
+by \(\tau_c\) with relative real change below \(1/P\).
+The valuations are \((-d_p)_+\) on the raw modules and
+\((d_p)_+\) on the externally scaled ones. Both are nonnegative,
+so no additional denominator is required in either implementation,
+apart from the same doubling allowance on the paths. This trades the
+clearing cost for the **image** indices in (12), which can be large.
+In particular a single scalar cannot give both saturated images and
+zero domain costs at a place with \(d_p\ne0\). Here \(c^4\) is an
+integer, the new scalar has degree at most \(8P\), and its conjugate
+moduli are bounded by \(c\exp(|\log(\sigma/c)|+1/P)\).
+These two alternatives involve no change of the packet representatives
+or the metric. The main theorem and the numerical checks use the
+exact ratio (2).

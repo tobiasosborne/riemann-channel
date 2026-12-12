@@ -243,7 +243,7 @@ def compare(x, y, dense=False):
             exact = sqrt(top(gram(z, (1+abs(vals[:, None]))*z), ref))
             assert peak(vecs @ (vals[:, None]*z)-derivative) < 1e-10
             assert lo-1e-11 <= exact <= hi+1e-11
-            print(f"           exact spectral calculation {exact:.9f}")
+            print(f"           dense spectral norm {exact:.9f}")
         del derivative, columns
     extra = tx-sx+correction
     print(f"  square after removing predicted omitted layers   norm0="

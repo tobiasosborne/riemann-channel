@@ -50,6 +50,8 @@ Its ordinary norm still satisfies (4) of geometry. Crucially,
 \]
 with the primed normalization. Indeed \(aB\mid a'B'\) and
 the real source parent is in the same bin as the target argument.
+The two distinct primes give an irrational ratio of square roots,
+so a target sample cannot be a source bin endpoint.
 The modulus \(aB\) in the parent rule is essential here. Copying
 the profiles to the target before sampling costs at most \(8\) in
 norm by the six copy counts in geometry (4) and uniform reduction
